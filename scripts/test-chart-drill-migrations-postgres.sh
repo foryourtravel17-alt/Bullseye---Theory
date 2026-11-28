@@ -81,7 +81,7 @@ SQL
 
 # Authenticated students can submit only their own work.
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 set role authenticated;
 insert into public.chart_drill_submissions(user_id,drill_number,answer_text)
 values ('11111111-1111-4111-8111-111111111111',1,'student A own answer');
@@ -113,7 +113,7 @@ fi
 echo "PASS student can read only their own chart drill submission"
 
 if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 >/dev/null 2>&1 <<'SQL'
-select set_config('app.is_admin','false',false);
+set app.is_admin = 'false';
 set role authenticated;
 select * from public.admin_list_chart_drill_submissions();
 SQL
@@ -125,7 +125,7 @@ else
 fi
 
 admin_count="$(psql "$DATABASE_URL" -At -v ON_ERROR_STOP=1 <<'SQL'
-select set_config('app.is_admin','true',false);
+set app.is_admin = 'true';
 set role authenticated;
 select count(*) from public.admin_list_chart_drill_submissions();
 SQL
