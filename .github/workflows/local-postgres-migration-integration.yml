@@ -7,6 +7,7 @@ on:
       - "supabase/migrations/**"
       - "scripts/test-course-progress-security-postgres.sh"
       - "scripts/test-trc20-migration-postgres.sh"
+      - "scripts/test-chart-drill-migrations-postgres.sh"
       - ".github/workflows/local-postgres-migration-integration.yml"
   workflow_dispatch:
 
@@ -45,6 +46,7 @@ jobs:
         run: |
           createdb -h 127.0.0.1 -p 5432 -U postgres course_progress_test
           createdb -h 127.0.0.1 -p 5432 -U postgres trc20_membership_test
+          createdb -h 127.0.0.1 -p 5432 -U postgres chart_drill_test
 
       - name: Test course progress RLS and function-only writes
         env:
@@ -55,3 +57,8 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/trc20_membership_test
         run: bash scripts/test-trc20-migration-postgres.sh
+
+      - name: Test Chart Drill schema, student RLS, and admin RPC
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/chart_drill_test
+        run: bash scripts/test-chart-drill-migrations-postgres.sh
