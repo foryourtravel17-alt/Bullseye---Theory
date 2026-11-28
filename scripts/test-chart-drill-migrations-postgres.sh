@@ -100,7 +100,7 @@ else
   echo "PASS authenticated student cannot write another student's submission"
 fi
 
-visible="$(psql "$DATABASE_URL" -At -v ON_ERROR_STOP=1 <<'SQL'
+visible="$(psql "$DATABASE_URL" -qAt -v ON_ERROR_STOP=1 <<'SQL'
 set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 set role authenticated;
 select count(*) from public.chart_drill_submissions;
@@ -124,7 +124,7 @@ else
   echo "PASS non-admin is rejected by admin chart drill RPC"
 fi
 
-admin_count="$(psql "$DATABASE_URL" -At -v ON_ERROR_STOP=1 <<'SQL'
+admin_count="$(psql "$DATABASE_URL" -qAt -v ON_ERROR_STOP=1 <<'SQL'
 set app.is_admin = 'true';
 set role authenticated;
 select count(*) from public.admin_list_chart_drill_submissions();
