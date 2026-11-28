@@ -88,7 +88,7 @@ values ('11111111-1111-4111-8111-111111111111',1,'student A own answer');
 SQL
 
 if psql "$DATABASE_URL" -v ON_ERROR_STOP=1 >/dev/null 2>&1 <<'SQL'
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 set role authenticated;
 insert into public.chart_drill_submissions(user_id,drill_number,answer_text)
 values ('22222222-2222-4222-8222-222222222222',2,'cross-user write must fail');
@@ -101,7 +101,7 @@ else
 fi
 
 visible="$(psql "$DATABASE_URL" -At -v ON_ERROR_STOP=1 <<'SQL'
-select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 set role authenticated;
 select count(*) from public.chart_drill_submissions;
 SQL
