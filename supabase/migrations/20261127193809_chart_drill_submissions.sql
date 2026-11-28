@@ -18,7 +18,7 @@ create table if not exists public.chart_drill_submissions (
 
 alter table public.chart_drill_submissions enable row level security;
 
-revoke all on table public.chart_drill_submissions from anon, authenticated, service_role;
+revoke all on table public.chart_drill_submissions from anon, authenticated;
 grant select, insert, update on table public.chart_drill_submissions to authenticated;
 
 drop policy if exists "Students can insert own chart drill submissions" on public.chart_drill_submissions;
