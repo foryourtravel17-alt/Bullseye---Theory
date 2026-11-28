@@ -221,6 +221,72 @@
     @media(max-width:600px){.channel{min-height:0}.channel p{min-height:0}}
     @media(prefers-reduced-motion:reduce){.channel,.channel:after,.channel-icon{transition:none!important}}
 
+  
+    /* Bullseye poster-inspired gateway visual refresh */
+    :root{color-scheme:dark;--bg:#070b12;--panel:#101722;--panel2:#151f2d;--line:#2b3948;--text:#f4f5ef;--muted:#a4b0b9;--blue:#b7f34a;--gold:#d8b66b}
+    body{background:radial-gradient(ellipse at 78% 4%,rgba(174,239,63,.12),transparent 34%),radial-gradient(ellipse at 12% 36%,rgba(62,113,92,.12),transparent 36%),#070b12;color:var(--text)}
+    .topbar{background:rgba(7,11,18,.9);border-bottom:1px solid rgba(183,243,74,.2);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+    .brand,.brand strong{color:#f4f5ef}.brand strong{color:var(--blue)}
+    .brand-mark{border-color:var(--gold)}.brand-mark:before{border-color:var(--blue)}.brand-mark:after{background:var(--blue);box-shadow:0 0 18px rgba(183,243,74,.65)}
+    .navlinks a{color:#aab5be}.navlinks a:hover,.foot-links a:hover{color:var(--blue)}
+    .button{background:#111b27;color:#f2f5ed;border-color:#354451;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+    .button:hover{border-color:var(--blue);box-shadow:0 10px 28px rgba(183,243,74,.12)}
+    .button.primary{background:linear-gradient(115deg,#c4fa59,#8cc52d);border-color:#b7f34a;color:#10170a;box-shadow:0 8px 30px rgba(183,243,74,.18)}
+    .button.gold{background:#171b20;border-color:rgba(216,182,107,.65);color:#e5ca8d}
+    .hero{border-bottom-color:rgba(183,243,74,.16)}
+    .hero:before{background-image:linear-gradient(rgba(183,243,74,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(183,243,74,.055) 1px,transparent 1px)}
+    .hero:after{border-color:rgba(183,243,74,.2);box-shadow:0 0 0 38px rgba(183,243,74,.025),0 0 0 78px rgba(216,182,107,.025)}
+    .eyebrow{color:var(--blue)}h1{color:#f6f7f2}h1 em{color:var(--blue)}
+    .lead{color:#bdc7c5}.microcopy{color:#a3b0b2}.microcopy span{color:var(--blue)}
+    .signal-card{background:linear-gradient(145deg,rgba(20,31,43,.98),rgba(8,14,21,.98));border-color:rgba(183,243,74,.32);box-shadow:0 28px 90px rgba(0,0,0,.48)}
+    .signal-head{border-bottom-color:#2c3943}.signal-head strong{color:#f2f5ed}
+    .live-dot{background:var(--blue);box-shadow:0 0 14px rgba(183,243,74,.75)}
+    .step{border-bottom-color:rgba(125,151,140,.2)}.step b{color:#f2f5ed}.step small{color:#aab6b8}
+    .step-num{border-color:rgba(183,243,74,.42);color:var(--blue)}
+    .market-visual{background:rgba(3,8,13,.62);border-color:rgba(183,243,74,.2);box-shadow:inset 0 0 35px rgba(183,243,74,.035)}
+    .market-meta{color:#aab6b8}.market-meta strong{color:var(--blue)}
+    .market-visual svg path[stroke="#35445f"]{stroke:#34414b}
+    .chart-path{stroke:#b7f34a;filter:drop-shadow(0 0 5px rgba(183,243,74,.35))}
+    .candle{filter:drop-shadow(0 0 4px rgba(183,243,74,.14))}
+    .luxury-scene{display:none}
+    .market-tape{color:#aab6b8}.market-tape b{color:var(--blue)}
+    .strip{background:#0d141d;border-bottom-color:rgba(183,243,74,.16)}
+    .strip-inner{color:#c1cbc5}.strip-inner span:before{background:var(--blue);box-shadow:0 0 8px rgba(183,243,74,.45)}
+    .channels{background:linear-gradient(180deg,transparent,rgba(37,58,34,.16),transparent)}
+    .section-note{color:#aab6b8}
+    .offer{border-color:#2d3a45;background:linear-gradient(150deg,#17212d,#101722)}
+    .offer.featured{border-color:rgba(183,243,74,.48);background:linear-gradient(145deg,rgba(56,76,28,.34),#101722)}
+    .offer-label{color:var(--blue)}.offer h3{color:#f3f5ef}.offer p,.offer ul{color:#b6c1bd}
+    .price{color:#f4f5ef}.status{color:#d9c28f}.status:before{background:var(--blue)}
+    .channel{background:#111a25;border-color:#2e3b47;box-shadow:0 14px 38px rgba(0,0,0,.2)}
+    .channel h3{color:#f1f4ee}.channel p{color:#aab6b8}.channel-state{border-top-color:#2d3a43;color:#c2d5a3}
+    .channel-icon{background:#f9faf7}
+    .channel-instagram .channel-action{border-color:#a84b79;color:#f1a6c8;background:#171b23}
+    .channel-telegram .channel-action{border-color:#258ab7;color:#8fd4f3;background:#171b23}
+    .channel-whatsapp .channel-action{border-color:#259b55;color:#8de0aa;background:#171b23}
+    .channel-instagram .channel-action:hover{background:#2a1723}.channel-telegram .channel-action:hover{background:#132532}.channel-whatsapp .channel-action:hover{background:#14291d}
+    .how article{background:#111a25;border-color:#2d3a45;box-shadow:0 10px 28px rgba(0,0,0,.15)}
+    .how .number{color:var(--blue)}.how h3{color:#f1f4ee}.how p{color:#aab6b8}
+    .disclaimer{background:rgba(44,37,23,.3);border-color:rgba(216,182,107,.32);color:#c7c0ad}
+    footer{border-top-color:#2d3944;color:#929fa9}.foot-links a{color:#aab6b8}
+    .bullseye-art{position:relative;display:grid;place-items:center;min-height:210px;margin:-4px 0 18px;overflow:hidden;border:1px solid rgba(183,243,74,.19);border-radius:12px;background:radial-gradient(circle at 50% 48%,rgba(183,243,74,.11),transparent 40%),linear-gradient(135deg,#101c24,#080e15)}
+    .target-rings{position:absolute;width:176px;height:176px;border:1px solid rgba(183,243,74,.55);border-radius:50%;display:grid;place-items:center;animation:target-breathe 4s ease-in-out infinite}
+    .target-rings:before,.target-rings:after{content:"";position:absolute;border:1px solid rgba(216,182,107,.4);border-radius:50%;inset:-17px}
+    .target-rings:after{inset:-34px;border-color:rgba(183,243,74,.16)}
+    .target-rings span{position:absolute;border:1px solid rgba(183,243,74,.5);border-radius:50%;inset:22px}
+    .target-rings span:nth-child(2){inset:48px;border-color:rgba(216,182,107,.62)}
+    .target-rings span:nth-child(3){inset:72px;background:rgba(183,243,74,.16);box-shadow:0 0 24px rgba(183,243,74,.18)}
+    .target-rings i{width:7px;height:7px;border-radius:50%;background:#d8b66b;box-shadow:0 0 16px #d8b66b;z-index:1}
+    .bullseye-wordmark{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 15px #070b12}
+    .bullseye-wordmark small{font-size:8px;font-weight:900;letter-spacing:.2em;color:#c2d0bd}
+    .bullseye-wordmark strong{margin-top:7px;font-size:29px;line-height:1;font-weight:950;letter-spacing:.1em;color:#f5f5ec}
+    .bullseye-wordmark em{margin-top:5px;font-size:11px;font-style:normal;font-weight:900;letter-spacing:.38em;color:var(--blue)}
+    .art-corner{position:absolute;z-index:2;color:#82928d;font:700 8px ui-monospace,monospace;letter-spacing:.12em}
+    .art-corner-a{left:12px;top:12px}.art-corner-b{right:12px;bottom:12px;color:#b8c99e}
+    @keyframes target-breathe{0%,100%{transform:scale(.97);filter:drop-shadow(0 0 4px rgba(183,243,74,.12))}50%{transform:scale(1.035);filter:drop-shadow(0 0 15px rgba(183,243,74,.25))}}
+    @media(max-width:600px){.bullseye-art{min-height:190px}.target-rings{width:155px;height:155px}.bullseye-wordmark strong{font-size:25px}.channel{min-height:0}}
+    @media(prefers-reduced-motion:reduce){.target-rings{animation:none!important}}
+
   </style>
 </head>
 <body>
@@ -246,6 +312,11 @@
         <p class="microcopy">TRADING EDUCATION <span>·</span> RISK-FIRST THINKING <span>·</span> OFFICIAL COMMUNITY</p>
       </div>
       <aside class="signal-card" aria-label="Bullseye learning framework">
+        <div class="bullseye-art" aria-hidden="true">
+          <div class="target-rings"><span></span><span></span><span></span><i></i></div>
+          <div class="bullseye-wordmark"><small>PRECISION • PROCESS • DISCIPLINE</small><strong>BULLSEYE</strong><em>THEORY</em></div>
+          <div class="art-corner art-corner-a">BT / 01</div><div class="art-corner art-corner-b">LEARN • TRADE • GROW</div>
+        </div>
         <div class="signal-head"><strong>THE BULLSEYE FRAMEWORK</strong><span class="live-dot" aria-hidden="true"></span></div>
         <div class="market-visual" aria-label="Decorative illustration of stock and crypto market price action">
           <div class="market-meta"><span>MARKET STRUCTURE / 15M</span><strong>PRICE ACTION</strong></div>
