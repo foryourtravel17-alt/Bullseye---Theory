@@ -46,6 +46,8 @@ insert into public.profiles(id,full_name) values
  ('11111111-1111-4111-8111-111111111111','Student A'),
  ('22222222-2222-4222-8222-222222222222','Student B')
 on conflict (id) do nothing;
+  grant usage on schema auth to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
 SQL
 
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$MIGRATIONS/20261127193809_chart_drill_submissions.sql"
