@@ -133,6 +133,28 @@ for rel in ("privacy.html", "legal.html"):
         if "cloudflare" not in lower:
             errors.append(f"{rel}: current website hosting provider Cloudflare is missing")
 
+
+# Gateway social destinations are owner-confirmed; keep browser-safe links (no app-only deep links).
+gateway = ROOT / "gateway.html"
+if gateway.is_file():
+    source = gateway.read_text(encoding="utf-8")
+    for target in (
+        "https://www.instagram.com/bullseye_theory/",
+        "https://t.me/bullseye_theory",
+        "https://wa.me/918503863566",
+    ):
+        if target not in source:
+            errors.append("gateway.html: missing official social destination: " + target)
+    if "tg://" in source.lower():
+        errors.append("gateway.html: remove Telegram app-only deep links; retain browser-safe t.me link")
+
+indicator = ROOT / "indicator/indicator.html"
+if indicator.is_file():
+    source = indicator.read_text(encoding="utf-8")
+    if "PREVIEW ONLY" not in source or "Pine/Node runtime parity has not been verified" not in source:
+        errors.append("indicator/indicator.html: explicit preview and parity disclaimer is required")
+
+
 if errors:
     print("LAUNCH PAGE CHECKS FAILED")
     for err in errors:

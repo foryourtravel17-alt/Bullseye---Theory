@@ -48,7 +48,7 @@ jobs:
             echo "PASS /$path"
           }
           check_page "index.html" "READ THE MARKET"
-          check_page "gateway.html" "MARKET MINDS."
+          check_page "gateway.html" "READ THE MARKETS."
           check_page "auth.html" "Student Login"
           check_page "dashboard.html" "Student Dashboard"
           check_page "admin.html" "BULLSEYE THEORY — ADMIN"
@@ -56,6 +56,26 @@ jobs:
           check_page "terms.html" "Terms of Use"
           check_page "refund.html" "Refund Information"
           check_page "membership.html" "ENROLLMENT CLOSED"
+
+          # Protected course routes must exist and redirect unauthenticated visitors
+          # to sign-in, never return a branded 404 or expose course assets.
+          check_protected_route() {
+            local path="$1"
+            local headers_file
+            headers_file="$(mktemp)"
+            local status
+            status="$(curl --silent --show-error --output /dev/null --dump-header "$headers_file" --write-out "%{http_code}" "$base/$path")"
+            local location
+            location="$(awk 'BEGIN{IGNORECASE=1} /^location:/ {gsub("\\r",""); print $2}' "$headers_file" | tail -n1)"
+            rm -f "$headers_file"
+            if [[ "$status" != "302" || "$location" != *"/auth.html"* ]]; then
+              echo "::error::Protected route /$path expected HTTP 302 to /auth.html, got $status ($location)"
+              return 1
+            fi
+            echo "PASS /$path is present and redirects to sign-in"
+          }
+          check_protected_route "lessons/chart-drills.html"
+          check_protected_route "lesson-2.html"
 
           check_unknown_route() {
             local path="$1"
