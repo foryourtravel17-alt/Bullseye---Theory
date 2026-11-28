@@ -140,13 +140,18 @@ if gateway.is_file():
     source = gateway.read_text(encoding="utf-8")
     for target in (
         "https://www.instagram.com/bullseye_theory/",
-        "https://t.me/bullseye_theory",
         "https://wa.me/918503863566",
     ):
         if target not in source:
             errors.append("gateway.html: missing official social destination: " + target)
+    telegram_destinations = (
+        "https://t.me/bullseye_theory",
+        "https://web.telegram.org/k/#@bullseye_theory",
+    )
+    if not any(target in source for target in telegram_destinations):
+        errors.append("gateway.html: missing official browser-safe Telegram destination")
     if "tg://" in source.lower():
-        errors.append("gateway.html: remove Telegram app-only deep links; retain browser-safe t.me link")
+        errors.append("gateway.html: remove Telegram app-only deep links; retain a browser-safe Telegram link")
 
 indicator = ROOT / "indicator/indicator.html"
 if indicator.is_file():
