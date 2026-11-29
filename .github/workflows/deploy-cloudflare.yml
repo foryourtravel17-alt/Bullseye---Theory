@@ -100,3 +100,10 @@ jobs:
           }
           check_unknown_route "bullseye-unknown-route-probe"
           check_unknown_route "bullseye-unknown-route-probe.html"
+
+          # Private indicator source is hosted only by the entitlement-gated Render service.
+          # These paths must never be uploaded as Cloudflare static assets.
+          check_unknown_route "indicator/server.mjs"
+          check_unknown_route "indicator/lib/levels.mjs"
+          check_unknown_route "indicator/bullseye.pine"
+          check_unknown_route "indicator/indicator.html"
