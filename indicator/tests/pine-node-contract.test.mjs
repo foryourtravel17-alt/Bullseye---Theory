@@ -64,7 +64,8 @@ test('both Pine implementations retain the same fixed parameters and confirmed-b
 
 test('the written rule specification remains the source of truth for the two implementations', () => {
   for (const phrase of [
-    '3-left/3-right',
+    'L=3',
+    'R=3',
     '0.25',
     'at least **2 distinct pivot touches**',
     '0.10',
