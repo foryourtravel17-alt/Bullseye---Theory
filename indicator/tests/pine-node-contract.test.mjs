@@ -86,6 +86,6 @@ test('watchlist scanner never requests another symbol or submits broker orders',
 });
 
 test('this CI contract is explicitly not a Pine runtime or numerical parity claim', () => {
-  assert.match(rules, /Pine runtime|Pine Script runtime|runtime parity/i);
-  assert.match(rules, /same completed candles|exact numerical/i);
+  assert.match(rules, /Pine\/Node parity remains mandatory/i);
+  assert.match(rules, /Tests use fixed candles and exact expected numeric outputs/i);
 });
