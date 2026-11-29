@@ -21,6 +21,7 @@ showContext = input.bool(true, "Show India market context panel")
 showPriorDayLevels = input.bool(true, "Show previous day high/low")
 showEma200 = input.bool(true, "Show EMA 200 trend line")
 maxVisibleZones = input.int(18, "Maximum visible zones", minval=4, maxval=40)
+maxTrackedZones = input.int(120, "Maximum tracked zones (performance)", minval=60, maxval=200)
 maxVisibleLabels = input.int(30, "Maximum visible signal labels", minval=5, maxval=100)
 strictConfirmations = input.bool(false, "Require enabled confirmations for signals")
 useEmaConfirm = input.bool(false, "EMA 20/50 trend confirmation")
@@ -71,6 +72,32 @@ var array<label> signalLabels = array.new_label()
 var array<box> visibleBoxes = array.new_box()
 var array<int> visibleZoneIndices = array.new_int()
 
+// Bound historical zone state so lower-tier chart plans do not time out.
+// Oldest zones are evicted consistently from all parallel arrays.
+f_pruneOldestZone() =>
+    if array.size(seedPrices) >= maxTrackedZones
+        box oldestBox = array.get(zoneBoxes, 0)
+        if not na(oldestBox)
+            box.delete(oldestBox)
+        int visibleIndex = 0
+        while visibleIndex < array.size(visibleZoneIndices)
+            int trackedIndex = array.get(visibleZoneIndices, visibleIndex)
+            if trackedIndex == 0
+                array.remove(visibleBoxes, visibleIndex)
+                array.remove(visibleZoneIndices, visibleIndex)
+            else
+                array.set(visibleZoneIndices, visibleIndex, trackedIndex - 1)
+                visibleIndex += 1
+        array.remove(seedPrices, 0)
+        array.remove(seedAtr, 0)
+        array.remove(zoneTypes, 0)
+        array.remove(zoneBottoms, 0)
+        array.remove(zoneTops, 0)
+        array.remove(zoneTouches, 0)
+        array.remove(seedBars, 0)
+        array.remove(lastSignalBars, 0)
+        array.remove(zoneBoxes, 0)
+
 f_addPivot(float price, float pAtr, int pivotBar, int kind) =>
     int bestIndex = -1
     float bestDistance = na
@@ -84,6 +111,7 @@ f_addPivot(float price, float pAtr, int pivotBar, int kind) =>
                     bestIndex := z
                     bestDistance := distance
     if bestIndex == -1
+        f_pruneOldestZone()
         array.push(seedPrices, price)
         array.push(seedAtr, pAtr)
         array.push(zoneTypes, kind)
