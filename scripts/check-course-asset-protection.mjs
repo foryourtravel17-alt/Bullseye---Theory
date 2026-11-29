@@ -40,6 +40,12 @@ const ignoredCourseDirectory = assetsIgnore.split(/\\r?\\n/)
 if (ignoredCourseDirectory) {
   throw new Error("Do not exclude lessons/ from Cloudflare static assets; the Worker entitlement gate protects this directory.");
 }
+const ignoredPrivateIndicator = assetsIgnore.split(/\\r?\\n/)
+  .map(line => line.trim())
+  .some(line => line === "indicator/" || line === "/indicator/" || line === "indicator/**" || line === "/indicator/**");
+if (!ignoredPrivateIndicator) {
+  throw new Error("Exclude indicator/ from Cloudflare static assets; private Pine/Node source must remain on the entitlement-gated Render service.");
+}
 for (const required of ["/lessons/chart-drills.html", "/lessons/resources.html"]) {
   if (!files.includes(required)) throw new Error("Missing protected course HTML asset: " + required);
 }
