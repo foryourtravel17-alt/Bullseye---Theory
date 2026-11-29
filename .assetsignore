@@ -23,5 +23,10 @@ scripts/
 docs/
 design-system/
 
+# The indicator source and analyzer are served only by the separate entitlement-gated Render service.
+# Never expose Pine source, Node server, engine modules, or tests through Cloudflare static assets.
+indicator/
+indicator/**
+
 # Retired payment artwork must never be served as a static asset
 assets/usdt-tron-mainnet-trc20.svg
