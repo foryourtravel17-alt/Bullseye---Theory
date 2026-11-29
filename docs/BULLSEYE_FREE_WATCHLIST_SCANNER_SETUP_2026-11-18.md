@@ -2,13 +2,15 @@
 
 Updated: 29 November 2026
 
+> The filename is historical. **Pine Screener is not included in SuperCharting Essential (free).** Do not follow older notes that say the 10-symbol Pine Screener or watchlist alerts are available for free.
+
 ## Scope and status
 
 The separate Pine v6 script `indicator/bullseye-watchlist-screener.pine` is for the owner's personal use inside SuperCharting. It applies the existing Bullseye Levels v1.0 rules to each symbol's own chart data and exposes titled screener outputs plus LONG/SHORT alert conditions.
 
 - PR #63 was merged into the release-candidate branch on 29 Nov 2026.
-- The dedicated indicator test workflow passed on the merged commit.
-- The Cloudflare preview preflight passed on the merged commit; it was a dry-run only and did not deploy production.
+- The clean mainline PR #111 was merged on 29 Nov 2026.
+- Indicator tests, analyzer checks, launch-page checks and the Cloudflare preflight passed on the PR branch before merge.
 - Existing `indicator/bullseye.pine` and original RELIANCE alerts remain unchanged.
 - Owner-reported prior check: the separate `Bullseye Scan` pane appeared on RELIANCE 1h. The scanner still needs a fresh 15m chart check, a 10-symbol watchlist check and a same-candle Pine/Node parity test.
 
@@ -24,9 +26,27 @@ The separate Pine v6 script `indicator/bullseye-watchlist-screener.pine` is for 
 - Per-zone cooldown: 12 bars.
 - Completed candles only; no broker orders or auto-trading.
 
-## Free personal setup
+## Current SuperCharting plan limits
 
-Starter observation watchlist (not investment recommendations):
+According to SuperCharting's current plan and help pages:
+
+- **Essential (free):** one watchlist of up to 20 symbols, one chart per tab, up to 3 indicators per chart and 2 active alerts. Your own scripts run in a computer browser; they do not run on the phone on Essential.
+- **Pine Screener:** Plus and above only (currently listed from ₹299/month). Essential does not include it.
+- **Watchlist alerts:** Premium and above only.
+- **Telegram alerts:** Plus and above; Plus allows 3 Telegram alerts. Webhook alerts require Premium and above.
+
+Because the two original RELIANCE alerts were previously reported as active, assume the Essential plan's two alert slots are already occupied. **Do not delete the original alerts just to make room.** On the free plan, use the scanner as a manual chart study on the HP Chromebook only; there is no free 10-symbol Pine Screener workflow and no free watchlist-alert workflow. Do not upgrade or add payment details for this test.
+
+## Manual chart-only use on Essential
+
+1. On the HP Chromebook, open SuperCharting in a desktop browser and sign in.
+2. Open the Script Editor and create a new **private** script named `Bullseye India Watchlist Scanner`.
+3. Paste the complete contents of `indicator/bullseye-watchlist-screener.pine`, Save, and Add to chart. Do not Publish.
+4. Check that it compiles and loads on RELIANCE 15m and 1h. If it errors, capture the exact compiler message; do not use Auto-fix blindly.
+5. Manually switch the chart between symbols from your one Essential watchlist (maximum 20 symbols) and review the latest completed candle. The script does not automatically scan the watchlist on Essential.
+6. Keep the two original RELIANCE alerts intact. Do not create extra alerts while both Essential slots are occupied.
+
+Starter observation symbols (not investment recommendations):
 - `NSE:RELIANCE`
 - `NSE:HDFCBANK`
 - `NSE:ICICIBANK`
@@ -38,15 +58,6 @@ Starter observation watchlist (not investment recommendations):
 - `NSE:BHARTIARTL`
 - `NSE:ITC`
 
-1. In SuperCharting Script Editor, create a new **private** script named `Bullseye India Watchlist Scanner`.
-2. Paste the complete contents of `indicator/bullseye-watchlist-screener.pine`, Save, and Add to chart. Do not Publish.
-3. Confirm the script loads on RELIANCE 15m and 1h without a compile error.
-4. For a single-symbol alert, select `Any alert() function call`, `Once per bar close`, and Toasts only.
-5. For a 10-symbol list, create separate LONG and SHORT watchlist alerts on 15m and 1h (four list alerts total). This consumes 40 technical-alert slots at 10 symbols × 4 conditions.
-6. Run Pine Screener separately on 15m and 1h. Filter `Bullseye Signal` above 0 for LONG or below 0 for SHORT; inspect Entry, Stop and Target columns.
-
-SuperCharting Essential's free notifications are in-app/toast/sound. Telegram delivery and webhook delivery require paid platform tiers; do not upgrade for this test. Watchlist alerts snapshot the list at creation, so recreate them if symbols change.
-
 ## Strict data-rights boundary
 
 This workflow is only for the account owner's personal, non-commercial research inside SuperCharting. Do not scrape/export its market data, publish its signals on the Bullseye website, send them to paid members, or use it as the data feed for the ₹9,999 indicator product. No SuperCharting-to-Telegram customer delivery is enabled.
@@ -55,8 +66,7 @@ The scanner does not establish Pine/Node parity, live signal quality, or permiss
 
 ## Remaining validation
 
-- [ ] Confirm scanner compiles on RELIANCE 15m and 1h.
-- [ ] Confirm the 10-symbol watchlist scan works on each timeframe.
-- [ ] Confirm the LONG and SHORT alert conditions fire on completed candles.
+- [ ] Confirm scanner compiles on RELIANCE 15m and 1h in the Chromebook browser.
+- [ ] Confirm the latest-bar plot values are readable on both timeframes.
 - [ ] Compare identical completed candles between Pine and the Node reference engine before treating signals as equivalent.
 - [ ] Keep this personal scanner separate from any future customer-facing data service.
