@@ -34,13 +34,13 @@ const files = walk(root);
 // the short-lived entitlement cookie. Excluding the whole folder from the
 // static asset bundle makes valid student requests end in a branded 404.
 const assetsIgnore = readFileSync(resolve(root, ".assetsignore"), "utf8");
-const ignoredCourseDirectory = assetsIgnore.split(/\\r?\\n/)
+const ignoredCourseDirectory = assetsIgnore.split(/\r?\n/)
   .map(line => line.trim())
   .some(line => line === "lessons/" || line === "/lessons/" || line === "lessons/**" || line === "/lessons/**");
 if (ignoredCourseDirectory) {
   throw new Error("Do not exclude lessons/ from Cloudflare static assets; the Worker entitlement gate protects this directory.");
 }
-const ignoredPrivateIndicator = assetsIgnore.split(/\\r?\\n/)
+const ignoredPrivateIndicator = assetsIgnore.split(/\r?\n/)
   .map(line => line.trim())
   .some(line => line === "indicator/" || line === "/indicator/" || line === "indicator/**" || line === "/indicator/**");
 if (!ignoredPrivateIndicator) {
