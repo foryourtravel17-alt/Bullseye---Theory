@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build deterministic, watermarked draft course videos from the lesson HTML.
+"""Build deterministic, watermarked draft course videos from the richest available lesson source.
 
 No network calls, paid services, market feeds, or customer data are used.
 Outputs are technical drafts, not owner-approved final course recordings.
@@ -80,42 +80,42 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
         9: "lessons/pdf/lesson_9_risk_management.pdf",
         10: "lessons/pdf/lesson_10_trading_psychology_and_discipline.pdf",
     }
-    source = ROOT / source_map[n] if n in source_map else html_path
-    if not source.exists():
-        raise FileNotFoundError(f"Missing lesson source: {source}")
-    title = f"Lesson {n}"
-    if source.suffix.lower() == ".pdf":
-        reader = PdfReader(str(source))
-        raw_parts = [page.extract_text() or "" for page in reader.pages]
-        raw_text = "\n".join(raw_parts)
-    elif source.suffix.lower() == ".pptx":
-        deck = Presentation(str(source))
-        raw_parts = []
-        for slide in deck.slides:
-            for shape in slide.shapes:
-                if getattr(shape, "has_text_frame", False):
-                    raw_parts.append(shape.text)
-                if getattr(shape, "has_table", False):
-                    for row in shape.table.rows:
-                        raw_parts.append(" — ".join(cell.text for cell in row.cells))
-        raw_text = "\n".join(raw_parts)
-    else:
-        raw = source.read_text(encoding="utf-8")
-        title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
-        title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
-        parser = VisibleText()
-        parser.feed(raw)
-        raw_text = "\n".join(parser.parts)
-    lines = clean_lines(raw_text)
-    if len(lines) < 3 and html_path.exists() and source != html_path:
-        # Fallback only when the primary document has no extractable text.
-        raw = html_path.read_text(encoding="utf-8")
-        title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
-        title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
-        parser = VisibleText()
-        parser.feed(raw)
-        lines = clean_lines("\n".join(parser.parts))
-        source = html_path
+    primary = ROOT / source_map[n] if n in source_map else html_path
+    candidates = [p for p in (primary, html_path) if p.exists()]
+    if not candidates:
+        raise FileNotFoundError(f"Missing lesson source: {primary}")
+
+    extracted = []
+    for source in candidates:
+        title = f"Lesson {n}"
+        if source.suffix.lower() == ".pdf":
+            reader = PdfReader(str(source))
+            raw_text = "\\n".join(page.extract_text() or "" for page in reader.pages)
+        elif source.suffix.lower() == ".pptx":
+            deck = Presentation(str(source))
+            raw_parts = []
+            for slide in deck.slides:
+                for shape in slide.shapes:
+                    if getattr(shape, "has_text_frame", False):
+                        raw_parts.append(shape.text)
+                    if getattr(shape, "has_table", False):
+                        for row in shape.table.rows:
+                            raw_parts.append(" — ".join(cell.text for cell in row.cells))
+            raw_text = "\\n".join(raw_parts)
+        else:
+            raw = source.read_text(encoding="utf-8")
+            title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+            title = re.sub(r"\\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
+            parser = VisibleText()
+            parser.feed(raw)
+            raw_text = "\\n".join(parser.parts)
+        lines = clean_lines(raw_text)
+        word_count = sum(len(line.split()) for line in lines)
+        extracted.append((word_count, title, lines, source))
+
+    # Prefer the richest available approved lesson source. The HTML lesson pages
+    # often contain the full teaching sections while companion PDFs are summaries.
+    word_count, title, lines, source = max(extracted, key=lambda item: item[0])
     if len(lines) < 3:
         raise RuntimeError(f"Not enough readable source text in {source}")
     if title == f"Lesson {n}":
