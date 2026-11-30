@@ -10,6 +10,10 @@ on:
       - ".github/workflows/course-media-draft-build.yml"
   workflow_dispatch:
 
+concurrency:
+  group: course-media-draft-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
