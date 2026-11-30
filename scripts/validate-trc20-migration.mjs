@@ -25,10 +25,14 @@ if (/TF8aiK6Q8kboLBcaHtckapVpsEQyR3oWwV|TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t|creat
 if (/\bfetch\s*\(|supabase|functions\.invoke|create-trc20-order|get-trc20-order-status|get-trc20-payment-config/i.test(checkoutScript)) {
   errors.push("the cached checkout script must remain a no-network stub");
 }
-for (const price of ["₹999", "₹1,999", "₹9,999"]) {
-  if (!membershipPage.includes(price)) errors.push("membership page is missing listed price " + price);
+if (!membershipPage.includes("₹999")) errors.push("membership page must display the ₹999 Complete Course price");
+for (const pausedOffer of ["₹1,999", "₹9,999", "Premium Bundle", "Premium Telegram", "Bullseye India Indicator", "Website Analyzer"]) {
+  if (membershipPage.toLowerCase().includes(pausedOffer.toLowerCase())) errors.push("membership page must not promote paused product " + pausedOffer);
 }
-if (!/MANUAL ENROLMENT — NO WEBSITE CHECKOUT/.test(membershipPage)) errors.push("membership page must describe manual-only enrolment");
+if (!/MANUAL ENROLMENT ONLY/.test(membershipPage) || !/NO WEBSITE CHECKOUT/.test(membershipPage)) errors.push("membership page must describe manual-only enrolment");
+if (!/enrollment closed/i.test(membershipPage)) errors.push("membership page must state that self-serve enrolment is closed");
+if (!/administrator manually enables/i.test(membershipPage)) errors.push("membership page must describe administrator-controlled activation");
+if (!/recorded video library is not included/i.test(membershipPage)) errors.push("membership page must disclose the current recorded-video gap");
 
 for (const path of [
   "supabase/functions/create-trc20-order/index.ts",

@@ -52,11 +52,15 @@ for (const [name, source] of [
 }
 
 // Public pricing/enrolment pages only display prices and explain manual handling.
-requireText(membershipPage, "₹999", "course price must be displayed");
-requireText(membershipPage, "₹1,999", "premium bundle price must be displayed");
-requireText(membershipPage, "₹9,999", "indicator price must be displayed");
+requireText(membershipPage, "₹999", "Complete Course price must be displayed");
+for (const retiredOffer of ["₹1,999", "₹9,999", "Premium Bundle", "Bullseye India Indicator", "Website Analyzer"]) {
+  if (membershipPage.toLowerCase().includes(retiredOffer.toLowerCase())) errors.push("paused product must not be promoted on the course page: " + retiredOffer);
+}
+requireText(membershipPage, "MANUAL ENROLMENT ONLY", "pricing page must explain manual-only enrolment");
 requireText(membershipPage, "NO WEBSITE CHECKOUT", "pricing page must explain that there is no website checkout");
-requireText(membershipPage, "activated manually", "pricing page must explain manual activation");
+requireText(membershipPage, "enrollment closed", "pricing page must explain self-serve enrolment is closed");
+requireText(membershipPage, "administrator manually enables", "pricing page must explain manual activation");
+requireText(membershipPage, "recorded video library is not included", "pricing page must disclose that final recorded course videos are not available yet");
 requireText(paymentPage, "Manual Course Activation", "manual activation page marker is missing");
 requireText(paymentPage, "does not collect money or transaction details", "activation page must not collect payment data");
 requireText(paymentPage, "does not process a payment", "activation page must explicitly rule out payment processing");
