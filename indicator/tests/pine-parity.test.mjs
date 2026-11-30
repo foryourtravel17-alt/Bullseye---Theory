@@ -11,6 +11,7 @@ const VOLUME_MULTIPLE = 1.5;
 const STOP_ATR = 0.20;
 const TARGET_RR = 2;
 const COOLDOWN = 12;
+const MAX_TRACKED_ZONES = 120;
 
 function makeFixture() {
   const closes = Array(30).fill(95).concat([
@@ -80,6 +81,7 @@ function runPineStreamingModel(candles) {
         top: price,
         touches: 1
       });
+      if (zones.length > MAX_TRACKED_ZONES) zones.shift();
     } else {
       const zone = zones[bestIndex];
       zone.bottom = Math.min(zone.bottom, price);
@@ -148,7 +150,7 @@ function runNodeBatchReference(candles) {
   for (let barIndex = 0; barIndex < candles.length; barIndex += 1) {
     const visible = candles.slice(0, barIndex + 1);
     const confirmedPivots = pivots(visible, LEFT, RIGHT);
-    const zones = cluster(confirmedPivots, null, CLUSTER_ATR);
+    const zones = cluster(confirmedPivots, null, CLUSTER_ATR, { maxZones: MAX_TRACKED_ZONES });
     const candle = candles[barIndex];
     if (Number.isFinite(candle.atr) && Number.isFinite(candle.volSma)) {
       for (const zone of zones) {
