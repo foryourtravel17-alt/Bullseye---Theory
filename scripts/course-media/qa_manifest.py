@@ -83,7 +83,7 @@ def main():
     report += [
         "", "## Release blockers",
         "- Synthetic eSpeak narration requires owner voice approval.",
-        "- Static text-slide visuals are not chart-led animation; instructional design review is required.",
+        "- Synthetic OHLCV chart cards are static illustrative placeholders, not animated lesson-specific chart walkthroughs; instructional design review is required.",
         "- Lessons below 900 source words are flagged for content-depth review; do not pad with silence or artificially slow narration.",
         "- Content accuracy, captions, spelling, accessibility, audio quality and Android/Chromebook playback require human QA.",
         "- A technical PASS confirms file integrity and timing only, not teaching completeness or approval.",
