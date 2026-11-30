@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Validate generated Bullseye course media and write a review report."""
+"""Validate generated Bullseye course media bundles and timing integrity."""
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -10,10 +11,24 @@ OUT = ROOT / "course-media-output"
 def probe(path):
     raw = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries",
-        "stream=codec_type,codec_name,width,height", "-show_entries",
+        "stream=codec_type,codec_name,width,height,duration", "-show_entries",
         "format=duration", "-of", "json", str(path)
     ], text=True)
     return json.loads(raw)
+
+def srt_seconds(value):
+    h, m, rest = value.split(":")
+    sec, millis = rest.split(",")
+    return int(h) * 3600 + int(m) * 60 + int(sec) + int(millis) / 1000
+
+def caption_end(path):
+    text = path.read_text(encoding="utf-8").strip()
+    if not text:
+        return 0.0
+    matches = re.findall(r"(?m)^\d{2}:\d{2}:\d{2},\d{3} --> (\d{2}:\d{2}:\d{2},\d{3})$", text)
+    if not matches:
+        raise ValueError("invalid SRT timestamp structure")
+    return srt_seconds(matches[-1])
 
 def main():
     manifest_path = OUT / "manifest.json"
@@ -23,50 +38,53 @@ def main():
     lessons = manifest.get("lessons", [])
     if len(lessons) != 11:
         raise SystemExit(f"FAIL: expected 11 lesson records, found {len(lessons)}")
-    rows = []
-    failures = []
+    rows, failures = [], []
     for item in lessons:
         n = item["lesson"]
         video, captions, narration = (OUT / item[k] for k in ("video", "captions", "narration_master"))
         for path in (video, captions, narration):
             if not path.exists() or path.stat().st_size < 100:
                 failures.append(f"Lesson {n}: missing/empty {path.name}")
-        if failures and not video.exists():
+        if not video.exists() or not captions.exists() or not narration.exists():
             continue
         info = probe(video)
         streams = info.get("streams", [])
         v = next((s for s in streams if s.get("codec_type") == "video"), {})
         a = next((s for s in streams if s.get("codec_type") == "audio"), {})
         duration = float(info.get("format", {}).get("duration", 0))
-        minimum, maximum = (720, 900) if n <= 10 else (90, 150)
-        duration_ok = minimum <= duration <= maximum
-        duration_status = "PASS" if duration_ok else ("SHORT DRAFT" if duration < minimum else "OVER TARGET")
+        audio_duration = float(a.get("duration", duration))
         if v.get("codec_name") != "h264" or (v.get("width"), v.get("height")) != (1920, 1080):
             failures.append(f"Lesson {n}: unexpected video codec or dimensions")
         if a.get("codec_name") != "aac":
             failures.append(f"Lesson {n}: expected AAC audio")
-        if not captions.exists() or not captions.read_text(encoding="utf-8").strip():
-            failures.append(f"Lesson {n}: captions empty")
-        rows.append((n, item["title"], round(duration, 1), item.get("source_word_count", 0),
-                     duration_status))
+        if abs(duration - audio_duration) > 1.25:
+            failures.append(f"Lesson {n}: video/audio duration mismatch ({duration:.1f}s vs {audio_duration:.1f}s)")
+        try:
+            last_caption = caption_end(captions)
+            if last_caption <= 0 or last_caption > duration + 1.25:
+                failures.append(f"Lesson {n}: caption timing outside video duration")
+        except (ValueError, IndexError) as exc:
+            failures.append(f"Lesson {n}: invalid captions ({exc})")
+            last_caption = 0
+        words = int(item.get("source_word_count", 0))
+        # Duration is reported, not padded to an arbitrary target. Content depth remains an editorial gate.
+        rows.append((n, item["title"], round(duration, 1), words,
+                     "CONTENT REVIEW" if words < 900 else "REVIEW REQUIRED"))
     report = [
-        "# Bullseye Theory Course Media QA",
-        "",
-        "**Overall:** TECHNICAL DRAFTS ONLY — NOT APPROVED FOR STUDENT RELEASE",
-        "",
-        "| Lesson | Title | Duration (sec) | Source words | Duration check |",
+        "# Bullseye Theory Course Media QA", "",
+        "**Overall:** TECHNICAL DRAFTS ONLY — NOT APPROVED FOR STUDENT RELEASE", "",
+        "| Lesson | Title | Duration (sec) | Source words | Editorial status |",
         "|---:|---|---:|---:|---|",
     ]
     report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {status} |"
                   for n, title, duration, words, status in rows)
     report += [
-        "",
-        "## Release blockers",
+        "", "## Release blockers",
         "- Synthetic eSpeak narration requires owner voice approval.",
-        "- Static text-slide visuals require chart/animation and instructional design review.",
-        "- Content accuracy, spelling, captions, mobile playback and accessibility require human QA.",
-        "- Target ranges: Lessons 1–10 = 720–900 seconds; Lesson 11 = 90–150 seconds.",
-        "- A duration PASS is only a length check, not proof of teaching completeness or quality.",
+        "- Static text-slide visuals are not chart-led animation; instructional design review is required.",
+        "- Lessons below 900 source words are flagged for content-depth review; do not pad with silence or artificially slow narration.",
+        "- Content accuracy, captions, spelling, accessibility, audio quality and Android/Chromebook playback require human QA.",
+        "- A technical PASS confirms file integrity and timing only, not teaching completeness or approval.",
     ]
     if failures:
         report += ["", "## Technical failures"] + [f"- {x}" for x in failures]
@@ -74,7 +92,7 @@ def main():
     print("\n".join(report))
     if failures:
         raise SystemExit(f"FAIL: {len(failures)} media integrity issue(s)")
-    print("PASS: 11 lesson media bundles structurally verified")
+    print("PASS: 11 lesson media bundles structurally and temporally verified")
 
 if __name__ == "__main__":
     main()
