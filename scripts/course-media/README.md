@@ -33,4 +33,4 @@ Do not publish these draft artifacts, add them to a public course page, or treat
 
 
 ## Duration gate
-The renderer now extracts all eligible source text instead of truncating to the first 36 text blocks. It reports each lesson as `PASS` only if the generated audio reaches the minimum duration target (12 minutes for Lessons 1–10; 2 minutes for Lesson 11); otherwise it reports `SHORT_DRAFT`. A short output remains a draft and must not be presented as a complete lesson.
+The renderer extracts eligible source text and encodes each lesson video in one FFmpeg video pass instead of encoding every paragraph as a separate MP4 segment. This reduces build time without dropping narration. Duration QA uses bounded ranges: Lessons 1–10 must be 12–15 minutes; Lesson 11 must be 90–150 seconds. Outputs below range are `SHORT_DRAFT`; outputs above range are `OVER_TARGET`. A duration pass is not a content-quality approval.
