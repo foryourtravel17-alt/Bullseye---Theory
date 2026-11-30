@@ -257,18 +257,24 @@ def main():
         # FFmpeg's concat demuxer quantizes still-image durations to the video
         # time base. Rescale subtitle timestamps to the final encoded duration
         # so the last caption cannot extend beyond the MP4 timeline.
-        caption_scale = duration / elapsed if elapsed > 0 else 1.0
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
+            check=True, capture_output=True, text=True,
+        )
+        video_duration = float(probe.stdout.strip())
+        caption_scale = video_duration / elapsed if elapsed > 0 else 1.0
         with captions.open("w", encoding="utf-8") as f:
-            for i, (start, end, text) in enumerate(srt, 1):
-                f.write(f"{i}\\n{srt_time(start * caption_scale)} --> {srt_time(end * caption_scale)}\\n{text}\\n\\n")
-        if duration < 20 or not captions.stat().st_size:
+            for i, (start, end, caption_text) in enumerate(srt, 1):
+                f.write(f"{i}\\n{srt_time(start * caption_scale)} --> {srt_time(end * caption_scale)}\\n{caption_text}\\n\\n")
+        if video_duration < 20 or not captions.stat().st_size or not narration_master.stat().st_size:
             raise RuntimeError(f"Output verification failed for lesson {n}")
         manifest["lessons"].append({
             "lesson": n, "source": source_path, "title": title,
             "video": video.name, "captions": captions.name, "narration_master": narration_master.name,
-            "duration_seconds": round(duration, 2), "source_word_count": sum(len(x.split()) for x in source_lines),
+            "duration_seconds": round(video_duration, 2), "source_word_count": sum(len(x.split()) for x in source_lines),
             "target_duration": "12–15 minutes" if n <= 10 else "about 2 minutes",
-            "duration_target_met": (720 <= duration <= 900) if n <= 10 else (90 <= duration <= 150), "resolution": "1920x1080",
+            "duration_target_met": (720 <= video_duration <= 900) if n <= 10 else (90 <= video_duration <= 150), "resolution": "1920x1080",
             "video_codec": "h264", "audio_codec": "aac",
             "narration": "espeak-ng synthetic draft voice; requires human voice approval",
             "visuals": "generated branded educational text slides; static draft visuals require chart-animation review",
@@ -276,8 +282,8 @@ def main():
         })
         shutil.rmtree(lesson_dir)
         target_min, target_max = (720, 900) if n <= 10 else (90, 150)
-        target_status = "PASS" if target_min <= duration <= target_max else ("SHORT_DRAFT" if duration < target_min else "OVER_TARGET")
-        print(f"{target_status} lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({duration:.1f}s; source words={sum(len(x.split()) for x in source_lines)})", flush=True)
+        target_status = "PASS" if target_min <= video_duration <= target_max else ("SHORT_DRAFT" if video_duration < target_min else "OVER_TARGET")
+        print(f"{target_status} lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({video_duration:.1f}s; source words={sum(len(x.split()) for x in source_lines)})", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Built {len(manifest['lessons'])} draft videos in {OUT}")
 
