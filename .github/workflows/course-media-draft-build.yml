@@ -6,7 +6,8 @@ on:
       - codex/course-media-draft-pipeline
     paths:
       - "scripts/course-media/**"
-      - "lesson-*.html"\n      - "lessons/**"
+      - "lesson-*.html"
+      - "lessons/**"
       - ".github/workflows/course-media-draft-build.yml"
   workflow_dispatch:
 
