@@ -13,7 +13,8 @@ test("manual activation page displays prices and never accepts funds or transact
   assert.match(page, /Do not transfer funds based on old or unofficial instructions/);
   assert.match(page, /does not collect money or transaction details/i);
   assert.match(page, /written cancellation\/refund terms/i);
-  for (const price of ["₹999", "₹1,999", "₹9,999"]) assert.ok(page.includes(price));
+  assert.ok(page.includes("₹999"));
+  assert.doesNotMatch(page, /₹1,999|₹9,999|Premium Telegram|Website Analyzer|Bullseye India Indicator/);
   assert.doesNotMatch(page, /TF8aiK6Q8kboLBcaHtckapVpsEQyR3oWwV/);
   assert.doesNotMatch(page, /assets\/usdt-tron-mainnet-trc20\.svg/);
   assert.doesNotMatch(page, /id="createOrder"/);
@@ -72,9 +73,12 @@ test("cached checkout script is a no-network closed stub", async () => {
 
 test("pricing page displays prices but keeps all enrolment and payment arrangements manual", async () => {
   const page = await readFile(resolve(root, "membership.html"), "utf8");
-  for (const price of ["₹999", "₹1,999", "₹9,999"]) assert.ok(page.includes(price), "missing listed price " + price);
-  assert.match(page, /MANUAL ENROLMENT — NO WEBSITE CHECKOUT/);
-  assert.match(page, /administrator manually enables course access/i);
+  assert.ok(page.includes("₹999"), "missing ₹999 Complete Course price");
+  assert.doesNotMatch(page, /₹1,999|₹9,999|Premium Bundle|Bullseye India Indicator|Website Analyzer/);
+  assert.match(page, /MANUAL ENROLMENT ONLY/);
+  assert.match(page, /NO WEBSITE CHECKOUT/);
+  assert.match(page, /recorded video library is not included/i);
+  assert.match(page, /administrator manually enables the standard 85-day course access/i);
   assert.match(page, /Contact administrator/);
   assert.doesNotMatch(page, /create-trc20-order|functions\.invoke|walletAddress|createOrder/i);
 });
