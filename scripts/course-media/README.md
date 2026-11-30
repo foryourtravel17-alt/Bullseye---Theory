@@ -4,7 +4,7 @@ This pipeline produces a first-pass, reviewable video and subtitle draft for eac
 
 ## What it does
 - Reads the existing lesson HTML pages as the source of truth.
-- Creates branded 1920×1080 educational text slides.
+- Creates branded 1920×1080 scene cards with deterministic synthetic OHLCV chart panels, support/resistance context, volume bars, and an explicit not-live-data label. These remain static illustrative placeholders, not fully animated lesson-specific chart walkthroughs.
 - Generates a temporary synthetic English narration locally with eSpeak NG.
 - Produces one H.264/AAC MP4, one SRT caption file, and one combined MP3 narration master per lesson.
 - Verifies MP4 codecs/dimensions, audio-video duration alignment, SRT timestamp bounds, and non-empty media files. Reports source-depth flags without padding videos.
