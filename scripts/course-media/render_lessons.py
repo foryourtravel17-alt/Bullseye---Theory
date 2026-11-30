@@ -254,13 +254,13 @@ def main():
         narration_master = OUT / f"Bullseye-Lesson-{n:02d}-Narration-DRAFT.mp3"
         run(["ffmpeg", "-y", "-i", str(narration_wav), "-c:a", "libmp3lame", "-b:a", "128k", str(narration_master)])
         captions = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.srt"
+        # FFmpeg's concat demuxer quantizes still-image durations to the video
+        # time base. Rescale subtitle timestamps to the final encoded duration
+        # so the last caption cannot extend beyond the MP4 timeline.
+        caption_scale = duration / elapsed if elapsed > 0 else 1.0
         with captions.open("w", encoding="utf-8") as f:
             for i, (start, end, text) in enumerate(srt, 1):
-                f.write(f"{i}\n{srt_time(start)} --> {srt_time(end)}\n{text}\n\n")
-        probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                                "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
-                               check=True, capture_output=True, text=True)
-        duration = float(probe.stdout.strip())
+                f.write(f"{i}\\n{srt_time(start * caption_scale)} --> {srt_time(end * caption_scale)}\\n{text}\\n\\n")
         if duration < 20 or not captions.stat().st_size:
             raise RuntimeError(f"Output verification failed for lesson {n}")
         manifest["lessons"].append({
