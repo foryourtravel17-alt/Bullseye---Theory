@@ -32,5 +32,5 @@ Before student release, separately approve:
 Do not publish these draft artifacts, add them to a public course page, or treat them as completed final lessons. A future pass can replace the draft voice and slide scenes with approved narration and custom chart animations without changing the build contract.
 
 
-## Duration gate
-The renderer extracts eligible source text and encodes each lesson video in one FFmpeg video pass instead of encoding every paragraph as a separate MP4 segment. This reduces build time without dropping narration. Duration QA uses bounded ranges: Lessons 1–10 must be 12–15 minutes; Lesson 11 must be 90–150 seconds. Outputs below range are `SHORT_DRAFT`; outputs above range are `OVER_TARGET`. A duration pass is not a content-quality approval.
+## Duration and editorial QA
+The renderer preserves all extracted source narration and derives a spoken-word rate for each output. The technical speech-rate check is 110–160 spoken words per minute; it is a timing sanity check, not a teaching-quality score. There is no fixed 12–15 minute target for every module, and the build never pads silence or slows speech merely to hit a runtime. Very short source text is flagged for learning-objective/example/practice review; unusually long source text is flagged for pacing and section-break review. A natural speech-rate pass is not content approval.
