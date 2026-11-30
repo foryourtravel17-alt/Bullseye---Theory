@@ -180,7 +180,9 @@ test("indicator entitlement administration stays owner-only and payment verifica
   const { dirname, resolve } = await import("node:path");
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   const admin = await readFile(resolve(root, "admin.html"), "utf8");
-  const migration = await readFile(resolve(root, "supabase/migrations/20261113140000_add_indicator_membership_365d.sql"), "utf8");
+  const retiredMigration = await readFile(resolve(root, "supabase/migrations/20261113140000_add_indicator_membership_365d.sql"), "utf8");
+  const manualMigration = await readFile(resolve(root, "supabase/migrations/20261126110000_manual_indicator_entitlements.sql"), "utf8");
+  const hardeningMigration = await readFile(resolve(root, "supabase/migrations/20261201120000_require_verified_payment_for_indicator_activation.sql"), "utf8");
   assert.match(admin, /admin_list_indicator_members/);
   assert.match(admin, /admin_set_indicator_access/);
   assert.match(admin, /id="indicatorVerified" type="checkbox"/);
@@ -189,10 +191,17 @@ test("indicator entitlement administration stays owner-only and payment verifica
   assert.match(admin, /indicatorMembers\.forEach\(member=>select\.add/);
   assert.match(admin, /No analyzer access is granted until payment_verified is true/);
   assert.doesNotMatch(admin, /SERVICE_ROLE_KEY|service_role/i);
-  assert.match(migration, /verify_payment boolean default false/);
-  assert.match(migration, /if not public\.is_admin\(\)/);
-  assert.match(migration, /enable row level security/);
-  assert.match(migration, /revoke all on table public\.indicator_access from public, anon, authenticated/);
+  // The historical automatic-payment migration must remain an executable no-op.
+  assert.match(retiredMigration, /INTENTIONALLY NO-OP/);
+  assert.doesNotMatch(retiredMigration, /^\s*(create|alter|drop|grant|revoke)\b/im);
+  // Manual entitlement setup is the only supported table/admin-RPC path.
+  assert.match(manualMigration, /create table if not exists public\.indicator_access/);
+  assert.match(manualMigration, /if not public\.is_admin\(\)/);
+  assert.match(manualMigration, /enable row level security/);
+  assert.match(manualMigration, /revoke all on table public\.indicator_access from public, anon, authenticated/);
+  // New admin RPC hardening rejects an activation without explicit verified payment.
+  assert.match(hardeningMigration, /if make_active and verify_payment is distinct from true then/);
+  assert.match(hardeningMigration, /Independent payment verification is required before activation/);
 });
 
 
