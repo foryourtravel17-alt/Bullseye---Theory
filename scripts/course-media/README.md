@@ -7,7 +7,7 @@ This pipeline produces a first-pass, reviewable video and subtitle draft for eac
 - Creates branded 1920×1080 educational text slides.
 - Generates a temporary synthetic English narration locally with eSpeak NG.
 - Produces one H.264/AAC MP4, one SRT caption file, and one combined MP3 narration master per lesson.
-- Verifies that each MP4 is non-empty and has a readable duration.
+- Verifies MP4 codecs/dimensions, audio-video duration alignment, SRT timestamp bounds, and non-empty media files. Reports source-depth flags without padding videos.
 - Writes a manifest recording source, duration, codecs, narration master, duration-target status, and approval state.
 - Uploads the output folder as a GitHub Actions artifact; no public website upload.
 
