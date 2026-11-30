@@ -7,7 +7,18 @@ const workflow = read(".github/workflows/trc20-payment-scan.yml");
 const paymentPage = read("payment.html");
 const checkoutScript = read("payment-checkout.js");
 const membershipPage = read("membership.html");
+const retiredIndicatorDraft = read("supabase/migrations/20261113140000_add_indicator_membership_365d.sql");
+const manualIndicatorMigration = read("supabase/migrations/20261126110000_manual_indicator_entitlements.sql");
+const verifiedActivationMigration = read("supabase/migrations/20261201120000_require_verified_payment_for_indicator_activation.sql");
 
+// The historical automatic indicator migration must remain a no-op. The supported
+// indicator model is separate, manual-only, and requires independently verified payment.
+if (!/INTENTIONALLY NO-OP/.test(retiredIndicatorDraft)) errors.push("historical indicator payment migration must be retired as a no-op");
+if (/^\\s*(create|alter|drop|grant|revoke)\\b/im.test(retiredIndicatorDraft)) errors.push("retired indicator migration must not contain executable SQL");
+if (!/create table if not exists public\\.indicator_access/.test(manualIndicatorMigration)) errors.push("manual indicator migration must define its separate entitlement table");
+if (!/revoke all on table public\\.indicator_access from public, anon, authenticated/.test(manualIndicatorMigration)) errors.push("manual indicator table must remain inaccessible to browser roles");
+if (!/if make_active and verify_payment is distinct from true then/.test(verifiedActivationMigration)) errors.push("indicator activation must require explicit verified payment");
+if (!/Independent payment verification is required before activation/.test(verifiedActivationMigration)) errors.push("verified indicator activation guard must explain the rejection");
 for (const table of ["payment_orders", "payment_transactions", "payment_review_events"]) {
   const pattern = new RegExp("revoke all on table public\\." + table + " from public, anon, authenticated, service_role", "i");
   if (!pattern.test(migration)) errors.push(table + " must be inaccessible to all API roles");
