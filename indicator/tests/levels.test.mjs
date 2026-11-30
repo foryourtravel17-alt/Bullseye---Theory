@@ -37,6 +37,20 @@ test('cluster threshold is seed anchored and uses the smaller ATR', () => {
   assert.equal(zones[0].touches, 2);
 });
 
+test('tracked-zone cap evicts the oldest seed including single-touch zones', () => {
+  const input = Array.from({ length: 121 }, (_, index) => ({
+    index, type: 'supply', price: 1000 + index * 10, atr: 1
+  }));
+  input.push(
+    { index: 121, type: 'supply', price: 1000.1, atr: 1 },
+    { index: 122, type: 'supply', price: 1000.2, atr: 1 }
+  );
+  const zones = cluster(input, null, 0.25, { maxZones: 120 });
+  assert.deepEqual(zones.map((zone) => zone.id), ['supply-121']);
+  assert.equal(zones[0].touches, 2);
+  assert.throws(() => cluster(input, null, 0.25, { maxZones: 0 }), /maxZones/);
+});
+
 test('volume filter rejects a price breakout when volume is not strictly above threshold', () => {
   const zone = { id: 'supply-1', bottom: 99, top: 100, touches: 2 };
   assert.equal(detectBreakout({ close: 101, volume: 150 }, zone, 5, 100, 1.5), null);
