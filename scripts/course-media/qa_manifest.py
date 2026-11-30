@@ -59,11 +59,15 @@ def main():
     ]
     report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {status} |"
                   for n, title, duration, words, status in rows)
-    report += ["", "## Release blockers",
-               "- Synthetic eSpeak narration requires owner voice approval.",
-               "- Static text-slide visuals require chart/animation and instructional design review.",
-               "- Content accuracy, spelling, captions, mobile playback and accessibility require human QA.",
-               "- Target ranges: Lessons 1–10 = 720–900 seconds; Lesson 11 = 90–150 seconds.\n               - A duration PASS is only a length check, not proof of teaching completeness or quality."]
+    report += [
+        "",
+        "## Release blockers",
+        "- Synthetic eSpeak narration requires owner voice approval.",
+        "- Static text-slide visuals require chart/animation and instructional design review.",
+        "- Content accuracy, spelling, captions, mobile playback and accessibility require human QA.",
+        "- Target ranges: Lessons 1–10 = 720–900 seconds; Lesson 11 = 90–150 seconds.",
+        "- A duration PASS is only a length check, not proof of teaching completeness or quality.",
+    ]
     if failures:
         report += ["", "## Technical failures"] + [f"- {x}" for x in failures]
     (OUT / "qa-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
