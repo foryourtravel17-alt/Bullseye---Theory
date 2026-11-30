@@ -20,7 +20,7 @@ from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "course-media-output"
-WIDTH, HEIGHT, FPS = 1920, 1080, 30
+WIDTH, HEIGHT, FPS = 1920, 1080, 15
 BG = (5, 11, 10)
 PANEL = (10, 25, 21)
 LINE = (33, 66, 56)
@@ -216,11 +216,11 @@ def main():
             run(["espeak-ng", "-v", "en-us", "-s", "142", "-p", "38", "-a", "165", "-w", str(audio), narration])
             duration = audio_duration(audio)
             make_slide(n, title, heading, narration, i, total, slide)
-            # Slow, subtle push-in keeps the slide from feeling entirely static.
-            vf = f"scale={WIDTH}:{HEIGHT},zoompan=z='min(zoom+0.00025,1.035)':d=1:s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p"
+            # Keep the draft build lightweight and deterministic; motion can be added in the premium edit pass.
+            vf = f"scale={WIDTH}:{HEIGHT},format=yuv420p"
             run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(slide), "-i", str(audio),
-                 "-vf", vf, "-t", f"{duration:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast",
-                 "-crf", "24", "-c:a", "aac", "-b:a", "128k", "-shortest", str(segment)])
+                 "-vf", vf, "-t", f"{duration:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "ultrafast",
+                 "-crf", "25", "-c:a", "aac", "-b:a", "128k", "-shortest", str(segment)])
             segment_files.append(segment)
             srt.extend(caption_entries(narration, elapsed, duration))
             elapsed += duration
