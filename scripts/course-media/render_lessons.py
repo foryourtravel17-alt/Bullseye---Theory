@@ -104,8 +104,13 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
             raw_text = "\n".join(raw_parts)
         else:
             raw = source.read_text(encoding="utf-8")
-            title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
-            title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
+            title_match = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.I | re.S)
+            if title_match:
+                title_text = re.sub(r"<[^>]+>", " ", title_match.group(1))
+                title = re.sub(r"\s+", " ", html.unescape(title_text)).strip()
+            else:
+                title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+                title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
             parser = VisibleText()
             parser.feed(raw)
             raw_text = "\n".join(parser.parts)
