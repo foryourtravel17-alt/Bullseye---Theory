@@ -115,8 +115,6 @@ if payment.is_file():
     source = payment.read_text(encoding="utf-8")
     lower = source.lower()
     if r"\n<section" in source:
-        errors.append("payment.html: literal escaped newline is present before the indicator plan")
-    if r"\n<section" in source:
         errors.append("payment.html: literal escaped newline is present before course details")
     for phrase in ("premium telegram", "website analyzer", "bullseye india indicator", "₹1,999", "₹9,999"):
         if phrase in lower:
