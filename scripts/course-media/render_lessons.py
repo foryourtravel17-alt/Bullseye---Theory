@@ -363,7 +363,7 @@ def main():
             "duration_target_met": (720 <= video_duration <= 900) if n <= 10 else (90 <= video_duration <= 150), "resolution": "1920x1080",
             "video_codec": "h264", "audio_codec": "aac",
             "narration": "espeak-ng synthetic draft voice; requires human voice approval",
-            "visuals": "generated branded educational text slides; static draft visuals require chart-animation review",
+            "visuals": "branded slides with deterministic synthetic OHLCV chart cards and support/resistance context; static visuals are placeholders, not animated lesson-specific chart walkthroughs",
             "approval": "NOT APPROVED FOR STUDENT RELEASE"
         })
         shutil.rmtree(lesson_dir)
