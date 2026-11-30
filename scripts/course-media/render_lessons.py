@@ -225,15 +225,15 @@ def main():
             elapsed += duration
         with audio_list.open("w", encoding="utf-8") as f:
             for audio_path in audio_files:
-                f.write(f"file '{audio_path.resolve().as_posix()}'\\n")
+                f.write(f"file '{audio_path.resolve().as_posix()}'\n")
         narration_wav = lesson_dir / "narration.wav"
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(audio_list),
              "-c:a", "pcm_s16le", str(narration_wav)])
         with slide_list.open("w", encoding="utf-8") as f:
             for slide_path, audio_path in zip(slide_files, audio_files):
-                f.write(f"file '{slide_path.resolve().as_posix()}'\\n")
-                f.write(f"duration {audio_duration(audio_path):.3f}\\n")
-            f.write(f"file '{slide_files[-1].resolve().as_posix()}'\\n")
+                f.write(f"file '{slide_path.resolve().as_posix()}'\n")
+                f.write(f"duration {audio_duration(audio_path):.3f}\n")
+            f.write(f"file '{slide_files[-1].resolve().as_posix()}'\n")
         video = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.mp4"
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(slide_list),
              "-i", str(narration_wav), "-t", f"{elapsed:.3f}", "-r", str(FPS),
@@ -245,7 +245,7 @@ def main():
         captions = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.srt"
         with captions.open("w", encoding="utf-8") as f:
             for i, (start, end, text) in enumerate(srt, 1):
-                f.write(f"{i}\\n{srt_time(start)} --> {srt_time(end)}\\n{text}\\n\\n")
+                f.write(f"{i}\n{srt_time(start)} --> {srt_time(end)}\n{text}\n\n")
         probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                 "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
                                check=True, capture_output=True, text=True)
@@ -264,8 +264,8 @@ def main():
             "approval": "NOT APPROVED FOR STUDENT RELEASE"
         })
         shutil.rmtree(lesson_dir)
-        target_seconds = 720 if n <= 10 else 120
-        target_status = "PASS" if duration >= target_seconds else "SHORT_DRAFT"
+        target_min, target_max = (720, 900) if n <= 10 else (90, 150)
+        target_status = "PASS" if target_min <= duration <= target_max else ("SHORT_DRAFT" if duration < target_min else "OVER_TARGET")
         print(f"{target_status} lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({duration:.1f}s; source words={sum(len(x.split()) for x in source_lines)})", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Built {len(manifest['lessons'])} draft videos in {OUT}")
