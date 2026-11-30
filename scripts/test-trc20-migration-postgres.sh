@@ -190,4 +190,6 @@ end;
 $revocation$;
 
 select count(*) from public.admin_list_indicator_members();
+SQL
+
 echo "PASS: retired payment routes, manual-only indicator entitlement, verified admin activation, revocation and course separation."
