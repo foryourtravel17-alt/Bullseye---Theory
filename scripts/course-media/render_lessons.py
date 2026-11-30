@@ -56,7 +56,7 @@ def clean_lines(text: str) -> list[str]:
     out, seen = [], set()
     for raw in re.split(r"[\n\r]+", text):
         s = re.sub(r"\s+", " ", raw).strip(" •|—–-")
-        if len(s) < 35 or len(s) > 1100:
+        if len(s) < 22 or len(s) > 1100:
             continue
         if s.lower() in IGNORE or s.lower() in seen:
             continue
@@ -67,20 +67,60 @@ def clean_lines(text: str) -> list[str]:
     return out
 
 def extract_lesson(n: int) -> tuple[str, list[str], str]:
-    path = ROOT / f"lesson-{n}.html"
-    if not path.exists():
-        raise FileNotFoundError(f"Missing lesson source: {path}")
-    raw = path.read_text(encoding="utf-8")
-    title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
-    title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else f"Lesson {n}"
-    parser = VisibleText()
-    parser.feed(raw)
-    lines = clean_lines("\n".join(parser.parts))
+    html_path = ROOT / f"lesson-{n}.html"
+    source_map = {
+        1: "lessons/what-is-trading.pdf",
+        2: "lessons/lesson-2-how-financial-markets-work.pdf",
+        3: "lessons/lesson-3-understanding-stocks-forex-and-crypto.pdf",
+        4: "lessons/lesson-4-understanding-market-structure-and-price-action.pdf",
+        5: "lessons/lesson_5_candlestick_patterns.pptx",
+        6: "lessons/lesson_6_repaired_compatible.pptx",
+        7: "lessons/lesson_7_support_resistance_complete.pptx",
+        8: "lessons/lesson_8_breakouts_and_retests.pptx",
+        9: "lessons/lesson_9_risk_management.pptx",
+        10: "lessons/lesson_10_trading_psychology_and_discipline.pptx",
+    }
+    source = ROOT / source_map[n] if n in source_map else html_path
+    if not source.exists():
+        raise FileNotFoundError(f"Missing lesson source: {source}")
+    title = f"Lesson {n}"
+    if source.suffix.lower() == ".pdf":
+        reader = PdfReader(str(source))
+        raw_parts = [page.extract_text() or "" for page in reader.pages]
+        raw_text = "\n".join(raw_parts)
+    elif source.suffix.lower() == ".pptx":
+        deck = Presentation(str(source))
+        raw_parts = []
+        for slide in deck.slides:
+            for shape in slide.shapes:
+                if getattr(shape, "has_text_frame", False):
+                    raw_parts.append(shape.text)
+                if getattr(shape, "has_table", False):
+                    for row in shape.table.rows:
+                        raw_parts.append(" — ".join(cell.text for cell in row.cells))
+        raw_text = "\n".join(raw_parts)
+    else:
+        raw = source.read_text(encoding="utf-8")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+        title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
+        parser = VisibleText()
+        parser.feed(raw)
+        raw_text = "\n".join(parser.parts)
+    lines = clean_lines(raw_text)
+    if len(lines) < 3 and html_path.exists() and source != html_path:
+        # Fallback only when the primary document has no extractable text.
+        raw = html_path.read_text(encoding="utf-8")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+        title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
+        parser = VisibleText()
+        parser.feed(raw)
+        lines = clean_lines("\n".join(parser.parts))
+        source = html_path
     if len(lines) < 3:
-        raise RuntimeError(f"Not enough readable lesson text in {path}")
-    # Keep the first six meaningful source paragraphs/headings for a concise draft.
-    chosen = lines[:6]
-    return title, chosen, path.relative_to(ROOT).as_posix()
+        raise RuntimeError(f"Not enough readable source text in {source}")
+    if title == f"Lesson {n}":
+        title = lines[0][:95]
+    return title, lines[:36], source.relative_to(ROOT).as_posix()
 
 def wrap_text(draw, text, font, max_width):
     words, lines, current = text.split(), [], ""
@@ -204,7 +244,9 @@ def main():
         manifest["lessons"].append({
             "lesson": n, "source": source_path, "title": title,
             "video": video.name, "captions": captions.name,
-            "duration_seconds": round(duration, 2), "resolution": "1920x1080",
+            "duration_seconds": round(duration, 2), "source_word_count": sum(len(x.split()) for x in source_lines),
+            "target_duration": "12–15 minutes" if n <= 10 else "about 2 minutes",
+            "duration_target_met": duration >= (720 if n <= 10 else 90), "resolution": "1920x1080",
             "video_codec": "h264", "audio_codec": "aac",
             "narration": "espeak-ng synthetic draft voice; requires human voice approval",
             "visuals": "generated educational text slides with slow zoom; requires visual review",
