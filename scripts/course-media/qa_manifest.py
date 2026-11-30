@@ -38,8 +38,9 @@ def main():
         v = next((s for s in streams if s.get("codec_type") == "video"), {})
         a = next((s for s in streams if s.get("codec_type") == "audio"), {})
         duration = float(info.get("format", {}).get("duration", 0))
-        target = 720 if n <= 10 else 120
-        duration_ok = duration >= target
+        minimum, maximum = (720, 900) if n <= 10 else (90, 150)
+        duration_ok = minimum <= duration <= maximum
+        duration_status = "PASS" if duration_ok else ("SHORT DRAFT" if duration < minimum else "OVER TARGET")
         if v.get("codec_name") != "h264" or (v.get("width"), v.get("height")) != (1920, 1080):
             failures.append(f"Lesson {n}: unexpected video codec or dimensions")
         if a.get("codec_name") != "aac":
@@ -47,7 +48,7 @@ def main():
         if not captions.exists() or not captions.read_text(encoding="utf-8").strip():
             failures.append(f"Lesson {n}: captions empty")
         rows.append((n, item["title"], round(duration, 1), item.get("source_word_count", 0),
-                     "PASS" if duration_ok else "SHORT DRAFT"))
+                     duration_status))
     report = [
         "# Bullseye Theory Course Media QA",
         "",
@@ -62,7 +63,7 @@ def main():
                "- Synthetic eSpeak narration requires owner voice approval.",
                "- Static text-slide visuals require chart/animation and instructional design review.",
                "- Content accuracy, spelling, captions, mobile playback and accessibility require human QA.",
-               "- A duration PASS is only a length check, not proof of teaching completeness or quality."]
+               "- Target ranges: Lessons 1–10 = 720–900 seconds; Lesson 11 = 90–150 seconds.\n               - A duration PASS is only a length check, not proof of teaching completeness or quality."]
     if failures:
         report += ["", "## Technical failures"] + [f"- {x}" for x in failures]
     (OUT / "qa-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
