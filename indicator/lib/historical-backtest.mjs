@@ -89,6 +89,8 @@ export function runHistoricalBacktest(inputCandles, timeframe, { excludeLast = t
     evaluatedCandleCount: candles.length,
     lastRowExcluded: excludeLast && inputCandles.length > 0,
     volumeAvailable: candles.length > 0 && candles.every((candle) => Number.isFinite(candle.volume)),
+    firstEvaluatedTime: candles[0]?.time ?? null,
+    lastEvaluatedTime: candles.at(-1)?.time ?? null,
     trackedZoneLimit: MAX_TRACKED_ZONES,
     signalCount: signals.length,
     signals
