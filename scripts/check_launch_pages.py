@@ -116,8 +116,8 @@ if payment.is_file():
     lower = source.lower()
     if r"\n<section" in source:
         errors.append("payment.html: literal escaped newline is present before the indicator plan")
-    if "website-based historical analyzer" not in lower or "<h2>website analyzer</h2>" not in lower:
-        errors.append("payment.html: indicator description must match the website analyzer v1 product")
+    if r"\n<section" in source:
+        errors.append("payment.html: literal escaped newline is present before course details")
     for phrase in ("premium telegram", "website analyzer", "bullseye india indicator", "₹1,999", "₹9,999"):
         if phrase in lower:
             errors.append(f"payment.html: non-course product must not appear in the public course activation page: {phrase}")
