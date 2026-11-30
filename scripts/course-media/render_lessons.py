@@ -43,11 +43,11 @@ TITLE_BY_LESSON = {
     4: "Market Structure & Price Action",
     5: "Candlestick Patterns",
     6: "Trend Structure & Market Reading",
-    7: "Support & Resistance",
+    7: "Support & Resistance Zones",
     8: "Breakouts & Retests",
     9: "Risk Management",
     10: "Trading Psychology & Discipline",
-    11: "Putting the Full Trading System Together",
+    11: "Complete Course Revision",
 }
 
 class VisibleText(HTMLParser):
