@@ -11,7 +11,7 @@ OUT = ROOT / "course-media-output"
 def probe(path):
     raw = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries",
-        "stream=codec_type,codec_name,width,height,duration", "-show_entries",
+        "stream=codec_type,codec_name,width,height,duration,sample_rate", "-show_entries",
         "format=duration", "-of", "json", str(path)
     ], text=True)
     return json.loads(raw)
