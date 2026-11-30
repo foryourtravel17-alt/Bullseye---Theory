@@ -205,45 +205,47 @@ def main():
             beats.append((f"KEY IDEA {i:02d}", line))
         beats.append(("PRACTICE BEFORE YOU TRADE", "Treat every chart example as educational. There are no guaranteed outcomes. Define risk first, wait for confirmed evidence, and review decisions without hindsight bias."))
         total = len(beats)
-        concat_file = lesson_dir / "segments.txt"
+        # Render all slide images and narration first, then encode the entire lesson once.
+        # This avoids one expensive H.264 encode per source paragraph.
+        slide_list = lesson_dir / "slides.txt"
+        audio_list = lesson_dir / "audio-segments.txt"
         srt = []
         elapsed = 0.0
-        segment_files = []
         audio_files = []
+        slide_files = []
         for i, (heading, narration) in enumerate(beats, 1):
             audio = lesson_dir / f"audio-{i:02d}.wav"
             slide = lesson_dir / f"slide-{i:02d}.png"
-            segment = lesson_dir / f"segment-{i:02d}.mp4"
             run(["espeak-ng", "-v", "en-us", "-s", "142", "-p", "38", "-a", "165", "-w", str(audio), narration])
             duration = audio_duration(audio)
             audio_files.append(audio)
+            slide_files.append(slide)
             make_slide(n, title, heading, narration, i, total, slide)
-            # Keep the draft build lightweight and deterministic; motion can be added in the premium edit pass.
-            vf = f"scale={WIDTH}:{HEIGHT},format=yuv420p"
-            run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(slide), "-i", str(audio),
-                 "-vf", vf, "-t", f"{duration:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "ultrafast",
-                 "-crf", "25", "-c:a", "aac", "-b:a", "128k", "-shortest", str(segment)])
-            segment_files.append(segment)
             srt.extend(caption_entries(narration, elapsed, duration))
             elapsed += duration
-        with concat_file.open("w", encoding="utf-8") as f:
-            for seg in segment_files:
-                f.write(f"file '{seg.resolve().as_posix()}'\n")
-        video = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.mp4"
-        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-             "-c", "copy", "-movflags", "+faststart", str(video)])
-        audio_concat = lesson_dir / "audio-segments.txt"
-        with audio_concat.open("w", encoding="utf-8") as f:
+        with audio_list.open("w", encoding="utf-8") as f:
             for audio_path in audio_files:
-                f.write(f"file '{audio_path.resolve().as_posix()}'\n")
+                f.write(f"file '{audio_path.resolve().as_posix()}'\\n")
+        narration_wav = lesson_dir / "narration.wav"
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(audio_list),
+             "-c:a", "pcm_s16le", str(narration_wav)])
+        with slide_list.open("w", encoding="utf-8") as f:
+            for slide_path, audio_path in zip(slide_files, audio_files):
+                f.write(f"file '{slide_path.resolve().as_posix()}'\\n")
+                f.write(f"duration {audio_duration(audio_path):.3f}\\n")
+            f.write(f"file '{slide_files[-1].resolve().as_posix()}'\\n")
+        video = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.mp4"
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(slide_list),
+             "-i", str(narration_wav), "-t", f"{elapsed:.3f}", "-r", str(FPS),
+             "-vf", f"scale={WIDTH}:{HEIGHT},format=yuv420p",
+             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "25",
+             "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(video)])
         narration_master = OUT / f"Bullseye-Lesson-{n:02d}-Narration-DRAFT.mp3"
-        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(audio_concat),
-             "-c:a", "libmp3lame", "-b:a", "128k", str(narration_master)])
+        run(["ffmpeg", "-y", "-i", str(narration_wav), "-c:a", "libmp3lame", "-b:a", "128k", str(narration_master)])
         captions = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.srt"
         with captions.open("w", encoding="utf-8") as f:
             for i, (start, end, text) in enumerate(srt, 1):
-                f.write(f"{i}\n{srt_time(start)} --> {srt_time(end)}\n{text}\n\n")
-        # Verify output metadata and non-empty caption/video files.
+                f.write(f"{i}\\n{srt_time(start)} --> {srt_time(end)}\\n{text}\\n\\n")
         probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                 "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
                                check=True, capture_output=True, text=True)
@@ -255,7 +257,7 @@ def main():
             "video": video.name, "captions": captions.name, "narration_master": narration_master.name,
             "duration_seconds": round(duration, 2), "source_word_count": sum(len(x.split()) for x in source_lines),
             "target_duration": "12–15 minutes" if n <= 10 else "about 2 minutes",
-            "duration_target_met": duration >= (720 if n <= 10 else 90), "resolution": "1920x1080",
+            "duration_target_met": (720 <= duration <= 900) if n <= 10 else (90 <= duration <= 150), "resolution": "1920x1080",
             "video_codec": "h264", "audio_codec": "aac",
             "narration": "espeak-ng synthetic draft voice; requires human voice approval",
             "visuals": "generated branded educational text slides; static draft visuals require chart-animation review",
