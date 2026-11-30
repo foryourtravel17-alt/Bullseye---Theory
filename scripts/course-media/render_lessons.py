@@ -166,7 +166,7 @@ def draw_illustrative_chart(draw, lesson_no: int, index: int, total: int):
                            fill=(7, 18, 16), outline=LINE, width=3)
     draw.text((x0 + 28, y0 + 22), "ILLUSTRATIVE CHART  /  SYNTHETIC OHLCV",
               font=ImageFont.truetype(BOLD, 18), fill=GOLD)
-    left, top, right, bottom = x0 + 38, y0 + 82, x1 - 35, y1 - 72
+    left, top, right, bottom = x0 + 38, y0 + 82, x1 - 35, y1 - 110
     plot_h = bottom - top
     plot_w = right - left
     for k in range(1, 5):
