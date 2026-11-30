@@ -120,7 +120,7 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
         raise RuntimeError(f"Not enough readable source text in {source}")
     if title == f"Lesson {n}":
         title = lines[0][:95]
-    return title, lines[:36], source.relative_to(ROOT).as_posix()
+    return title, lines, source.relative_to(ROOT).as_posix()
 
 def wrap_text(draw, text, font, max_width):
     words, lines, current = text.split(), [], ""
@@ -258,11 +258,13 @@ def main():
             "duration_target_met": duration >= (720 if n <= 10 else 90), "resolution": "1920x1080",
             "video_codec": "h264", "audio_codec": "aac",
             "narration": "espeak-ng synthetic draft voice; requires human voice approval",
-            "visuals": "generated educational text slides with slow zoom; requires visual review",
+            "visuals": "generated branded educational text slides; static draft visuals require chart-animation review",
             "approval": "NOT APPROVED FOR STUDENT RELEASE"
         })
         shutil.rmtree(lesson_dir)
-        print(f"PASS lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({duration:.1f}s)", flush=True)
+        target_seconds = 720 if n <= 10 else 120
+        target_status = "PASS" if duration >= target_seconds else "SHORT_DRAFT"
+        print(f"{target_status} lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({duration:.1f}s; source words={sum(len(x.split()) for x in source_lines)})", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Built {len(manifest['lessons'])} draft videos in {OUT}")
 
