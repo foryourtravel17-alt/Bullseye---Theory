@@ -25,6 +25,7 @@ test('is deterministic and excludes the possibly unfinished last row by default'
   assert.equal(first.evaluatedCandleCount, 99);
   assert.equal(first.lastRowExcluded, true);
   assert.equal(first.pineRuntimeExecuted, false);
+  assert.equal(first.trackedZoneLimit, 120);
 });
 
 test('including the final row is an explicit opt-in', () => {
