@@ -89,15 +89,18 @@ if (existsSync(membershipPath)) {
   const membership = readFileSync(membershipPath, "utf8");
   for (const marker of [
     "₹999",
-    "₹1,999",
-    "₹9,999",
-    "MANUAL ENROLMENT — NO WEBSITE CHECKOUT.",
-    "Checkout and payment methods are inactive on this website.",
-    "Do not send money or cryptocurrency based on old or unofficial instructions.",
-    "administrator manually enables course access",
-    "Premium Bundle is intended to include the Complete Course"
+    "MANUAL ENROLMENT ONLY",
+    "NO WEBSITE CHECKOUT",
+    "enrollment closed",
+    "payment methods are inactive",
+    "do not send money",
+    "85-day course access",
+    "recorded video library is not included"
   ]) {
-    if (!membership.includes(marker)) errors.push("membership.html is missing pricing/payment guardrail: " + marker);
+    if (!membership.toLowerCase().includes(marker.toLowerCase())) errors.push("membership.html is missing course-only launch guardrail: " + marker);
+  }
+  for (const retiredOffer of ["₹1,999", "₹9,999", "Premium Bundle", "Premium Telegram", "Bullseye India Indicator", "Website Analyzer"]) {
+    if (membership.toLowerCase().includes(retiredOffer.toLowerCase())) errors.push("membership.html must not promote paused offers: " + retiredOffer);
   }
 }
 

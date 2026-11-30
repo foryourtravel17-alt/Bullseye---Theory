@@ -91,7 +91,7 @@ if index.is_file():
         errors.append("index.html: canonical URL must use the Cloudflare production origin, not a preview URL")
     if "bullseye-theory-secure-preview.onrender.com" in source:
         errors.append("index.html: canonical URL must never point to the Render preview")
-    for phrase in ("MANUAL ENROLMENT", "NO ONLINE CHECKOUT", "₹999", "₹9,999", "VIEW PLANS & PRICING"):
+    for phrase in ("MANUAL ENROLMENT", "NO ONLINE CHECKOUT", "₹999", "VIEW COURSE ACCESS", "11 LESSONS"):
         if phrase not in source:
             errors.append(f"index.html: missing closed-enrollment marker: {phrase}")
     if "START THE COURSE" in source or "ENROLL NOW" in source:
@@ -115,16 +115,21 @@ if payment.is_file():
     source = payment.read_text(encoding="utf-8")
     lower = source.lower()
     if r"\n<section" in source:
-        errors.append("payment.html: literal escaped newline is present before the indicator plan")
-    if "website-based historical analyzer" not in lower or "<h2>website analyzer</h2>" not in lower:
-        errors.append("payment.html: indicator description must match the website analyzer v1 product")
-    for phrase in ("tradingview toolkit", "invite-only access", "tradingview invite"):
+        errors.append("payment.html: literal escaped newline is present before course details")
+    for phrase in ("premium telegram", "website analyzer", "bullseye india indicator", "₹1,999", "₹9,999"):
         if phrase in lower:
-            errors.append(f"payment.html: outdated TradingView delivery claim remains: {phrase}")
+            errors.append(f"payment.html: non-course product must not appear in the public course activation page: {phrase}")
+    if "<h2>bullseye theory complete course</h2>" not in lower or "₹999" not in source:
+        errors.append("payment.html: the ₹999 Complete Course must be the only public activation offer")
 
 membership_source = (ROOT / "membership.html").read_text(encoding="utf-8").lower()
-if "tradingview csv export" in membership_source:
-    errors.append("membership.html: customers must not be told that a paid TradingView export is required")
+for phrase in ("premium bundle", "bullseye india indicator", "₹1,999", "₹9,999"):
+    if phrase in membership_source:
+        errors.append(f"membership.html: non-course product must not be promoted in the course-first release: {phrase}")
+if "complete course" not in membership_source or "₹999" not in membership_source:
+    errors.append("membership.html: the ₹999 Complete Course must be the only public offer")
+if "recorded video library is not included" not in membership_source:
+    errors.append("membership.html: disclose that recorded videos are not included in the current release candidate")
 
 for rel in ("privacy.html", "legal.html"):
     path = ROOT / rel
