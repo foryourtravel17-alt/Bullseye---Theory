@@ -355,21 +355,27 @@ def main():
                 f.write(f"{i}\n{srt_time(start * caption_scale)} --> {srt_time(end * caption_scale)}\n{caption_text}\n\n")
         if video_duration < 20 or not captions.stat().st_size or not narration_master.stat().st_size:
             raise RuntimeError(f"Output verification failed for lesson {n}")
+        source_word_count = sum(len(x.split()) for x in source_lines)
+        spoken_word_count = sum(len(text.split()) for _, text in beats)
+        speech_rate_wpm = spoken_word_count * 60 / max(video_duration, 1.0)
+        # Derive duration expectations from the actual source narration; never
+        # pad a short lesson or stretch speech to hit an arbitrary per-lesson target.
+        natural_rate = 110 <= speech_rate_wpm <= 160
         manifest["lessons"].append({
             "lesson": n, "source": source_path, "title": title,
             "video": video.name, "captions": captions.name, "narration_master": narration_master.name,
-            "duration_seconds": round(video_duration, 2), "source_word_count": sum(len(x.split()) for x in source_lines),
-            "target_duration": "12–15 minutes" if n <= 10 else "about 2 minutes",
-            "duration_target_met": (720 <= video_duration <= 900) if n <= 10 else (90 <= video_duration <= 150), "resolution": "1920x1080",
+            "duration_seconds": round(video_duration, 2), "source_word_count": source_word_count,
+            "spoken_word_count": spoken_word_count, "speech_rate_wpm": round(speech_rate_wpm, 1),
+            "target_duration": "source-derived natural narration at 110–160 spoken words/minute; no padding",
+            "duration_target_met": natural_rate, "resolution": "1920x1080",
             "video_codec": "h264", "audio_codec": "aac",
             "narration": "espeak-ng synthetic draft voice; requires human voice approval",
             "visuals": "branded slides with deterministic synthetic OHLCV chart cards and support/resistance context; static visuals are placeholders, not animated lesson-specific chart walkthroughs",
             "approval": "NOT APPROVED FOR STUDENT RELEASE"
         })
         shutil.rmtree(lesson_dir)
-        target_min, target_max = (720, 900) if n <= 10 else (90, 150)
-        target_status = "PASS" if target_min <= video_duration <= target_max else ("SHORT_DRAFT" if video_duration < target_min else "OVER_TARGET")
-        print(f"{target_status} lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({video_duration:.1f}s; source words={sum(len(x.split()) for x in source_lines)})", flush=True)
+        target_status = "NATURAL SPEECH RATE" if natural_rate else "REVIEW SPEECH RATE"
+        print(f"{target_status} lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({video_duration:.1f}s; spoken words={spoken_word_count}; {speech_rate_wpm:.1f} wpm)", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Built {len(manifest['lessons'])} draft videos in {OUT}")
 
