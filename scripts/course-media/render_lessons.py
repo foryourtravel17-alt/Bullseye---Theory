@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import random
 import shutil
 import subprocess
 import wave
@@ -158,6 +159,67 @@ def wrap_text(draw, text, font, max_width):
         lines.append(current)
     return lines
 
+def draw_illustrative_chart(draw, lesson_no: int, index: int, total: int):
+    """Render a deterministic synthetic OHLCV chart; never represents live market data."""
+    x0, y0, x1, y1 = 1120, 380, 1750, 875
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=22,
+                           fill=(7, 18, 16), outline=LINE, width=3)
+    draw.text((x0 + 28, y0 + 22), "ILLUSTRATIVE CHART  /  SYNTHETIC OHLCV",
+              font=ImageFont.truetype(BOLD, 18), fill=GOLD)
+    left, top, right, bottom = x0 + 38, y0 + 82, x1 - 35, y1 - 72
+    plot_h = bottom - top
+    plot_w = right - left
+    for k in range(1, 5):
+        gy = top + int(plot_h * k / 5)
+        draw.line((left, gy, right, gy), fill=(24, 48, 41), width=1)
+    for k in range(1, 7):
+        gx = left + int(plot_w * k / 7)
+        draw.line((gx, top, gx, bottom), fill=(19, 39, 34), width=1)
+
+    rng = random.Random(10000 + lesson_no * 101 + index * 13)
+    prices = [100.0]
+    for _ in range(36):
+        prices.append(prices[-1] + rng.uniform(-1.45, 1.45))
+    lo, hi = min(prices) - 2.2, max(prices) + 2.2
+    def py(price):
+        return int(bottom - (price - lo) / (hi - lo) * plot_h)
+    gap = plot_w / 36
+    candle_w = max(7, int(gap * 0.48))
+    visible = max(12, min(36, 12 + int((index - 1) / max(1, total - 1) * 24)))
+    for i in range(visible):
+        op = prices[i]
+        cl = prices[i + 1]
+        wick_hi = max(op, cl) + rng.uniform(0.1, 1.0)
+        wick_lo = min(op, cl) - rng.uniform(0.1, 1.0)
+        cx = int(left + (i + 0.5) * gap)
+        rising = cl >= op
+        candle_color = GREEN if rising else GOLD
+        draw.line((cx, py(wick_hi), cx, py(wick_lo)), fill=candle_color, width=2)
+        ya, yb = sorted((py(op), py(cl)))
+        if yb - ya < 4:
+            yb = ya + 4
+        draw.rectangle((cx - candle_w // 2, ya, cx + candle_w // 2, yb),
+                       fill=candle_color, outline=candle_color)
+        volume_h = rng.randint(12, 42)
+        draw.rectangle((cx - candle_w // 2, bottom + 12,
+                        cx + candle_w // 2, bottom + 12 + volume_h),
+                       fill=(53, 94, 76) if rising else (111, 82, 52))
+    # Illustrative horizontal context levels only; deliberately no entry/exit marker.
+    for level, label, color in [
+        (lo + (hi - lo) * 0.72, "RESISTANCE", GOLD),
+        (lo + (hi - lo) * 0.30, "SUPPORT", GREEN),
+    ]:
+        yy = py(level)
+        draw.line((left, yy, right, yy), fill=color, width=2)
+        draw.rounded_rectangle((right - 126, yy - 16, right - 8, yy + 14),
+                               radius=6, fill=(16, 32, 26), outline=color, width=1)
+        draw.text((right - 117, yy - 12), label, font=ImageFont.truetype(BOLD, 12), fill=color)
+    draw.text((left, y1 - 43), "PRICE ACTION  •  VOLUME CONTEXT  •  NO SIGNAL",
+              font=ImageFont.truetype(BOLD, 15), fill=MUTED)
+    draw.text((x0 + 28, y1 + 16), "SYNTHETIC EXAMPLE — NOT LIVE MARKET DATA",
+              font=ImageFont.truetype(BOLD, 15), fill=GOLD)
+
+
 def make_slide(lesson_no: int, title: str, heading: str, body: str, index: int, total: int, dest: Path):
     image = Image.new("RGB", (WIDTH, HEIGHT), BG)
     d = ImageDraw.Draw(image)
@@ -169,18 +231,24 @@ def make_slide(lesson_no: int, title: str, heading: str, body: str, index: int, 
     d.rounded_rectangle((78, 70, WIDTH-78, HEIGHT-70), radius=34, fill=PANEL, outline=LINE, width=3)
     d.text((130, 120), "BULLSEYE THEORY  /  LEARN  •  TRADE  •  GROW", font=ImageFont.truetype(BOLD, 24), fill=GREEN)
     d.text((130, 190), f"LESSON {lesson_no:02d}   /   STUDY MODULE", font=ImageFont.truetype(BOLD, 21), fill=GOLD)
-    d.text((130, 250), title[:95], font=ImageFont.truetype(BOLD, 38), fill=WHITE)
-    d.line((130, 330, WIDTH-130, 330), fill=LINE, width=3)
-    heading_font = ImageFont.truetype(BOLD, 54)
-    body_font = ImageFont.truetype(FONT, 38)
+    title_font = ImageFont.truetype(BOLD, 34)
+    title_lines = wrap_text(d, title, title_font, 900)[:2]
+    ty = 245
+    for line in title_lines:
+        d.text((130, ty), line, font=title_font, fill=WHITE)
+        ty += 44
+    d.line((130, 340, WIDTH-130, 340), fill=LINE, width=3)
+    heading_font = ImageFont.truetype(BOLD, 42)
+    body_font = ImageFont.truetype(FONT, 29)
     y = 395
-    for line in wrap_text(d, heading, heading_font, WIDTH-300)[:2]:
+    for line in wrap_text(d, heading, heading_font, 900)[:2]:
         d.text((130, y), line, font=heading_font, fill=GREEN)
-        y += 70
-    y += 25
-    for line in wrap_text(d, body, body_font, WIDTH-300)[:7]:
-        d.text((130, y), line, font=body_font, fill=WHITE)
         y += 58
+    y += 20
+    for line in wrap_text(d, body, body_font, 900)[:9]:
+        d.text((130, y), line, font=body_font, fill=WHITE)
+        y += 43
+    draw_illustrative_chart(d, lesson_no, index, total)
     d.rounded_rectangle((130, HEIGHT-180, WIDTH-130, HEIGHT-130), radius=12, fill=(17, 34, 28), outline=LINE, width=2)
     d.text((155, HEIGHT-169), "DRAFT VOICEOVER + VISUALS  •  EDUCATIONAL ONLY  •  NOT A LIVE SIGNAL", font=ImageFont.truetype(BOLD, 18), fill=GOLD)
     d.text((WIDTH-270, HEIGHT-112), f"{index:02d} / {total:02d}", font=ImageFont.truetype(BOLD, 20), fill=MUTED)
