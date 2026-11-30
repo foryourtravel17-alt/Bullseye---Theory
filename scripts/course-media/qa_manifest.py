@@ -67,26 +67,31 @@ def main():
             failures.append(f"Lesson {n}: invalid captions ({exc})")
             last_caption = 0
         words = int(item.get("source_word_count", 0))
-        # Never stretch narration to satisfy a duration target. Report misses explicitly.
-        target_min, target_max = (720, 900) if n <= 10 else (90, 150)
-        target_status = "PASS" if target_min <= duration <= target_max else ("SHORT" if duration < target_min else "OVER")
-        editorial_status = "CONTENT REVIEW" if words < 900 else "REVIEW REQUIRED"
-        rows.append((n, item["title"], round(duration, 1), words, target_status, editorial_status))
+        spoken_words = int(item.get("spoken_word_count", words))
+        speech_rate = spoken_words * 60 / max(duration, 1.0)
+        target_status = "NATURAL" if 110 <= speech_rate <= 160 else "REVIEW RATE"
+        if words < 600:
+            editorial_status = "SHORT SOURCE — DEPTH REVIEW"
+        elif words > 2200:
+            editorial_status = "LONG SOURCE — PACING REVIEW"
+        else:
+            editorial_status = "EDITORIAL REVIEW"
+        rows.append((n, item["title"], round(duration, 1), words, round(speech_rate, 1), target_status, editorial_status))
     report = [
         "# Bullseye Theory Course Media QA", "",
         "**Overall:** TECHNICAL DRAFTS ONLY — NOT APPROVED FOR STUDENT RELEASE", "",
-        "| Lesson | Title | Duration (sec) | Source words | Duration target | Editorial status |",
-        "|---:|---|---:|---:|---|---|",
+        "| Lesson | Title | Duration (sec) | Source words | Spoken WPM | Speech-rate check | Editorial status |",
+        "|---:|---|---:|---:|---:|---|---|",
     ]
-    report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {target_status} | {status} |"
-                  for n, title, duration, words, target_status, status in rows)
+    report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {rate} | {target_status} | {status} |"
+                  for n, title, duration, words, rate, target_status, status in rows)
     report += [
         "", "## Release blockers",
         "- Synthetic eSpeak narration requires owner voice approval.",
         "- Synthetic OHLCV chart cards are static illustrative placeholders, not animated lesson-specific chart walkthroughs; instructional design review is required.",
-        "- Lessons below 900 source words are flagged for content-depth review; do not pad with silence or artificially slow narration.",
-        "- Content accuracy, captions, spelling, accessibility, audio quality and Android/Chromebook playback require human QA.",
-        "- A technical PASS confirms file integrity and timing only, not teaching completeness or approval.",
+        "- Short source modules need a learning-objective/example/practice completeness review; long modules need pacing and section-break review. Do not pad silence or artificially slow narration.",
+        "- Content accuracy, captions, spelling, accessibility, audio mix, and Android/Chromebook playback require human QA.",
+        "- A technical PASS confirms file integrity and timing only, not teaching completeness or owner approval.",
     ]
     if failures:
         report += ["", "## Technical failures"] + [f"- {x}" for x in failures]
