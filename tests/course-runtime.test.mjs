@@ -99,17 +99,26 @@ test("all 11 lesson quiz interfaces match the server-side answer-key contract", 
   }
 });
 
-test("membership page does not promise unavailable course video or unverified intraday data", async () => {
+test("public course pages are course-first, manual-only, and disclose the current media gap", async () => {
   const { readFile } = await import("node:fs/promises");
   const { fileURLToPath } = await import("node:url");
   const { dirname, resolve } = await import("node:path");
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const page = await readFile(resolve(root, "membership.html"), "utf8");
-  assert.match(page, /Interactive 11-lesson learning path/);
-  assert.doesNotMatch(page, /Recorded video breakdowns/);
-  assert.match(page, /TradingView Free CSV export is not available/);
-  assert.match(page, /no permitted free 15m\/1h source has been verified/);
-  assert.match(page, /COMING SOON — ENROLLMENT CLOSED/);
+  const membership = await readFile(resolve(root, "membership.html"), "utf8");
+  const payment = await readFile(resolve(root, "payment.html"), "utf8");
+  const terms = await readFile(resolve(root, "terms.html"), "utf8");
+  for (const page of [membership, payment, terms]) {
+    assert.match(page, /Complete Course/);
+    assert.match(page, /₹999/);
+    assert.doesNotMatch(page, /₹1,999|₹9,999|Premium Bundle|Premium Telegram|Bullseye India Indicator|Website Analyzer/);
+  }
+  assert.match(membership, /11 interactive lesson pages/);
+  assert.match(membership, /85-day access/);
+  assert.match(membership, /recorded video library is not included/i);
+  assert.match(membership, /Do not send money/i);
+  assert.match(membership, /Payment methods are inactive/i);
+  assert.match(payment, /does not collect money or transaction details/i);
+  assert.match(terms, /Only the Complete Course is offered in this release/);
 });
 
 test("course dashboard exposes only existing, entitlement-protected study downloads", async () => {
