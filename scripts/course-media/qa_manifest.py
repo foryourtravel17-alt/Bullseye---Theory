@@ -67,17 +67,19 @@ def main():
             failures.append(f"Lesson {n}: invalid captions ({exc})")
             last_caption = 0
         words = int(item.get("source_word_count", 0))
-        # Duration is reported, not padded to an arbitrary target. Content depth remains an editorial gate.
-        rows.append((n, item["title"], round(duration, 1), words,
-                     "CONTENT REVIEW" if words < 900 else "REVIEW REQUIRED"))
+        # Never stretch narration to satisfy a duration target. Report misses explicitly.
+        target_min, target_max = (720, 900) if n <= 10 else (90, 150)
+        target_status = "PASS" if target_min <= duration <= target_max else ("SHORT" if duration < target_min else "OVER")
+        editorial_status = "CONTENT REVIEW" if words < 900 else "REVIEW REQUIRED"
+        rows.append((n, item["title"], round(duration, 1), words, target_status, editorial_status))
     report = [
         "# Bullseye Theory Course Media QA", "",
         "**Overall:** TECHNICAL DRAFTS ONLY — NOT APPROVED FOR STUDENT RELEASE", "",
-        "| Lesson | Title | Duration (sec) | Source words | Editorial status |",
-        "|---:|---|---:|---:|---|",
+        "| Lesson | Title | Duration (sec) | Source words | Duration target | Editorial status |",
+        "|---:|---|---:|---:|---|---|",
     ]
-    report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {status} |"
-                  for n, title, duration, words, status in rows)
+    report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {target_status} | {status} |"
+                  for n, title, duration, words, target_status, status in rows)
     report += [
         "", "## Release blockers",
         "- Synthetic eSpeak narration requires owner voice approval.",
