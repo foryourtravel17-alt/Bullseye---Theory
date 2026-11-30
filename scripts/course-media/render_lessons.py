@@ -33,6 +33,22 @@ BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 IGNORE = {"bullseye theory", "back to dashboard", "mark lesson complete", "submit answer",
           "previous lesson", "next lesson", "logout", "login", "quiz", "check answer"}
 
+# Canonical module titles prevent PDF body text or HTML subtitle fragments from
+# being mistaken for the actual lesson title in generated media and manifests.
+TITLE_BY_LESSON = {
+    1: "What Is Trading?",
+    2: "How Financial Markets Work",
+    3: "Stocks, Forex & Crypto",
+    4: "Market Structure & Price Action",
+    5: "Candlestick Patterns",
+    6: "Trend Structure & Market Reading",
+    7: "Support & Resistance",
+    8: "Breakouts & Retests",
+    9: "Risk Management",
+    10: "Trading Psychology & Discipline",
+    11: "Putting the Full Trading System Together",
+}
+
 class VisibleText(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -125,6 +141,7 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
         raise RuntimeError(f"Not enough readable source text in {source}")
     if title == f"Lesson {n}":
         title = lines[0][:95]
+    title = TITLE_BY_LESSON.get(n, title)
     return title, lines, source.relative_to(ROOT).as_posix()
 
 def wrap_text(draw, text, font, max_width):
