@@ -209,12 +209,14 @@ def main():
         srt = []
         elapsed = 0.0
         segment_files = []
+        audio_files = []
         for i, (heading, narration) in enumerate(beats, 1):
             audio = lesson_dir / f"audio-{i:02d}.wav"
             slide = lesson_dir / f"slide-{i:02d}.png"
             segment = lesson_dir / f"segment-{i:02d}.mp4"
             run(["espeak-ng", "-v", "en-us", "-s", "142", "-p", "38", "-a", "165", "-w", str(audio), narration])
             duration = audio_duration(audio)
+            audio_files.append(audio)
             make_slide(n, title, heading, narration, i, total, slide)
             # Keep the draft build lightweight and deterministic; motion can be added in the premium edit pass.
             vf = f"scale={WIDTH}:{HEIGHT},format=yuv420p"
@@ -230,6 +232,13 @@ def main():
         video = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.mp4"
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
              "-c", "copy", "-movflags", "+faststart", str(video)])
+        audio_concat = lesson_dir / "audio-segments.txt"
+        with audio_concat.open("w", encoding="utf-8") as f:
+            for audio_path in audio_files:
+                f.write(f"file '{audio_path.resolve().as_posix()}'\n")
+        narration_master = OUT / f"Bullseye-Lesson-{n:02d}-Narration-DRAFT.mp3"
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(audio_concat),
+             "-c:a", "libmp3lame", "-b:a", "128k", str(narration_master)])
         captions = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.srt"
         with captions.open("w", encoding="utf-8") as f:
             for i, (start, end, text) in enumerate(srt, 1):
@@ -243,7 +252,7 @@ def main():
             raise RuntimeError(f"Output verification failed for lesson {n}")
         manifest["lessons"].append({
             "lesson": n, "source": source_path, "title": title,
-            "video": video.name, "captions": captions.name,
+            "video": video.name, "captions": captions.name, "narration_master": narration_master.name,
             "duration_seconds": round(duration, 2), "source_word_count": sum(len(x.split()) for x in source_lines),
             "target_duration": "12–15 minutes" if n <= 10 else "about 2 minutes",
             "duration_target_met": duration >= (720 if n <= 10 else 90), "resolution": "1920x1080",
@@ -252,7 +261,8 @@ def main():
             "visuals": "generated educational text slides with slow zoom; requires visual review",
             "approval": "NOT APPROVED FOR STUDENT RELEASE"
         })
-        print(f"PASS lesson {n:02d}: {video.name} ({duration:.1f}s)")
+        shutil.rmtree(lesson_dir)
+        print(f"PASS lesson {n:02d}: {video.name} + {captions.name} + {narration_master.name} ({duration:.1f}s)", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Built {len(manifest['lessons'])} draft videos in {OUT}")
 
