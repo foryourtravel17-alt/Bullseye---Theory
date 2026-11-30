@@ -266,7 +266,7 @@ def main():
         caption_scale = video_duration / elapsed if elapsed > 0 else 1.0
         with captions.open("w", encoding="utf-8") as f:
             for i, (start, end, caption_text) in enumerate(srt, 1):
-                f.write(f"{i}\\n{srt_time(start * caption_scale)} --> {srt_time(end * caption_scale)}\\n{caption_text}\\n\\n")
+                f.write(f"{i}\n{srt_time(start * caption_scale)} --> {srt_time(end * caption_scale)}\n{caption_text}\n\n")
         if video_duration < 20 or not captions.stat().st_size or not narration_master.stat().st_size:
             raise RuntimeError(f"Output verification failed for lesson {n}")
         manifest["lessons"].append({
