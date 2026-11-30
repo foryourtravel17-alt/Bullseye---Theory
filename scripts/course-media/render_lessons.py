@@ -73,12 +73,12 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
         2: "lessons/lesson-2-how-financial-markets-work.pdf",
         3: "lessons/lesson-3-understanding-stocks-forex-and-crypto.pdf",
         4: "lessons/lesson-4-understanding-market-structure-and-price-action.pdf",
-        5: "lessons/lesson_5_candlestick_patterns.pptx",
-        6: "lessons/lesson_6_repaired_compatible.pptx",
-        7: "lessons/lesson_7_support_resistance_complete.pptx",
-        8: "lessons/lesson_8_breakouts_and_retests.pptx",
-        9: "lessons/lesson_9_risk_management.pptx",
-        10: "lessons/lesson_10_trading_psychology_and_discipline.pptx",
+        5: "lessons/pdf/lesson_5_candlestick_patterns.pdf",
+        6: "lessons/pdf/lesson_6_repaired_compatible.pdf",
+        7: "lessons/pdf/lesson_7_support_resistance_complete.pdf",
+        8: "lessons/pdf/lesson_8_breakouts_and_retests.pdf",
+        9: "lessons/pdf/lesson_9_risk_management.pdf",
+        10: "lessons/pdf/lesson_10_trading_psychology_and_discipline.pdf",
     }
     source = ROOT / source_map[n] if n in source_map else html_path
     if not source.exists():
