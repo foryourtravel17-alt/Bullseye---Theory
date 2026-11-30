@@ -30,6 +30,7 @@ For a candidate candle at index `i`, with left strength `L=3` and right strength
 - Zone bottom is the minimum member pivot price; zone top is the maximum member pivot price. The zone centre is the arithmetic mean of member pivot prices.
 - A cluster is a valid zone only with at least **2 distinct pivot touches**. Clusters with fewer touches are discarded.
 - Zone ID is deterministic: `<type>-<seed pivot source index>`. Strength score is the integer touch count; it is descriptive, not a probability.
+- Retain at most **120 tracked zone seeds**, including single-touch seeds. When a new seed is created at the cap, evict the oldest seed and its associated cooldown state before adding the new seed. This is a calculation-state limit, not merely a drawing limit.
 
 ## 4. Breakout qualification
 
@@ -82,7 +83,7 @@ Evaluate only a completed candle, only on 15m or 1h, and only against a valid zo
 - EMA 20 and EMA 50 are calculated from the active chart close. Trend is BULLISH when EMA20 > EMA50 and close > EMA20; BEARISH when EMA20 < EMA50 and close < EMA20; otherwise NEUTRAL. Insufficient history is UNAVAILABLE.
 - RSI uses TradingView RSI(14). Bullish context is RSI > 50 and < 75; bearish context is RSI < 50 and > 25. Values outside those bands are neutral context, not a standalone trade signal.
 - VWAP is intraday session VWAP of hlc3. It is unavailable when the chart is not intraday or the feed lacks usable volume.
-- Context is informational by default and does not alter the core breakout signal. Strict-confirmation mode is optional and OFF by default. Only selected confirmation toggles are applied as gates.
+- Context is informational by default and does not alter the core breakout signal. Strict-confirmation mode and its EMA/RSI/VWAP toggles are OFF by default. These optional chart-only gates are not implemented in the Node CSV analyzer; Pine/Node core parity is defined with strict-confirmation mode OFF. Do not enable these gates when comparing Pine and Node outputs.
 - Volume unavailable/zero means no volume-qualified signal. The status panel must show N/A or an explicit warning rather than infer missing values.
 - Visible zone drawings and signal labels are capped by user settings to reduce chart clutter; the cap affects display only, not the core zone calculations or signal cooldown state.
 - The indicator reads the active chart symbol. It does not scan all NSE tickers simultaneously. Exchange data availability and symbol naming depend on the user's TradingView feed/entitlement.
@@ -95,4 +96,4 @@ Evaluate only a completed candle, only on 15m or 1h, and only against a valid zo
 - Relative volume is current chart-bar volume divided by the 20-bar volume SMA. If volume or its average is unavailable, display N/A; never infer a value.
 - ATR percentage is ATR(14) divided by close × 100, shown as volatility context only.
 - These overlays are informational and do not change signal generation. Users may hide prior-day levels and EMA 200 independently.
-- Pine/Node parity remains mandatory for core breakout signals; contextual overlays are not trade signals and must not be described as predictive.
+- Pine/Node parity remains mandatory for core breakout signals; contextual overlays are not trade signals and must not be described as predictive. Both implementations use a fixed 120-seed tracked-zone cap with oldest-seed eviction.
