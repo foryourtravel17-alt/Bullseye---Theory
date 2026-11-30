@@ -186,7 +186,7 @@ def main():
             elapsed += duration
         with concat_file.open("w", encoding="utf-8") as f:
             for seg in segment_files:
-                f.write(f"file '{seg.name}'\n")
+                f.write(f"file '{seg.resolve().as_posix()}'\n")
         video = OUT / f"Bullseye-Lesson-{n:02d}-DRAFT.mp4"
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
              "-c", "copy", "-movflags", "+faststart", str(video)])
