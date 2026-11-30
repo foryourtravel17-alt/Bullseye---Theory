@@ -21,14 +21,27 @@ def srt_seconds(value):
     sec, millis = rest.split(",")
     return int(h) * 3600 + int(m) * 60 + int(sec) + int(millis) / 1000
 
-def caption_end(path):
+def validate_captions(path, duration):
     text = path.read_text(encoding="utf-8").strip()
     if not text:
-        return 0.0
-    matches = re.findall(r"(?m)^\d{2}:\d{2}:\d{2},\d{3} --> (\d{2}:\d{2}:\d{2},\d{3})$", text)
+        raise ValueError("empty SRT captions")
+    matches = re.findall(
+        r"(?m)^(\d{2}:\d{2}:\d{2},\d{3}) --> (\d{2}:\d{2}:\d{2},\d{3})$",
+        text,
+    )
     if not matches:
         raise ValueError("invalid SRT timestamp structure")
-    return srt_seconds(matches[-1])
+    previous_end = -1.0
+    for index, (start_text, end_text) in enumerate(matches, 1):
+        start, end = srt_seconds(start_text), srt_seconds(end_text)
+        if start < 0 or end <= start:
+            raise ValueError(f"caption cue {index} has invalid start/end bounds")
+        if start < previous_end - 0.02:
+            raise ValueError(f"caption cue {index} overlaps the preceding cue")
+        if end > duration + 1.25:
+            raise ValueError(f"caption cue {index} ends after the video")
+        previous_end = end
+    return len(matches), previous_end
 
 def main():
     manifest_path = OUT / "manifest.json"
@@ -60,12 +73,15 @@ def main():
         if abs(duration - audio_duration) > 1.25:
             failures.append(f"Lesson {n}: video/audio duration mismatch ({duration:.1f}s vs {audio_duration:.1f}s)")
         try:
-            last_caption = caption_end(captions)
-            if last_caption <= 0 or last_caption > duration + 1.25:
+            caption_count, last_caption = validate_captions(captions, duration)
+            if last_caption <= 0:
                 failures.append(f"Lesson {n}: caption timing outside video duration")
         except (ValueError, IndexError) as exc:
             failures.append(f"Lesson {n}: invalid captions ({exc})")
+            caption_count = 0
             last_caption = 0
+        if int(a.get("sample_rate", 0) or 0) < 22050:
+            failures.append(f"Lesson {n}: AAC audio sample rate is below 22050 Hz")
         words = int(item.get("source_word_count", 0))
         spoken_words = int(item.get("spoken_word_count", words))
         speech_rate = spoken_words * 60 / max(duration, 1.0)
@@ -76,15 +92,15 @@ def main():
             editorial_status = "LONG SOURCE — PACING REVIEW"
         else:
             editorial_status = "EDITORIAL REVIEW"
-        rows.append((n, item["title"], round(duration, 1), words, round(speech_rate, 1), target_status, editorial_status))
+        rows.append((n, item["title"], round(duration, 1), words, round(speech_rate, 1), caption_count, target_status, editorial_status))
     report = [
         "# Bullseye Theory Course Media QA", "",
         "**Overall:** TECHNICAL DRAFTS ONLY — NOT APPROVED FOR STUDENT RELEASE", "",
-        "| Lesson | Title | Duration (sec) | Source words | Spoken WPM | Speech-rate check | Editorial status |",
-        "|---:|---|---:|---:|---:|---|---|",
+        "| Lesson | Title | Duration (sec) | Source words | Spoken WPM | Captions | Speech-rate check | Editorial status |",
+        "|---:|---|---:|---:|---:|---:|---|---|",
     ]
-    report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {rate} | {target_status} | {status} |"
-                  for n, title, duration, words, rate, target_status, status in rows)
+    report.extend(f"| {n} | {title.replace('|', '/')} | {duration} | {words} | {rate} | {captions} | {target_status} | {status} |"
+                  for n, title, duration, words, rate, captions, target_status, status in rows)
     report += [
         "", "## Release blockers",
         "- Synthetic eSpeak narration requires owner voice approval.",
