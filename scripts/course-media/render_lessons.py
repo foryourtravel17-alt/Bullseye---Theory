@@ -90,7 +90,7 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
         title = f"Lesson {n}"
         if source.suffix.lower() == ".pdf":
             reader = PdfReader(str(source))
-            raw_text = "\\n".join(page.extract_text() or "" for page in reader.pages)
+            raw_text = "\n".join(page.extract_text() or "" for page in reader.pages)
         elif source.suffix.lower() == ".pptx":
             deck = Presentation(str(source))
             raw_parts = []
@@ -101,14 +101,14 @@ def extract_lesson(n: int) -> tuple[str, list[str], str]:
                     if getattr(shape, "has_table", False):
                         for row in shape.table.rows:
                             raw_parts.append(" — ".join(cell.text for cell in row.cells))
-            raw_text = "\\n".join(raw_parts)
+            raw_text = "\n".join(raw_parts)
         else:
             raw = source.read_text(encoding="utf-8")
             title_match = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
-            title = re.sub(r"\\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
+            title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else title
             parser = VisibleText()
             parser.feed(raw)
-            raw_text = "\\n".join(parser.parts)
+            raw_text = "\n".join(parser.parts)
         lines = clean_lines(raw_text)
         word_count = sum(len(line.split()) for line in lines)
         extracted.append((word_count, title, lines, source))
