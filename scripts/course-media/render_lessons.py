@@ -161,7 +161,7 @@ def wrap_text(draw, text, font, max_width):
 
 def draw_illustrative_chart(draw, lesson_no: int, index: int, total: int):
     """Render a deterministic synthetic OHLCV chart; never represents live market data."""
-    x0, y0, x1, y1 = 1120, 380, 1750, 875
+    x0, y0, x1, y1 = 1120, 380, 1750, 830
     draw.rounded_rectangle((x0, y0, x1, y1), radius=22,
                            fill=(7, 18, 16), outline=LINE, width=3)
     draw.text((x0 + 28, y0 + 22), "ILLUSTRATIVE CHART  /  SYNTHETIC OHLCV",
@@ -245,7 +245,7 @@ def make_slide(lesson_no: int, title: str, heading: str, body: str, index: int, 
         d.text((130, y), line, font=heading_font, fill=GREEN)
         y += 58
     y += 20
-    for line in wrap_text(d, body, body_font, 900)[:9]:
+    for line in wrap_text(d, body, body_font, 900)[:8]:
         d.text((130, y), line, font=body_font, fill=WHITE)
         y += 43
     draw_illustrative_chart(d, lesson_no, index, total)
@@ -291,14 +291,15 @@ def main():
         lesson_dir.mkdir(parents=True, exist_ok=True)
         # Title plus up to six source-derived content beats and a consistent safety close.
         beats = [(title, f"Welcome to {title}. This module is for structured learning. Study each idea carefully and use the original lesson material for full context.")]
-        beat_index = 0
-        for line in source_lines:
-            words = line.split()
-            chunks = [" ".join(words[i:i + 35]) for i in range(0, len(words), 35)]
-            for chunk_index, chunk in enumerate(chunks, 1):
-                beat_index += 1
-                heading = f"KEY IDEA {beat_index:02d}" if chunk_index == 1 else f"KEY IDEA {beat_index:02d} / CONTINUED"
-                beats.append((heading, chunk))
+        # Group the entire extracted source stream, not each PDF line independently.
+        # Many PDF parsers emit one short fragment per line; chunking each line
+        # separately created hundreds of needless slide/TTS segments. Keep the
+        # spoken source intact while targeting readable ~35-word teaching beats.
+        source_words = " ".join(source_lines).split()
+        for beat_index, offset in enumerate(range(0, len(source_words), 35), 1):
+            chunk = " ".join(source_words[offset:offset + 35])
+            heading = f"KEY IDEA {beat_index:02d}"
+            beats.append((heading, chunk))
         beats.append(("PRACTICE BEFORE YOU TRADE", "Treat every chart example as educational. There are no guaranteed outcomes. Define risk first, wait for confirmed evidence, and review decisions without hindsight bias."))
         total = len(beats)
         # Render all slide images and narration first, then encode the entire lesson once.
