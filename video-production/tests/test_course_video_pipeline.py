@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from render_course_videos import DEFAULT_MANIFEST, MAX_DURATION_SECONDS, validate_manifest
+from render_course_videos import DEFAULT_MANIFEST, MAX_DURATION_SECONDS, MAX_FILE_SIZE_BYTES, validate_manifest
 
 
 class CourseVideoManifestTests(unittest.TestCase):
@@ -35,6 +35,7 @@ class CourseVideoManifestTests(unittest.TestCase):
 
     def test_every_lesson_is_within_five_minute_estimated_limit(self):
         self.assertEqual(MAX_DURATION_SECONDS, 300)
+        self.assertEqual(MAX_FILE_SIZE_BYTES, 50 * 1024 * 1024)
         for lesson in self.data["lessons"]:
             words = sum(len(scene["narration"].split()) for scene in lesson["scenes"])
             self.assertLessEqual(words / 110 * 60, MAX_DURATION_SECONDS)
