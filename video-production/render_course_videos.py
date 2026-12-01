@@ -106,7 +106,7 @@ def synthesize_narration(text:str,destination:Path,voice:str)->None:
     if not executable: raise RuntimeError("No voiceover supplied and espeak-ng is unavailable. Install it or add voiceovers/lesson-NN.wav.")
     command=[executable,"-v",voice,"-s","132","-p","48","-a","175","-w",str(destination),"--stdin"]
     try: run(command,input_text=text)
-    except subprocess.CalledProcessError:
+    except RuntimeError:
         if voice=="en-us": raise
         print(f"Voice '{voice}' unavailable; using en-us fallback.",file=sys.stderr)
         run([executable,"-v","en-us","-s","148","-p","48","-a","175","-w",str(destination),"--stdin"],input_text=text)
@@ -154,7 +154,7 @@ def render_lesson(lesson:dict[str,Any],args:argparse.Namespace):
         command=[ffmpeg,"-y","-f","concat","-safe","0","-i",str(concat_file),"-i",str(narration),"-stream_loop","-1","-i",str(media_path),
           "-filter_complex","[2:v]scale=600:338:force_original_aspect_ratio=decrease,pad=600:338:(ow-iw)/2:(oh-ih)/2:black[clip];"
           f"[0:v][clip]overlay=W-w-95:H-h-145:shortest=1,{sub_filter}[v]","-map","[v]","-map","1:a:0",
-          "-c:v","libx264","-preset","medium","-b:v","1000k","-maxrate","1200k","-bufsize","2400k","-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","96k","-shortest","-movflags","+faststart",str(video_path)]
+          "-c:v","libx264","-preset","ultrafast","-b:v","1000k","-maxrate","1200k","-bufsize","2400k","-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","96k","-shortest","-movflags","+faststart",str(video_path)]
     else:
         command=[ffmpeg,"-y","-f","concat","-safe","0","-i",str(concat_file),"-i",str(narration),
           "-vf",f"fps=30,scale=1920:1080,format=yuv420p,{sub_filter}","-map","0:v:0","-map","1:a:0",
