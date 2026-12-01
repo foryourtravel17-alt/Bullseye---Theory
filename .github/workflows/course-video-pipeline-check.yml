@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "video-production/**"
+      - "lesson-secure-client.js"
+      - "supabase/functions/get-course-video-url/**"
       - ".github/workflows/course-video-*.yml"
 
 permissions:
