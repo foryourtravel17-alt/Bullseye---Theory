@@ -1,0 +1,51 @@
+# Bullseye Theory — instructor video production
+
+Free-first local rendering for the 11 existing course lessons.
+
+## Outputs
+- 1920×1080, 30 fps MP4
+- Supplied voice recording, or a local eSpeak NG draft voice
+- Burned-in subtitles and a separate SRT
+- Branded thumbnail and course-video index
+- Institutional obsidian / lime / gold slide visuals
+
+This is a narrated instructor presentation, not a talking-head avatar. It uses original course narration and illustrative chart graphics. No trading outcome is promised.
+
+## Run locally
+Requirements: Python 3.11+, FFmpeg with libx264 and subtitles/libass support, eSpeak NG, and Pillow.
+
+~~~bash
+python -m pip install -r video-production/requirements.txt
+python video-production/render_course_videos.py --dry-run
+python video-production/render_course_videos.py --lessons all --voice en-in
+~~~
+
+Outputs go to dist/course-videos/. Use --lessons lesson-01,lesson-02 for a sample. For a more natural instructor voice, place a recording at video-production/voiceovers/lesson-01.wav (MP3 and M4A are also accepted). A matching recording replaces draft TTS for that lesson.
+
+## Hybrid source support and rights gate
+Optional supplementary footage can be placed at video-production/approved-media/lesson-01.mp4. It is only used when a matching lesson-01.license.json is present and declares:
+
+~~~json
+{
+  "rights_holder": "Creator or rights holder",
+  "source_url": "https://example.com/source",
+  "license_name": "Commercial redistribution permission",
+  "permission_reference": "Written permission / licence reference",
+  "redistribution_allowed": true
+}
+~~~
+
+This declaration is a required gate, not legal verification. Keep the actual written permission. Do not use a paid course video merely because you own a copy or have access to it. If redistribution rights are absent or unclear, use it only as a private study reference and create original narration and visuals.
+
+## GitHub Actions
+Open Actions → Render Bullseye Course Videos → Run workflow. It renders all 11 by default and uploads outputs as a short-lived workflow artifact. It does not publish videos to the live website or commit binaries to this repository.
+
+## Important release boundary
+The repository is public, so MP4s, voice tracks, third-party footage and model files must never be committed here. The current course Worker protects the /videos/ URL namespace, but that does not make a public GitHub file private. Renders remain build artifacts until transferred to a private course-storage bucket and delivered through authenticated, short-lived URLs. Do not advertise recorded videos as included until the private delivery path has been tested and all 11 final videos pass review.
+
+## Review checklist
+- Listen to the full narration; check Indian market terms and numbers.
+- Confirm each slide matches the spoken section and examples are hypothetical.
+- Check captions, spelling, clipping, black frames and opening/closing.
+- Confirm no live-data implication, profit promise, external watermark or unlicensed source.
+- Approve every MP4 before private upload.
