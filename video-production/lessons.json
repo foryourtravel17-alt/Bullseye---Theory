@@ -64,28 +64,28 @@
     {
       "id": "lesson-03",
       "number": 3,
-      "title": "Stocks, Forex and Crypto",
-      "subtitle": "Compare three major markets and understand their different risks.",
+      "title": "Crypto & Forex Foundations",
+      "subtitle": "Understand crypto assets, currency pairs, exchange-rate changes and the rules that matter in India.",
       "scenes": [
         {
-          "title": "Stocks",
-          "narration": "A stock represents a share in a company. Listed shares trade on exchanges during defined market sessions. Prices can respond to company results, sector trends, economic conditions and investor expectations. In India, traders should understand exchange rules, lot sizes where relevant, charges and the risks of leverage."
+          "title": "What is a crypto asset?",
+          "narration": "A crypto asset is a digital asset whose records and transfers are maintained using cryptographic systems, often on a distributed ledger. Different tokens can serve very different purposes: some are designed for payments, some provide access to a network, and others represent speculative claims. A token's label does not prove that it has value, reliable backing or a safe market. Before studying any asset, understand its purpose, issuer or network, supply design, custody method and the platform where it trades."
         },
         {
-          "title": "Forex",
-          "narration": "Forex is the market for exchanging one currency for another. A currency pair such as EUR/USD expresses the value of one currency relative to another. Forex markets are global and operate across sessions, but liquidity and spreads change during the day. Retail access and leverage rules vary by jurisdiction."
+          "title": "Crypto market risks",
+          "narration": "Crypto markets can operate around the clock and may have sharp price swings. Liquidity can disappear, spreads can widen and an exchange or wallet provider can fail. A blockchain transaction may be difficult or impossible to reverse if the wrong address is used. Platform security, custody, regulation and counterparty risk matter alongside the chart. Never assume that a popular token, large online community or rising price makes an asset safe."
         },
         {
-          "title": "Crypto assets",
-          "narration": "Crypto assets trade on digital-asset platforms and may operate around the clock. Market structure, custody, liquidity and regulation differ from traditional securities markets. Prices can move sharply, platforms can fail and tokens can lose most or all of their value. Always understand the asset and venue before considering exposure."
+          "title": "How a forex pair works",
+          "narration": "Forex is the exchange of one currency for another. A pair such as EUR/INR compares the euro with the Indian rupee. The first currency is called the base currency and the second is the quote currency. If a hypothetical EUR/INR rate moves from ninety to ninety-one, one euro costs one rupee more than before. This example describes a rate change only; it does not include spreads, fees or any trading outcome."
         },
         {
-          "title": "What is different?",
-          "narration": "Stocks represent ownership interests, forex pairs compare currencies, and crypto assets use different digital networks and market structures. Their trading hours, fees, liquidity, settlement, regulation and volatility are not interchangeable. A method that appears useful on one instrument may behave very differently on another."
+          "title": "What moves exchange rates?",
+          "narration": "Currency values can respond to interest-rate expectations, inflation, economic data, trade flows, central-bank decisions and changes in demand for safe or liquid assets. Different participants may be exchanging currency to pay for imports, receive exports, invest, hedge a business exposure or manage risk. A chart shows the price history, but it does not explain every reason behind a move. Combine chart observations with awareness of scheduled events and the instrument's contract rules."
         },
         {
-          "title": "Choose a market to study",
-          "narration": "Start with one market and learn its rules before switching between instruments. Use historical charts and a demo or paper-trading environment to practise. Record the instrument, session, spread and timeframe in your notes. This creates context and makes your practice more useful than randomly changing charts."
+          "title": "Important rules for Indian residents",
+          "narration": "If you live in India, do not assume every overseas forex app or website is permitted. RBI guidance says residents may undertake forex transactions only with authorised persons and for permitted purposes; permitted electronic transactions must use RBI-authorised electronic trading platforms or recognised stock exchanges under the applicable conditions. Unauthorised platforms can expose users to legal and fraud risks. Verify the latest RBI guidance and authorised lists before considering any transaction. This lesson is education, not a recommendation to trade crypto or forex."
         }
       ]
     },
@@ -148,8 +148,8 @@
     {
       "id": "lesson-06",
       "number": 6,
-      "title": "Trend Structure and Direction",
-      "subtitle": "Identify swings, structure shifts and the difference between trend and noise.",
+      "title": "Trend Structure & Market Reading",
+      "subtitle": "Read higher highs, lower lows, ranges and possible changes in market structure.",
       "scenes": [
         {
           "title": "Higher highs and higher lows",
