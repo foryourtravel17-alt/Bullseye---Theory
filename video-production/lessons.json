@@ -1,0 +1,317 @@
+{
+  "course": "Bullseye Theory",
+  "version": 1,
+  "language": "en-IN",
+  "format": "16:9",
+  "resolution": "1920x1080",
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "What Is Trading?",
+      "subtitle": "Understand the basic exchange between buyers and sellers.",
+      "scenes": [
+        {
+          "title": "Trading is an exchange",
+          "narration": "Trading means buying and selling a financial instrument with the aim of benefiting from a change in its price. A trader may study shares, currency pairs, commodities or digital assets. The important point is that a trade is a decision made under uncertainty, not a guaranteed way to earn money."
+        },
+        {
+          "title": "Who takes the other side?",
+          "narration": "Every completed transaction has a buyer and a seller. One participant may expect the price to rise, while another may be willing to sell at the current price. Their orders interact in a marketplace. Price changes as new orders arrive and the balance between buyers and sellers shifts."
+        },
+        {
+          "title": "How a trade can gain or lose",
+          "narration": "Imagine a hypothetical share bought at one hundred rupees. If it is later sold at one hundred and five, the gross difference is five rupees per share. If it is sold at ninety-seven, the gross difference is a loss of three rupees. Fees, taxes and slippage can change the final result."
+        },
+        {
+          "title": "Trading is not investing",
+          "narration": "Investing often focuses on ownership and longer-term business value. Trading usually focuses on price behaviour over a defined period. The time horizon can be short or long, but neither approach removes risk. A chart is only one source of information and cannot predict the future with certainty."
+        },
+        {
+          "title": "The beginner mindset",
+          "narration": "A beginner should first learn the language of markets, practise reading charts and understand how losses happen. Do not begin by chasing tips or promising yourself a daily income. The goal of this course is to build a repeatable learning process, protect capital and make decisions that can be reviewed."
+        }
+      ]
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "title": "How Financial Markets Work",
+      "subtitle": "Learn the role of exchanges, participants, orders and supply and demand.",
+      "scenes": [
+        {
+          "title": "What is a financial market?",
+          "narration": "A financial market is a system where participants buy and sell financial assets. Some markets operate through formal exchanges, while others use electronic dealer networks. A market connects people and institutions that want to trade, and provides a process for matching compatible orders."
+        },
+        {
+          "title": "The participants",
+          "narration": "Participants include individual investors, banks, funds, companies, market makers and other institutions. Their goals differ. Some invest for years, some hedge business risks, and some trade short-term price movements. This mix of motives is one reason prices can move quickly when new information appears."
+        },
+        {
+          "title": "Exchanges and order matching",
+          "narration": "An exchange publishes rules and provides infrastructure for orders to meet. A market order generally seeks execution immediately at available prices. A limit order specifies the worst price a trader is willing to accept. Execution is not guaranteed for a limit order, and a market order may fill at more than one price."
+        },
+        {
+          "title": "Supply, demand and price",
+          "narration": "When buyers are more aggressive than sellers at the available prices, the market may move upward. When sellers are more aggressive, it may move downward. This is a simplified explanation: liquidity, order size, news, spreads and market structure also influence the price shown on a chart."
+        },
+        {
+          "title": "Market sessions and liquidity",
+          "narration": "Different instruments trade on different schedules. Liquidity can vary by session, time of day and event risk. A quiet chart may become volatile around an announcement. Before analysing any instrument, check its trading hours, contract specifications, spread and the rules of the venue where it trades."
+        }
+      ]
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "title": "Crypto & Forex Foundations",
+      "subtitle": "Understand crypto assets, currency pairs, exchange-rate changes and the rules that matter in India.",
+      "scenes": [
+        {
+          "title": "What is a crypto asset?",
+          "narration": "A crypto asset is a digital asset whose records and transfers are maintained using cryptographic systems, often on a distributed ledger. Different tokens can serve very different purposes: some are designed for payments, some provide access to a network, and others represent speculative claims. A token's label does not prove that it has value, reliable backing or a safe market. Before studying any asset, understand its purpose, issuer or network, supply design, custody method and the platform where it trades."
+        },
+        {
+          "title": "Crypto market risks",
+          "narration": "Crypto markets can operate around the clock and may have sharp price swings. Liquidity can disappear, spreads can widen and an exchange or wallet provider can fail. A blockchain transaction may be difficult or impossible to reverse if the wrong address is used. Platform security, custody, regulation and counterparty risk matter alongside the chart. Never assume that a popular token, large online community or rising price makes an asset safe."
+        },
+        {
+          "title": "How a forex pair works",
+          "narration": "Forex is the exchange of one currency for another. A pair such as EUR/INR compares the euro with the Indian rupee. The first currency is called the base currency and the second is the quote currency. If a hypothetical EUR/INR rate moves from ninety to ninety-one, one euro costs one rupee more than before. This example describes a rate change only; it does not include spreads, fees or any trading outcome."
+        },
+        {
+          "title": "What moves exchange rates?",
+          "narration": "Currency values can respond to interest-rate expectations, inflation, economic data, trade flows, central-bank decisions and changes in demand for safe or liquid assets. Different participants may be exchanging currency to pay for imports, receive exports, invest, hedge a business exposure or manage risk. A chart shows the price history, but it does not explain every reason behind a move. Combine chart observations with awareness of scheduled events and the instrument's contract rules."
+        },
+        {
+          "title": "Important rules for Indian residents",
+          "narration": "If you live in India, do not assume every overseas forex app or website is permitted. RBI guidance says residents may undertake forex transactions only with authorised persons and for permitted purposes; permitted electronic transactions must use RBI-authorised electronic trading platforms or recognised stock exchanges under the applicable conditions. Unauthorised platforms can expose users to legal and fraud risks. Verify the latest RBI guidance and authorised lists before considering any transaction. This lesson is education, not a recommendation to trade crypto or forex."
+        }
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "title": "Market Structure and Price Action",
+      "subtitle": "Read candles, swings, trends and ranges in context.",
+      "scenes": [
+        {
+          "title": "What price action shows",
+          "narration": "Price action is the movement of an instrument's price over time. A chart displays that movement in a chosen format and timeframe. It does not reveal every participant's intention. Treat chart patterns as observations to test, not as certain forecasts."
+        },
+        {
+          "title": "Candlestick anatomy",
+          "narration": "A candlestick summarises four values for a period: open, high, low and close. The body shows the distance between open and close. The wicks show the extremes reached during that period. A candle's meaning depends on its location, timeframe and surrounding price behaviour."
+        },
+        {
+          "title": "Bullish and bearish candles",
+          "narration": "A candle that closes above its open is commonly called bullish for that period; a candle that closes below its open is commonly called bearish. One candle alone does not establish a trend. Look at the sequence of candles and the larger market structure before forming an interpretation."
+        },
+        {
+          "title": "Trends and ranges",
+          "narration": "An uptrend often forms higher highs and higher lows. A downtrend often forms lower highs and lower lows. In a range, price moves between areas of support and resistance without a clear directional sequence. Markets can transition between these conditions."
+        },
+        {
+          "title": "Build a chart-reading routine",
+          "narration": "Start with the timeframe, mark obvious swing points and describe whether price is trending or ranging. Then identify nearby levels and note what would invalidate your interpretation. Use the same routine on historical charts so that your observations can be compared and reviewed."
+        }
+      ]
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "title": "Candlestick Patterns",
+      "subtitle": "Understand candle shapes without treating them as standalone signals.",
+      "scenes": [
+        {
+          "title": "Read the whole candle",
+          "narration": "A candlestick pattern is a description of price behaviour during one or more periods. The body, wick and close can show rejection or indecision, but they do not explain why the move happened. Always read the pattern alongside trend, location and nearby levels."
+        },
+        {
+          "title": "Doji",
+          "narration": "A doji forms when the open and close are very close together relative to the candle's range. It can indicate temporary balance or indecision. A doji after a strong move may deserve attention, but it is not automatically a reversal. Confirmation and context matter."
+        },
+        {
+          "title": "Hammer and shooting star",
+          "narration": "A hammer has a relatively small body and a longer lower wick. A shooting star has a relatively small body and a longer upper wick. These shapes can suggest rejection of lower or higher prices, respectively. Their location and the next candles matter more than the label."
+        },
+        {
+          "title": "Engulfing patterns",
+          "narration": "A bullish engulfing pattern is commonly described as a bullish body that covers the previous bearish body. A bearish engulfing pattern is the opposite. Definitions vary between charting methods. Compare the bodies, check the surrounding structure and avoid assuming that every engulfing candle leads to continuation."
+        },
+        {
+          "title": "Morning star and evening star",
+          "narration": "These are three-candle formations often discussed as possible shifts in momentum. A morning star is associated with a possible upward turn after weakness; an evening star with a possible downward turn after strength. They are not guarantees. Study examples across different market conditions and record failures too."
+        }
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "title": "Trend Structure & Market Reading",
+      "subtitle": "Read higher highs, lower lows, ranges and possible changes in market structure.",
+      "scenes": [
+        {
+          "title": "Higher highs and higher lows",
+          "narration": "An uptrend is often described by a sequence of higher swing highs and higher swing lows. The structure suggests that buyers have been able to push price to new highs and defend pullbacks at progressively higher areas. A single green candle is not enough to define an uptrend."
+        },
+        {
+          "title": "Lower highs and lower lows",
+          "narration": "A downtrend often forms lower swing highs and lower swing lows. Sellers are able to push price to new lows while rebounds fail below earlier swing highs. The pattern can weaken or change, so keep updating the chart rather than forcing an old directional view."
+        },
+        {
+          "title": "Ranges and messy structure",
+          "narration": "A range forms when price repeatedly moves between a relatively clear upper and lower boundary. Some charts are simply noisy and do not offer a clean structure. It is acceptable to label a market unclear. Not taking a trade is also a valid decision."
+        },
+        {
+          "title": "Structure shifts",
+          "narration": "A break of a prior swing can be an early sign that market behaviour is changing. However, false breaks happen. Wait for the candle close, examine the retest if one occurs, and define the point where the idea would be invalidated. Avoid labelling every small fluctuation a major reversal."
+        },
+        {
+          "title": "Use multiple timeframes carefully",
+          "narration": "A higher timeframe can provide context while a lower timeframe shows detail. The timeframes should support one coherent analysis, not create a reason to cherry-pick signals. Write down the higher-timeframe structure first, then check whether the lower-timeframe movement agrees or conflicts."
+        }
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "title": "Support and Resistance Zones",
+      "subtitle": "Mark areas of repeated reaction and define when an idea is invalidated.",
+      "scenes": [
+        {
+          "title": "Levels are areas, not magic lines",
+          "narration": "Support and resistance describe areas where price has previously reacted. Support is an area where buying interest has appeared; resistance is an area where selling interest has appeared. These are observations from historical behaviour, not promises that price will turn there again."
+        },
+        {
+          "title": "How to mark a zone",
+          "narration": "Begin with clear swing highs and lows on a readable timeframe. Mark the body and wick area where reactions clustered, rather than drawing many narrow lines. Keep only levels that are visible without zooming excessively. A chart covered in lines is difficult to interpret."
+        },
+        {
+          "title": "Touches and reactions",
+          "narration": "A touch is useful only when price shows a meaningful response. Several nearby reactions can make a zone worth watching, but repeated tests can also weaken it. Record the quality of each reaction, the distance between touches and whether the market is trending or ranging."
+        },
+        {
+          "title": "Timeframe awareness",
+          "narration": "A zone visible on a daily chart may matter more to a broader plan than a tiny level on a one-minute chart. This does not mean higher-timeframe zones always hold. Align the level with the instrument, session and holding period you are studying."
+        },
+        {
+          "title": "Plan invalidation before entry",
+          "narration": "Before considering a setup, decide what price action would show that your interpretation is wrong. A zone is not a reason to enter blindly. Wait for evidence, define risk and accept that price can pass through a level without respecting it."
+        }
+      ]
+    },
+    {
+      "id": "lesson-08",
+      "number": 8,
+      "title": "Breakouts and Retests",
+      "subtitle": "Distinguish a confirmed close from a false breakout.",
+      "scenes": [
+        {
+          "title": "What is a breakout?",
+          "narration": "A breakout occurs when price moves beyond a boundary that traders have been watching, such as a range high or resistance zone. A brief wick outside the area may not be enough. Many traders look for a candle close beyond the boundary, but confirmation rules differ."
+        },
+        {
+          "title": "The retest idea",
+          "narration": "After a breakout, price may return toward the broken area before moving again. This return is called a retest. The old resistance may act as support, or the old support may act as resistance. A retest is a possibility, not a required step."
+        },
+        {
+          "title": "False breakouts",
+          "narration": "A false breakout happens when price moves beyond a boundary but then returns inside the prior range. Thin liquidity, event volatility and aggressive orders can contribute to this behaviour. Never assume that a breakout will continue simply because the chart briefly crossed a line."
+        },
+        {
+          "title": "Build an evidence checklist",
+          "narration": "Check the level quality, candle close, volume where reliable data is available, broader trend and market session. Decide in advance what would invalidate the idea. Do not add filters after the fact just to make a losing example look successful."
+        },
+        {
+          "title": "Risk comes before the target",
+          "narration": "A breakout setup still needs a defined entry, stop and position size. The stop should be placed where the idea is invalidated, not at a random distance. If the required risk is too large or the price has already moved far, skipping the setup may be sensible."
+        }
+      ]
+    },
+    {
+      "id": "lesson-09",
+      "number": 9,
+      "title": "Risk Management",
+      "subtitle": "Learn risk per trade, position sizing, stop distance and reward-to-risk.",
+      "scenes": [
+        {
+          "title": "Why risk comes first",
+          "narration": "Risk management is the process of deciding how much can be lost before a trade is considered. A strong-looking chart does not remove uncertainty. Traders can experience a sequence of losses, gaps, slippage or execution problems. Plan for those outcomes before entering a position."
+        },
+        {
+          "title": "Risk budget",
+          "narration": "A risk budget is the maximum amount you are willing to lose on a trade or over a defined period. For a hypothetical account of ten thousand rupees, a one-percent risk limit would equal one hundred rupees. This is an arithmetic example, not a recommended percentage."
+        },
+        {
+          "title": "Position sizing",
+          "narration": "Position size depends on the amount at risk and the distance between entry and stop. A wider stop generally means a smaller position for the same rupee risk. Include contract multipliers, lot sizes, fees and possible slippage. If the calculation is unclear, do not guess."
+        },
+        {
+          "title": "Reward-to-risk",
+          "narration": "Reward-to-risk compares the planned potential reward with the planned risk. A two-to-one ratio means the target distance is twice the stop distance. It does not mean the trade has a high probability of success. A target may never be reached, and execution costs reduce outcomes."
+        },
+        {
+          "title": "Protect the process",
+          "narration": "Use a written plan, respect the stop, avoid increasing size to recover losses and review results over a meaningful sample. Never risk money needed for essential expenses. This lesson is educational; it does not provide personal investment advice or a guaranteed strategy."
+        }
+      ]
+    },
+    {
+      "id": "lesson-10",
+      "number": 10,
+      "title": "Trading Psychology and Discipline",
+      "subtitle": "Recognise emotional decisions and build a repeatable review routine.",
+      "scenes": [
+        {
+          "title": "Emotions are part of the process",
+          "narration": "Fear, excitement, frustration and overconfidence can influence decisions. The goal is not to eliminate emotions but to notice when they are changing your behaviour. A written plan creates a reference point when the market becomes fast or stressful."
+        },
+        {
+          "title": "Common behaviour traps",
+          "narration": "Revenge trading means taking a new trade mainly to recover a previous loss. FOMO means entering because a move appears to be leaving without you. Overtrading means taking more trades than your plan allows. Each behaviour can increase costs and make decisions less consistent."
+        },
+        {
+          "title": "Build a pre-trade routine",
+          "narration": "Before a trade, check the instrument, timeframe, setup conditions, entry, invalidation, position size and event risk. If a required condition is missing, wait. A short checklist can prevent impulsive decisions and make it easier to explain why a trade was taken."
+        },
+        {
+          "title": "Keep a trading journal",
+          "narration": "Record the chart, the reason for the trade, planned risk, actual execution and emotional state. After the trade, compare what happened with the original plan. Include missed trades and no-trade decisions. A journal should capture process, not just profit and loss."
+        },
+        {
+          "title": "Review without self-deception",
+          "narration": "Review a group of trades rather than judging a method from one outcome. Separate a good process with a losing result from a poor process with a lucky result. Look for repeated errors, then choose one behaviour to improve in the next practice cycle."
+        }
+      ]
+    },
+    {
+      "id": "lesson-11",
+      "number": 11,
+      "title": "Complete Course Revision",
+      "subtitle": "Bring market context, structure, risk and review into one learning process.",
+      "scenes": [
+        {
+          "title": "Start with the market",
+          "narration": "Before reading a chart, identify the instrument, venue, session and timeframe. Understand the product's rules, trading hours, spread and liquidity. Different markets behave differently, so avoid applying one assumption to every asset."
+        },
+        {
+          "title": "Describe price, do not predict",
+          "narration": "Read the candle sequence and the broader structure. Decide whether the market is trending, ranging or unclear. Mark only meaningful zones and note what price would need to do to support or weaken your interpretation. Use neutral language in your notes."
+        },
+        {
+          "title": "Wait for evidence",
+          "narration": "A pattern, breakout or retest is a description of possible behaviour, not a guarantee. Check the candle close, surrounding levels and available volume data. If the conditions in your plan are not present, do not invent a reason to participate."
+        },
+        {
+          "title": "Define the risk",
+          "narration": "Before any hypothetical entry, define the invalidation point, stop distance, position size and maximum rupee loss. Include fees and slippage. If the risk cannot be calculated or the stop is too wide for the plan, stand aside."
+        },
+        {
+          "title": "Review and keep learning",
+          "narration": "After the session, save the chart and compare the result with the original plan. Note what was done well, what failed and what should change next time. The complete process is market context, observation, evidence, risk control and honest review."
+        }
+      ]
+    }
+  ]
+}
