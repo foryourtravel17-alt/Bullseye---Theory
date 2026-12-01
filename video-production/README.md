@@ -9,7 +9,7 @@ Free-first local rendering for the 11 existing course lessons.
 - Branded thumbnail and course-video index
 - Institutional obsidian / lime / gold slide visuals
 
-This is a narrated instructor presentation, not a talking-head avatar. It uses original course narration and illustrative chart graphics. No trading outcome is promised.
+This is a narrated instructor presentation, not a talking-head avatar. It uses original course narration and illustrative chart graphics. The confirmed course language is English (India): narration, subtitles, slide text, labels and examples must remain in English throughout all 11 lessons. No trading outcome is promised.
 
 ## Run locally
 Requirements: Python 3.11+, FFmpeg with libx264 and subtitles/libass support, eSpeak NG, and Pillow.
