@@ -44,10 +44,17 @@ jobs:
           --lessons "${{ inputs.lessons }}"
           --voice "${{ inputs.voice }}"
           --output dist/course-videos
-      - name: Upload private-review artifact
+      - name: Upload review artifact only for a private repository
+        if: github.event.repository.private == true
         uses: actions/upload-artifact@v4
         with:
           name: bullseye-theory-course-videos
           path: dist/course-videos/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Do not expose course videos from a public repository
+        if: github.event.repository.private != true
+        run: |
+          echo "::warning::This repository is public. Rendered MP4s are not uploaded as artifacts."
+          echo "Use the local renderer or move the repository to private before retaining review artifacts."
