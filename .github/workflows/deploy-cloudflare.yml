@@ -56,6 +56,7 @@ jobs:
           check_page "terms.html" "Terms of Use"
           check_page "refund.html" "Refund Information"
           check_page "membership.html" "ENROLLMENT CLOSED"
+          check_page "enquiry.html" "SEND COURSE ENQUIRY"
 
           # Protected course routes must exist and redirect unauthenticated visitors
           # to sign-in, never return a branded 404 or expose course assets.
