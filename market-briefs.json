@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "product": "Bullseye Theory Market Lab",
   "mode": "educational_demo",
-  "lastReviewed": "2026-12-02",
-  "nextReviewDue": "2026-12-09",
+  "lastReviewed": "2026-12-01",
+  "nextReviewDue": "2026-12-08",
   "dataStatus": "simulated",
   "disclaimer": "Hypothetical learning scenarios only. Not live market data, investment research, personalised advice, or a recommendation to buy, sell, or hold any security.",
   "scenarios": [
@@ -76,5 +76,5 @@
       "status": "fictional_demo_only"
     }
   ],
-  "reviewNotes": "Reviewed all three educational scenarios and four fictional instrument examples for clear conditional wording, observable evidence, invalidation logic, simulated-data labelling and non-promissory language. No live market data, price levels or trade recommendations were added."
+  "reviewNotes": "Reviewed the three educational scenarios and four fictional instrument examples at 2026-12-01 UTC (2026-12-02 India local time) for conditional wording, observable evidence, invalidation logic, simulated-data labelling and non-promissory language. No live market data, price levels or trade recommendations were added."
 }
