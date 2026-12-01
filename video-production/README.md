@@ -35,7 +35,7 @@ Optional supplementary footage can be placed at video-production/approved-media/
 }
 ~~~
 
-This declaration is a required gate, not legal verification. Keep the actual written permission. Do not use a paid course video merely because you own a copy or have access to it. If redistribution rights are absent or unclear, use it only as a private study reference and create original narration and visuals.
+This declaration is a required gate, not legal verification. Keep the actual written permission. Do not use a paid course video merely because you own a copy or have access to it. If redistribution rights are absent or unclear, use it only as a private study reference and create original narration and visuals. These ignored local input folders are not sent to GitHub; to use your own voice tracks or licensed B-roll, run the renderer on the computer that holds those files. The hosted GitHub workflow intentionally renders only the original scripts with its free local draft voice.
 
 ## GitHub Actions
 Open Actions → Render Bullseye Course Videos → Run workflow. It renders all 11 by default and uploads outputs as a short-lived workflow artifact. It does not publish videos to the live website or commit binaries to this repository.
