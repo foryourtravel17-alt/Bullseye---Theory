@@ -13,7 +13,7 @@ for (const marker of ["admin_list_course_leads", "Course enquiries / Lead inbox"
 for (const marker of ["enable row level security", "admin_list_course_leads", "is_admin()", "revoke all on table public.course_leads"]) {
   if (!migration.toLowerCase().includes(marker.toLowerCase())) errors.push("lead migration missing security marker: " + marker);
 }
-for (const marker of ["cf-connecting-ip", "Too many enquiries", "SUPABASE_SERVICE_ROLE_KEY", "origin", "consent"]) {
+for (const marker of ["cf-connecting-ip", "Too many enquiries", "emailCount", "SUPABASE_SERVICE_ROLE_KEY", "origin", "consent"]) {
   if (!edge.includes(marker)) errors.push("lead endpoint missing abuse/privacy guard: " + marker);
 }
 if (/service_role|sb_secret_/i.test(page)) errors.push("public enquiry page must never expose a service-role or secret key");
