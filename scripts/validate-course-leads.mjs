@@ -17,5 +17,6 @@ for (const marker of ["cf-connecting-ip", "Too many enquiries", "emailCount", "S
   if (!edge.includes(marker)) errors.push("lead endpoint missing abuse/privacy guard: " + marker);
 }
 if (/service_role|sb_secret_/i.test(page)) errors.push("public enquiry page must never expose a service-role or secret key");
+if (/Authorization.*Bearer.*publishableKey/i.test(page)) errors.push("publishable API keys must not be sent as bearer user JWTs");
 if (errors.length) { console.error("COURSE LEAD CONTRACT FAILED:\n- " + errors.join("\n- ")); process.exit(1); }
 console.log("Course lead funnel OK: consent, honeypot, origin check, hashed-IP rate limit, private RLS storage and admin-only inbox.");
