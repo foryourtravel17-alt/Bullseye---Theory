@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from render_course_videos import DEFAULT_MANIFEST, validate_manifest
+from render_course_videos import DEFAULT_MANIFEST, MAX_DURATION_SECONDS, validate_manifest
 
 
 class CourseVideoManifestTests(unittest.TestCase):
@@ -32,6 +32,18 @@ class CourseVideoManifestTests(unittest.TestCase):
             self.assertNotIn("guaranteed profit", narration)
             self.assertNotIn("easy money", narration)
             self.assertNotIn("risk-free", narration)
+
+    def test_every_lesson_is_within_five_minute_estimated_limit(self):
+        self.assertEqual(MAX_DURATION_SECONDS, 300)
+        for lesson in self.data["lessons"]:
+            words = sum(len(scene["narration"].split()) for scene in lesson["scenes"])
+            self.assertLessEqual(words / 110 * 60, MAX_DURATION_SECONDS)
+
+    def test_overlong_lesson_is_rejected(self):
+        data = json.loads(json.dumps(self.data))
+        data["lessons"][0]["scenes"][0]["narration"] = "word " * 600
+        with self.assertRaises(ValueError):
+            validate_manifest(data)
 
     def test_manifest_covers_full_course_order(self):
         self.assertEqual(
