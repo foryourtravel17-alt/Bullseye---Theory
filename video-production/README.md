@@ -52,7 +52,7 @@ The repository is public, so MP4s, voice tracks, third-party footage and model f
 
 
 ## Five-minute lesson limit
-The manifest is checked against a conservative 110-words-per-minute estimate before rendering. The renderer then checks both the selected voiceover and the final MP4 duration; any lesson over 300 seconds fails the build rather than being silently cut off. Current draft scripts are approximately 190–246 words each, so they are shorter than the five-minute ceiling. A short duration is not a substitute for instructor review or adequate teaching depth.
+The manifest is checked against a conservative 110-words-per-minute estimate before rendering. The renderer then checks both the selected voiceover and the final MP4 duration; any lesson over 300 seconds fails the build rather than being silently cut off. The expanded instructor scripts contain approximately 331–523 spoken words per lesson. The renderer checks the conservative 110-words-per-minute estimate, then validates the actual voiceover and MP4 duration against the five-minute ceiling. A short duration is not a substitute for instructor review or adequate teaching depth.
 
 
 ## Private course delivery
