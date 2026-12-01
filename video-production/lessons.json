@@ -1,6 +1,6 @@
 {
   "course": "Bullseye Theory",
-  "version": 1,
+  "version": 2,
   "language": "en-IN",
   "format": "16:9",
   "resolution": "1920x1080",
@@ -30,6 +30,15 @@
         {
           "title": "The beginner mindset",
           "narration": "A beginner should first learn the language of markets, practise reading charts and understand how losses happen. Do not begin by chasing tips or promising yourself a daily income. The goal of this course is to build a repeatable learning process, protect capital and make decisions that can be reviewed."
+        },
+        {
+          "title": "Practice: describe before deciding",
+          "narration": "Use a completed chart and choose one instrument and timeframe. Write down the open, high, low and close of the latest candle, then describe the surrounding swing structure in plain language. Mark one area where your interpretation could be wrong. Do not add an entry or target until the observation is clear. This exercise trains you to separate what the chart actually shows from what you hope it will do.",
+          "key_points": [
+            "Choose one instrument and timeframe",
+            "Describe observable evidence first",
+            "Write one invalidation condition"
+          ]
         }
       ]
     },
@@ -58,6 +67,15 @@
         {
           "title": "Market sessions and liquidity",
           "narration": "Different instruments trade on different schedules. Liquidity can vary by session, time of day and event risk. A quiet chart may become volatile around an announcement. Before analysing any instrument, check its trading hours, contract specifications, spread and the rules of the venue where it trades."
+        },
+        {
+          "title": "Practice: follow an order from quote to fill",
+          "narration": "Use a hypothetical order book with a bid of 100 rupees and an ask of 101 rupees. The spread is one rupee. A market buy seeks the available ask, while a limit buy at 100 may wait without execution. Now imagine the ask quantity is small and the next offer is 102. A larger order may receive more than one fill price. This demonstrates why the displayed quote and the average execution price can differ.",
+          "key_points": [
+            "Bid 100; ask 101; spread 1",
+            "A limit price may not fill",
+            "Large orders can receive multiple fills"
+          ]
         }
       ]
     },
@@ -86,6 +104,15 @@
         {
           "title": "Important rules for Indian residents",
           "narration": "If you live in India, do not assume every overseas forex app or website is permitted. RBI guidance says residents may undertake forex transactions only with authorised persons and for permitted purposes; permitted electronic transactions must use RBI-authorised electronic trading platforms or recognised stock exchanges under the applicable conditions. Unauthorised platforms can expose users to legal and fraud risks. Verify the latest RBI guidance and authorised lists before considering any transaction. This lesson is education, not a recommendation to trade crypto or forex."
+        },
+        {
+          "title": "Practice: check the instrument and rulebook",
+          "narration": "Before researching any crypto or forex product, identify exactly what the platform offers: a spot asset, a currency conversion, a derivative or a contract for difference. These products can have different legal treatment, custody arrangements, fees and loss profiles. For Indian residents, verify current RBI guidance and authorised-platform information before considering a forex transaction. Do not rely on social-media claims, referral links or screenshots as proof that a platform is authorised.",
+          "key_points": [
+            "Identify the exact product type",
+            "Verify current RBI guidance",
+            "Do not rely on social-media claims"
+          ]
         }
       ]
     },
@@ -114,6 +141,15 @@
         {
           "title": "Build a chart-reading routine",
           "narration": "Start with the timeframe, mark obvious swing points and describe whether price is trending or ranging. Then identify nearby levels and note what would invalidate your interpretation. Use the same routine on historical charts so that your observations can be compared and reviewed."
+        },
+        {
+          "title": "Practice: read a candle sequence",
+          "narration": "Select five consecutive completed candles on a chart. Record the open, high, low and close for each one, then note whether the closes are progressing upward, downward or sideways. Compare the sequence with the nearest swing high and low. Finally, write one alternative explanation for the movement, such as a short pullback inside a larger trend. A careful description is more useful than naming a pattern without context.",
+          "key_points": [
+            "Record five completed OHLC candles",
+            "Compare closes and nearby swings",
+            "Write an alternative explanation"
+          ]
         }
       ]
     },
@@ -142,6 +178,15 @@
         {
           "title": "Morning star and evening star",
           "narration": "These are three-candle formations often discussed as possible shifts in momentum. A morning star is associated with a possible upward turn after weakness; an evening star with a possible downward turn after strength. They are not guarantees. Study examples across different market conditions and record failures too."
+        },
+        {
+          "title": "Practice: test one candle pattern",
+          "narration": "Choose one pattern definition and keep it fixed. Search a historical chart for ten examples, including examples that did not lead to the expected follow-through. For each example, record the preceding trend, location, candle close and the next five candles. Do not change the definition after seeing the result. This small exercise is for learning chart observation only; ten examples are not enough to establish a dependable statistical edge.",
+          "key_points": [
+            "Keep one pattern definition fixed",
+            "Include failures in the sample",
+            "Ten examples do not prove an edge"
+          ]
         }
       ]
     },
@@ -170,6 +215,15 @@
         {
           "title": "Use multiple timeframes carefully",
           "narration": "A higher timeframe can provide context while a lower timeframe shows detail. The timeframes should support one coherent analysis, not create a reason to cherry-pick signals. Write down the higher-timeframe structure first, then check whether the lower-timeframe movement agrees or conflicts."
+        },
+        {
+          "title": "Practice: map a trend on two timeframes",
+          "narration": "On a daily chart, mark the latest two clear swing highs and lows and describe the broad structure. Then open a one-hour chart and repeat the exercise. Note whether the smaller swings agree with the daily context or move against it. If they conflict, write that the evidence is mixed. Do not choose whichever timeframe supports a preferred direction. Repeat on historical data to practise identifying changes without hindsight.",
+          "key_points": [
+            "Mark two swing highs and lows",
+            "Compare daily with one-hour structure",
+            "Record mixed evidence honestly"
+          ]
         }
       ]
     },
@@ -198,6 +252,15 @@
         {
           "title": "Plan invalidation before entry",
           "narration": "Before considering a setup, decide what price action would show that your interpretation is wrong. A zone is not a reason to enter blindly. Wait for evidence, define risk and accept that price can pass through a level without respecting it."
+        },
+        {
+          "title": "Practice: draw and audit a price zone",
+          "narration": "Choose a completed chart and mark one support area and one resistance area using prior reactions. Use a zone rather than a thin line. Write the timeframe and the reason for each mark. Then move forward through the chart one candle at a time and record whether price reacted, broke through or ignored the area. Keep failed zones in your notes. This makes the exercise less vulnerable to hindsight bias.",
+          "key_points": [
+            "Draw zones from prior reactions",
+            "Record timeframe and reasoning",
+            "Keep failed zones in the journal"
+          ]
         }
       ]
     },
@@ -226,6 +289,15 @@
         {
           "title": "Risk comes before the target",
           "narration": "A breakout setup still needs a defined entry, stop and position size. The stop should be placed where the idea is invalidated, not at a random distance. If the required risk is too large or the price has already moved far, skipping the setup may be sensible."
+        },
+        {
+          "title": "Practice: audit a historical breakout",
+          "narration": "Mark a range before revealing the candles that follow it. Define what counts as a breakout close, how many candles you will observe for a retest and what would count as a failed move. Then reveal the next candles and record the result without changing your rules. Repeat this process across trending and sideways periods. The purpose is to understand the behaviour of your definition, not to create a guaranteed signal.",
+          "key_points": [
+            "Define breakout and retest rules first",
+            "Reveal future candles only afterwards",
+            "Record failures without changing rules"
+          ]
         }
       ]
     },
@@ -254,6 +326,15 @@
         {
           "title": "Protect the process",
           "narration": "Use a written plan, respect the stop, avoid increasing size to recover losses and review results over a meaningful sample. Never risk money needed for essential expenses. This lesson is educational; it does not provide personal investment advice or a guaranteed strategy."
+        },
+        {
+          "title": "Practice: calculate a hypothetical risk amount",
+          "narration": "Assume a hypothetical risk budget of 600 rupees and an entry-to-invalidation distance of 12 rupees per share. Dividing 600 by 12 gives 50 shares before charges, slippage and other constraints. If the instrument is a derivative, include the contract multiplier and lot size; do not copy the share calculation directly. Check the maximum possible loss and confirm that the example uses money that is not needed for essential expenses.",
+          "key_points": [
+            "600 rupees ÷ 12 rupees = 50 shares",
+            "Derivatives need lot-size adjustments",
+            "Include costs and maximum-loss checks"
+          ]
         }
       ]
     },
@@ -282,6 +363,15 @@
         {
           "title": "Review without self-deception",
           "narration": "Review a group of trades rather than judging a method from one outcome. Separate a good process with a losing result from a poor process with a lucky result. Look for repeated errors, then choose one behaviour to improve in the next practice cycle."
+        },
+        {
+          "title": "Practice: review a decision without hindsight",
+          "narration": "Choose one past decision and read the notes written before the outcome. Ask whether the original rules were followed, whether the invalidation condition was respected and whether emotions changed the plan. Separate the quality of the process from whether the outcome happened to be positive. Write one specific improvement for the next practice session. Do not rewrite the original notes; preserving them makes the review honest and useful.",
+          "key_points": [
+            "Read the original plan first",
+            "Separate process from outcome",
+            "Preserve notes and choose one improvement"
+          ]
         }
       ]
     },
@@ -310,6 +400,15 @@
         {
           "title": "Review and keep learning",
           "narration": "After the session, save the chart and compare the result with the original plan. Note what was done well, what failed and what should change next time. The complete process is market context, observation, evidence, risk control and honest review."
+        },
+        {
+          "title": "Final exercise: complete a market observation worksheet",
+          "narration": "For your final drill, write the instrument, timeframe, higher-timeframe context, swing structure, support and resistance zones, conditional scenario, confirmation evidence and invalidation condition. Add a hypothetical risk calculation and a short journal note. Review the next candles only after the worksheet is complete. If the evidence is unclear, label it unclear. A disciplined observation may end with no trade; the course does not promise a financial result.",
+          "key_points": [
+            "Complete context, structure and zones",
+            "Write confirmation and invalidation",
+            "No trade is an acceptable outcome"
+          ]
         }
       ]
     }

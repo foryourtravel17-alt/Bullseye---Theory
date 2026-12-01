@@ -68,10 +68,13 @@ def render_slide(lesson:dict[str,Any],scene:dict[str,str],scene_index:int,output
     draw.rounded_rectangle((105,ty+8,250,ty+17),radius=5,fill=LIME)
     body_font=font(30); y=ty+70
     sentences=[s.strip() for s in re.split(r"(?<=[.!?])\s+",scene["narration"].strip()) if s.strip()]
-    for bullet in sentences[:4]:
-        lines=wrap_lines(draw,bullet,body_font,970); draw.ellipse((112,y+12,126,y+26),fill=GOLD)
-        for line in lines[:3]: draw.text((155,y),line,font=body_font,fill="#D7E2DD"); y+=43
-        y+=22
+    bullets=scene.get("key_points") or sentences[:4]
+    for bullet in bullets[:4]:
+        lines=wrap_lines(draw,str(bullet),body_font,970)
+        if len(lines)>2: lines=lines[:2]; lines[-1]=lines[-1].rstrip(" .,;:")+"…"
+        draw.ellipse((112,y+10,126,y+24),fill=GOLD)
+        for line in lines: draw.text((155,y),line,font=body_font,fill="#D7E2DD"); y+=39
+        y+=18
     chart_box=(1190,260,1815,800)
     if has_footage:
         draw.rounded_rectangle(chart_box,radius=22,fill="#07100F",outline="#355B4B",width=3)
@@ -101,7 +104,7 @@ def find_voiceover(audio_dir:Path,lesson_id:str):
 def synthesize_narration(text:str,destination:Path,voice:str)->None:
     executable=shutil.which("espeak-ng") or shutil.which("espeak")
     if not executable: raise RuntimeError("No voiceover supplied and espeak-ng is unavailable. Install it or add voiceovers/lesson-NN.wav.")
-    command=[executable,"-v",voice,"-s","148","-p","48","-a","175","-w",str(destination),"--stdin"]
+    command=[executable,"-v",voice,"-s","132","-p","48","-a","175","-w",str(destination),"--stdin"]
     try: run(command,input_text=text)
     except subprocess.CalledProcessError:
         if voice=="en-us": raise
@@ -182,6 +185,9 @@ def validate_manifest(data:dict[str,Any])->None:
         if estimated_seconds>MAX_DURATION_SECONDS: raise ValueError(f"{lesson_id} is estimated at {estimated_seconds:.0f}s using a conservative 110 wpm; maximum is {MAX_DURATION_SECONDS}s.")
         for scene in scenes:
             if not scene.get("title","").strip() or len(scene.get("narration","").split())<20: raise ValueError(f"{lesson_id} contains an incomplete scene.")
+            points=scene.get("key_points",[])
+            if points and (not isinstance(points,list) or len(points)>4 or any(not isinstance(point,str) or not point.strip() or len(point)>110 for point in points)):
+                raise ValueError(f"{lesson_id} contains invalid slide key_points.")
             if re.search(r"\b(guaranteed profits?|sure[- ]shot|easy money|risk[- ]free)\b",scene["narration"],re.I): raise ValueError(f"{lesson_id} contains prohibited marketing language.")
 def main()->int:
     parser=argparse.ArgumentParser(description="Render all 11 Bullseye Theory instructor videos.")
