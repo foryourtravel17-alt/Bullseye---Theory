@@ -30,6 +30,51 @@
     if (textEl && completed) textEl.textContent = "Your completion is saved. Return to the dashboard to continue.";
     if (wrapEl && passed) wrapEl.style.display = "block";
   }
+  async function loadCourseVideo() {
+    const main = document.querySelector("main");
+    if (!main || document.querySelector(".course-video-card")) return;
+    const section = document.createElement("section");
+    section.className = "course-video-card";
+    section.innerHTML = '<div class="course-video-heading"><span>LESSON VIDEO</span><small>PRIVATE COURSE PLAYER</small></div><div class="course-video-loading">Checking your secure lesson access…</div>';
+    const style = document.createElement("style");
+    style.textContent = ".course-video-card{margin:24px 0;padding:22px;border:1px solid #315b40;border-radius:18px;background:linear-gradient(145deg,#0b1b15,#07100f);color:#eff8f3}.course-video-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.course-video-heading span{font-weight:900;letter-spacing:1.5px;color:#a8ff61}.course-video-heading small{font-size:10px;letter-spacing:1px;color:#91aaa1}.course-video-card video{display:block;width:100%;max-height:620px;background:#000;border-radius:12px}.course-video-loading{padding:20px;color:#91aaa1;font-size:13px}.course-video-note{margin:12px 0 0;color:#91aaa1;font-size:12px;line-height:1.6}";
+    document.head.appendChild(style);
+    const hero = main.querySelector(".hero");
+    if (hero) hero.insertAdjacentElement("afterend", section);
+    else main.prepend(section);
+    try {
+      const { data, error } = await sb.functions.invoke("get-course-video-url", {
+        body: { lesson_number: lesson }
+      });
+      if (error || !data?.video_url) {
+        section.remove();
+        return;
+      }
+      section.innerHTML = '<div class="course-video-heading"><span>LESSON VIDEO</span><small>SECURE • SIGNED ACCESS</small></div>';
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("controlsList", "nodownload");
+      video.src = data.video_url;
+      const note = document.createElement("p");
+      note.className = "course-video-note";
+      note.textContent = "This lesson video is delivered through a short-lived private link. Sign in again or refresh the lesson if the link expires.";
+      section.append(video, note);
+      video.addEventListener("error", async () => {
+        try {
+          const refreshed = await sb.functions.invoke("get-course-video-url", { body: { lesson_number: lesson } });
+          if (!refreshed.error && refreshed.data?.video_url) {
+            video.src = refreshed.data.video_url;
+            video.load();
+          }
+        } catch (_) { /* the student can refresh the page to request a new link */ }
+      }, { once: true });
+    } catch (_) {
+      section.remove();
+    }
+  }
+
   async function init() {
     if (!Number.isInteger(lesson) || lesson < 1 || lesson > 11) {
       showResult("Lesson configuration error. Please contact support.", false); return;
@@ -64,6 +109,7 @@
     completed = !!progress?.completed;
     if (passed) showResult("A passing quiz result is already recorded. You can complete this lesson.", true);
     showCompletion(completed);
+    await loadCourseVideo();
   }
 
   const submitBtn = byId("submitQuiz", "submit");
