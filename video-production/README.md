@@ -3,7 +3,7 @@
 Free-first local rendering for the 11 existing course lessons.
 
 ## Outputs
-- 1920×1080, 30 fps MP4
+- 1920×1080, 30 fps MP4, hard maximum 300 seconds per lesson
 - Supplied voice recording, or a local eSpeak NG draft voice
 - Burned-in subtitles and a separate SRT
 - Branded thumbnail and course-video index
@@ -49,3 +49,7 @@ The repository is public, so MP4s, voice tracks, third-party footage and model f
 - Check captions, spelling, clipping, black frames and opening/closing.
 - Confirm no live-data implication, profit promise, external watermark or unlicensed source.
 - Approve every MP4 before private upload.
+
+
+## Five-minute lesson limit
+The manifest is checked against a conservative 110-words-per-minute estimate before rendering. The renderer then checks both the selected voiceover and the final MP4 duration; any lesson over 300 seconds fails the build rather than being silently cut off. Current draft scripts are approximately 190–246 words each, so they are shorter than the five-minute ceiling. A short duration is not a substitute for instructor review or adequate teaching depth.
