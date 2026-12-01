@@ -29,7 +29,7 @@ on:
 # review objects or consume the free-tier storage quota concurrently.
 concurrency:
   group: bullseye-course-video-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
