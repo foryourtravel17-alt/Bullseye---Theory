@@ -10,6 +10,8 @@ DEFAULT_MANIFEST=ROOT/"video-production"/"lessons.json"
 DEFAULT_AUDIO=ROOT/"video-production"/"voiceovers"
 DEFAULT_MEDIA=ROOT/"video-production"/"approved-media"
 WIDTH,HEIGHT=1920,1080
+MAX_DURATION_SECONDS=300
+ESTIMATED_MINIMUM_WORDS_PER_MINUTE=110
 BG,PANEL,GRID="#050709","#0B1515","#142B27"
 LIME,GOLD,WHITE,MUTED="#A8FF61","#E4B957","#F3F7F5","#9AAEA7"
 def run(command:list[str],input_text:str|None=None)->subprocess.CompletedProcess[str]:
@@ -135,6 +137,7 @@ def render_lesson(lesson:dict[str,Any],args:argparse.Namespace):
         audio_kind=f"local eSpeak NG draft narration ({args.voice})"
     duration=probe_duration(narration)
     if duration<10: raise RuntimeError(f"{lesson_id}: narration is unexpectedly short ({duration:.1f}s).")
+    if duration>MAX_DURATION_SECONDS: raise RuntimeError(f"{lesson_id}: narration is {duration:.1f}s; maximum allowed is {MAX_DURATION_SECONDS}s.")
     subtitles=output_dir/f"{lesson_id}.srt"; make_subtitles(scenes,duration,subtitles)
     weights=[max(1,len(s["narration"].split())) for s in scenes]; total=sum(weights)
     concat_file=work_dir/"slides.ffconcat"; lines=["ffconcat version 1.0"]
@@ -155,10 +158,12 @@ def render_lesson(lesson:dict[str,Any],args:argparse.Namespace):
     run(command)
     probe=run([require_binary("ffprobe"),"-v","error","-show_entries","stream=codec_type,width,height","-of","json",str(video_path)])
     streams=json.loads(probe.stdout).get("streams",[]); v=next((s for s in streams if s.get("codec_type")=="video"),None); a=next((s for s in streams if s.get("codec_type")=="audio"),None)
+    rendered_duration=probe_duration(video_path)
     if not v or not a or v.get("width")!=WIDTH or v.get("height")!=HEIGHT: raise RuntimeError(f"{lesson_id}: MP4 failed video/audio/resolution validation.")
+    if rendered_duration>MAX_DURATION_SECONDS: raise RuntimeError(f"{lesson_id}: rendered video is {rendered_duration:.1f}s; maximum allowed is {MAX_DURATION_SECONDS}s.")
     thumbnail=output_dir/f"{lesson_id}-thumbnail.jpg"; Image.open(slides[0]).convert("RGB").save(thumbnail,quality=88,optimize=True)
     result={"id":lesson_id,"title":lesson["title"],"video":video_path.name,"subtitles":subtitles.name,"thumbnail":thumbnail.name,
-      "duration_seconds":round(probe_duration(video_path),2),"audio_source":audio_kind,"licensed_footage_used":has_footage,"rights_metadata":license_info}
+      "duration_seconds":round(rendered_duration,2),"audio_source":audio_kind,"licensed_footage_used":has_footage,"rights_metadata":license_info}
     shutil.rmtree(work_dir,ignore_errors=True); return result
 def validate_manifest(data:dict[str,Any])->None:
     lessons=data.get("lessons")
@@ -169,6 +174,9 @@ def validate_manifest(data:dict[str,Any])->None:
         if lesson_id in ids or not re.fullmatch(r"lesson-(0[1-9]|1[01])",lesson_id): raise ValueError(f"Invalid or duplicate lesson id: {lesson_id}")
         ids.add(lesson_id); scenes=lesson.get("scenes")
         if not isinstance(scenes,list) or len(scenes)<4: raise ValueError(f"{lesson_id} needs at least four scenes.")
+        total_words=sum(len(str(scene.get("narration","")).split()) for scene in scenes)
+        estimated_seconds=total_words/ESTIMATED_MINIMUM_WORDS_PER_MINUTE*60
+        if estimated_seconds>MAX_DURATION_SECONDS: raise ValueError(f"{lesson_id} is estimated at {estimated_seconds:.0f}s using a conservative 110 wpm; maximum is {MAX_DURATION_SECONDS}s.")
         for scene in scenes:
             if not scene.get("title","").strip() or len(scene.get("narration","").split())<20: raise ValueError(f"{lesson_id} contains an incomplete scene.")
             if re.search(r"\b(guaranteed profits?|sure[- ]shot|easy money|risk[- ]free)\b",scene["narration"],re.I): raise ValueError(f"{lesson_id} contains prohibited marketing language.")
