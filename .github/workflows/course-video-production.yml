@@ -24,8 +24,16 @@ on:
         required: true
         default: false
         type: boolean
+
+# Keep video renders serialized so two jobs cannot overwrite the same private
+# review objects or consume the free-tier storage quota concurrently.
+concurrency:
+  group: bullseye-course-video-production
+  cancel-in-progress: false
+
 permissions:
   contents: read
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -81,7 +89,6 @@ jobs:
           path: dist/course-videos/
           if-no-files-found: error
           retention-days: 14
-
       - name: Do not expose course videos from a public repository
         if: github.event.repository.private != true
         run: |
