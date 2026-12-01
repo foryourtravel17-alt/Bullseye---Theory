@@ -158,7 +158,7 @@ def render_lesson(lesson:dict[str,Any],args:argparse.Namespace):
     else:
         command=[ffmpeg,"-y","-f","concat","-safe","0","-i",str(concat_file),"-i",str(narration),
           "-vf",f"fps=30,scale=1920:1080,format=yuv420p,{sub_filter}","-map","0:v:0","-map","1:a:0",
-          "-c:v","libx264"," -preset","ultrafast","-b:v","1000k","-maxrate","1200k","-bufsize","2400k","-pix_fmt","yuv420p","-c:a","aac","-b:a","96k","-shortest","-movflags","+faststart",str(video_path)]
+          "-c:v","libx264","-preset","ultrafast","-b:v","1000k","-maxrate","1200k","-bufsize","2400k","-pix_fmt","yuv420p","-c:a","aac","-b:a","96k","-shortest","-movflags","+faststart",str(video_path)]
     run(command)
     probe=run([require_binary("ffprobe"),"-v","error","-show_entries","stream=codec_type,width,height","-of","json",str(video_path)])
     streams=json.loads(probe.stdout).get("streams",[]); v=next((s for s in streams if s.get("codec_type")=="video"),None); a=next((s for s in streams if s.get("codec_type")=="audio"),None)
