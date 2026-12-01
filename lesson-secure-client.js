@@ -104,12 +104,15 @@
     }
     signedIn = true;
     if (lesson !== 1) {
-      const { data: access, error: accessError } = await sb.from("course_access")
-        .select("is_active,payment_verified,expires_at").eq("user_id", session.user.id).maybeSingle();
+      const [{ data: access, error: accessError }, { data: profile, error: profileError }] = await Promise.all([
+        sb.from("course_access").select("is_active,payment_verified,expires_at").eq("user_id", session.user.id).maybeSingle(),
+        sb.from("profiles").select("is_admin").eq("id", session.user.id).maybeSingle()
+      ]);
       const expiry = access?.expires_at ? new Date(access.expires_at).getTime() : 0;
       const active = !accessError && !!access?.is_active && !!access?.payment_verified &&
         Number.isFinite(expiry) && expiry > Date.now();
-      if (!active) { alert("Paid course access is not active yet. Lesson 1 remains available as a free preview."); location.href = "dashboard.html"; return; }
+      const isAdmin = !profileError && profile?.is_admin === true;
+      if (!active && !isAdmin) { alert("Paid course access is not active yet. Lesson 1 remains available as a free preview."); location.href = "dashboard.html"; return; }
     }
 
     const { data: progress } = await sb.from("lesson_progress")
