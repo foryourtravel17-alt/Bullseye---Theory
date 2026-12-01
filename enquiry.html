@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Request Bullseye Theory course details. Enquiries are reviewed manually; no online payment is collected.">
+<meta name="robots" content="index,follow">
+<title>Course Enquiry — Bullseye Theory</title>
+<style>
+:root{color-scheme:dark;--bg:#050b0a;--panel:#0b1815;--line:#214238;--text:#edf7f2;--muted:#a2b6ad;--lime:#a8ff61;--gold:#e4b957;--red:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#123b31 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,Arial,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:28px 18px 70px}a{color:var(--lime)}.brand{font-size:12px;letter-spacing:2px;color:var(--lime);font-weight:800;margin-top:28px}
+h1{font-size:clamp(38px,8vw,66px);line-height:1.02;letter-spacing:-2px;margin:12px 0}h1 em{color:var(--lime);font-style:normal}.intro{max-width:650px;color:var(--muted);font-size:17px}
+.card{margin:26px 0;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#0d1d18,#08110e)}
+.price{color:var(--gold);font-size:28px;font-weight:900}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.facts span{border:1px solid #315747;border-radius:999px;padding:5px 10px;color:#c6d8cf;font-size:12px}
+.notice{padding:13px 15px;border-left:3px solid var(--gold);background:#1b190f;color:#e8dfc6;border-radius:8px;font-size:13px}
+form{display:grid;gap:15px;margin-top:22px}label{font-size:13px;font-weight:700;color:#dcebe3}input,select,textarea{width:100%;margin-top:6px;padding:13px 14px;border-radius:9px;border:1px solid #315747;background:#06100c;color:var(--text);font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:2px}textarea{min-height:90px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);font-weight:400}.consent input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto}
+button{border:0;border-radius:9px;background:var(--lime);color:#07100b;font-weight:900;font-size:14px;letter-spacing:.5px;padding:15px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+#formStatus{min-height:26px;font-size:14px;color:var(--lime)}#formStatus.error{color:var(--red)}
+.hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+small,.muted{color:var(--muted)}.footer{font-size:13px;color:var(--muted);margin-top:30px}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">← Bullseye Theory home</a>
+<div class="brand">BULLSEYE THEORY / COURSE ENQUIRY</div>
+<h1>Learn with a <em>clear process.</em></h1>
+<p class="intro">Interested in the ₹999 Bullseye Theory course? Share your details and the team will review your enquiry and respond with the current course contents, availability and enrolment terms.</p>
+<section class="card">
+<div class="price">₹999 <small style="font-size:13px;font-weight:600">/ listed course price</small></div>
+<div class="facts"><span>11-lesson learning path</span><span>85-day access after approval</span><span>Manual enrolment</span></div>
+<div class="notice"><strong>Important before you enquire:</strong> recorded lesson videos are not included yet. Course access is not automatic. Do not send money from this page; the team will first confirm availability, exact contents, access term and written cancellation/refund terms. Payment is arranged separately only after confirmation and is manually verified.</div>
+<form id="leadForm">
+<div class="grid">
+<label>Full name<input name="full_name" autocomplete="name" maxlength="100" required placeholder="Your name"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+<label>WhatsApp number (optional)<input name="whatsapp" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 ..."></label>
+<label>Trading experience<select name="experience_level" required><option value="beginner">Beginner</option><option value="some_experience">Some experience</option><option value="experienced">Experienced</option></select></label>
+</div>
+<label>What would you like to learn? (optional)<textarea name="learning_goal" maxlength="500" placeholder="E.g. market structure, price action, risk management..."></textarea></label>
+<label class="hp" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="consent"><input type="checkbox" name="consent" required><span>I agree that Bullseye Theory may use these details to respond to this course enquiry. I can request help or deletion by emailing eyetheorybulls@gmail.com. See the <a href="privacy.html">Privacy Policy</a>.</span></label>
+<button id="submitLead" type="submit">SEND COURSE ENQUIRY →</button>
+<div id="formStatus" role="status" aria-live="polite"></div>
+</form>
+</section>
+<p class="footer">Educational content only. No trading signals, personalised investment advice or guaranteed returns. Trading involves risk. <a href="mailto:eyetheorybulls@gmail.com">Contact support</a>.</p>
+</main>
+<script>
+(()=>{
+ const form=document.getElementById('leadForm'),button=document.getElementById('submitLead'),status=document.getElementById('formStatus');
+ const supabaseUrl='https://kjhdcpjztuzpysdauqdz.supabase.co';
+ const publishableKey='sb_publishable_1fo0yxL2uk_vwFGR5-Sh-A_z7t0RhXt';
+ const endpoint=supabaseUrl+'/functions/v1/submit-course-lead';
+ const params=new URLSearchParams(location.search);
+ const campaign=(params.get('utm_campaign')||params.get('campaign')||'').slice(0,100);
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();status.classList.remove('error');status.textContent='Sending your enquiry securely…';button.disabled=true;
+  const data=new FormData(form);
+  const payload={full_name:data.get('full_name'),email:data.get('email'),whatsapp:data.get('whatsapp'),experience_level:data.get('experience_level'),learning_goal:data.get('learning_goal'),website:data.get('website'),consent:data.get('consent')==='on',campaign};
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publishableKey,'Authorization':'Bearer '+publishableKey},body:JSON.stringify(payload)});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||!result.ok)throw new Error(result.error||'We could not send your enquiry. Please try again.');
+   form.reset();status.textContent='Enquiry received. The Bullseye Theory team will review it and contact you using the details provided. Please do not make any payment until the course details and terms are confirmed.';
+  }catch(error){status.classList.add('error');status.textContent=error.message+' You can also email eyetheorybulls@gmail.com.'}
+  finally{button.disabled=false}
+ });
+})();
+</script>
+</body>
+</html>
