@@ -97,6 +97,7 @@ node scripts/check-course-asset-protection.mjs
 # Run the public-site and lead-capture contract checks before every production deploy.
 node scripts/validate-site-links.mjs
 node scripts/validate-course-leads.mjs
+node scripts/validate-course-quizzes.mjs
 
 # Parse enquiry form JavaScript so syntax errors fail before production.
 node <<'NODE'
