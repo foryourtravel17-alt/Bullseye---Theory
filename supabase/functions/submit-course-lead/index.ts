@@ -28,6 +28,7 @@ Deno.serve(async (req: Request) => {
     const goal = String(body.learning_goal ?? "").trim().slice(0, 500);
     const consent = body.consent === true;
     const campaign = String(body.campaign ?? "").trim().slice(0, 100);
+    const source = String(body.source ?? "website").trim().slice(0, 60) || "website";
     if (fullName.length < 2 || fullName.length > 100) return json({ error: "Enter your name (2–100 characters)." }, 400);
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Enter a valid email address." }, 400);
     if (whatsapp && !/^[+0-9()\-\s]{8,20}$/.test(whatsapp)) return json({ error: "Enter a valid WhatsApp number or leave it blank." }, 400);
@@ -38,6 +39,10 @@ Deno.serve(async (req: Request) => {
     const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
     const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     const ipHash = ip === "unknown" ? null : await sha256(ip + ":" + (Deno.env.get("LEAD_RATE_LIMIT_SALT") ?? serviceKey.slice(0, 24)));
+    const emailSince = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { count: emailCount, error: emailRateError } = await db.from("course_leads").select("id", { count: "exact", head: true }).eq("email", email).gte("created_at", emailSince);
+    if (emailRateError) return json({ error: "Lead service is temporarily unavailable. Please try again later." }, 503);
+    if ((emailCount ?? 0) >= 3) return json({ error: "We have already received three enquiries for this email today. Please wait 24 hours or email the team." }, 429);
     if (ipHash) {
       const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();
       const { count, error } = await db.from("course_leads").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since);
