@@ -13,8 +13,8 @@ on:
         required: true
         default: "en-in"
         type: string
-      upload_reviewed:
-        description: "Upload only after you have reviewed and approved all 11 MP4s"
+      publish_approved:
+        description: "Set true only after reviewing all 11 videos; false keeps them in the admin-only review folder"
         required: true
         default: false
         type: boolean
@@ -49,12 +49,16 @@ jobs:
           --lessons "${{ inputs.lessons }}"
           --voice "${{ inputs.voice }}"
           --output dist/course-videos
-      - name: Upload reviewed videos to private Supabase Storage
-        if: inputs.upload_reviewed == true
+      - name: Upload videos to private review or student storage
         env:
           SUPABASE_URL: "https://kjhdcpjztuzpysdauqdz.supabase.co"
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python video-production/upload_course_videos.py dist/course-videos
+        run: |
+          if [ "${{ inputs.publish_approved }}" = "true" ]; then
+            python video-production/upload_course_videos.py dist/course-videos
+          else
+            python video-production/upload_course_videos.py --review dist/course-videos
+          fi
       - name: Upload review artifact only for a private repository
         if: github.event.repository.private == true
         uses: actions/upload-artifact@v4

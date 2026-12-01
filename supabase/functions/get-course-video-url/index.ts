@@ -52,7 +52,7 @@ Deno.serve(async (req: Request) => {
   const { data: userData, error: userError } = await userClient.auth.getUser();
   if (userError || !userData.user) return respond(req, { error: "Your session is invalid or expired" }, 401);
 
-  let payload: { lesson_number?: unknown };
+  let payload: { lesson_number?: unknown; review?: unknown };
   try {
     payload = await req.json();
   } catch {
@@ -76,7 +76,10 @@ Deno.serve(async (req: Request) => {
   const isAdmin = profile?.is_admin === true;
   if (!entitled && !isAdmin) return respond(req, { error: "Active verified course access is required" }, 403);
 
-  const objectPath = `lesson-${String(lessonNumber).padStart(2, "0")}.mp4`;
+  const review = payload.review === true;
+  if (review && !isAdmin) return respond(req, { error: "Administrator access is required to preview review videos" }, 403);
+  const filename = `lesson-${String(lessonNumber).padStart(2, "0")}.mp4`;
+  const objectPath = review ? `review/${filename}` : filename;
   const { data, error } = await admin.storage.from("COURSE_VIDEOS").createSignedUrl(objectPath, 900);
   if (error || !data?.signedUrl) {
     console.error("Course video signing failed:", error?.message || "No signed URL returned");
@@ -85,6 +88,7 @@ Deno.serve(async (req: Request) => {
 
   return respond(req, {
     lesson_number: lessonNumber,
+    review_preview: review,
     video_url: data.signedUrl,
     expires_in_seconds: 900,
   });
