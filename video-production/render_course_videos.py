@@ -11,6 +11,7 @@ DEFAULT_AUDIO=ROOT/"video-production"/"voiceovers"
 DEFAULT_MEDIA=ROOT/"video-production"/"approved-media"
 WIDTH,HEIGHT=1920,1080
 MAX_DURATION_SECONDS=300
+MAX_FILE_SIZE_BYTES=50*1024*1024
 ESTIMATED_MINIMUM_WORDS_PER_MINUTE=110
 BG,PANEL,GRID="#050709","#0B1515","#142B27"
 LIME,GOLD,WHITE,MUTED="#A8FF61","#E4B957","#F3F7F5","#9AAEA7"
@@ -150,20 +151,22 @@ def render_lesson(lesson:dict[str,Any],args:argparse.Namespace):
         command=[ffmpeg,"-y","-f","concat","-safe","0","-i",str(concat_file),"-i",str(narration),"-stream_loop","-1","-i",str(media_path),
           "-filter_complex","[2:v]scale=600:338:force_original_aspect_ratio=decrease,pad=600:338:(ow-iw)/2:(oh-ih)/2:black[clip];"
           f"[0:v][clip]overlay=W-w-95:H-h-145:shortest=1,{sub_filter}[v]","-map","[v]","-map","1:a:0",
-          "-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",str(video_path)]
+          "-c:v","libx264","-preset","medium","-b:v","1000k","-maxrate","1200k","-bufsize","2400k","-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","96k","-shortest","-movflags","+faststart",str(video_path)]
     else:
         command=[ffmpeg,"-y","-f","concat","-safe","0","-i",str(concat_file),"-i",str(narration),
           "-vf",f"fps=30,scale=1920:1080,format=yuv420p,{sub_filter}","-map","0:v:0","-map","1:a:0",
-          "-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",str(video_path)]
+          "-c:v","libx264","-preset","medium","-b:v","1000k","-maxrate","1200k","-bufsize","2400k","-pix_fmt","yuv420p","-c:a","aac","-b:a","96k","-shortest","-movflags","+faststart",str(video_path)]
     run(command)
     probe=run([require_binary("ffprobe"),"-v","error","-show_entries","stream=codec_type,width,height","-of","json",str(video_path)])
     streams=json.loads(probe.stdout).get("streams",[]); v=next((s for s in streams if s.get("codec_type")=="video"),None); a=next((s for s in streams if s.get("codec_type")=="audio"),None)
     rendered_duration=probe_duration(video_path)
     if not v or not a or v.get("width")!=WIDTH or v.get("height")!=HEIGHT: raise RuntimeError(f"{lesson_id}: MP4 failed video/audio/resolution validation.")
     if rendered_duration>MAX_DURATION_SECONDS: raise RuntimeError(f"{lesson_id}: rendered video is {rendered_duration:.1f}s; maximum allowed is {MAX_DURATION_SECONDS}s.")
+    file_size=video_path.stat().st_size
+    if file_size>MAX_FILE_SIZE_BYTES: raise RuntimeError(f"{lesson_id}: MP4 is {file_size/1024/1024:.1f} MB; private free-tier upload limit is 50 MB.")
     thumbnail=output_dir/f"{lesson_id}-thumbnail.jpg"; Image.open(slides[0]).convert("RGB").save(thumbnail,quality=88,optimize=True)
     result={"id":lesson_id,"title":lesson["title"],"video":video_path.name,"subtitles":subtitles.name,"thumbnail":thumbnail.name,
-      "duration_seconds":round(rendered_duration,2),"audio_source":audio_kind,"licensed_footage_used":has_footage,"rights_metadata":license_info}
+      "duration_seconds":round(rendered_duration,2),"file_size_bytes":file_size,"audio_source":audio_kind,"licensed_footage_used":has_footage,"rights_metadata":license_info}
     shutil.rmtree(work_dir,ignore_errors=True); return result
 def validate_manifest(data:dict[str,Any])->None:
     lessons=data.get("lessons")
