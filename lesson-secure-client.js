@@ -43,14 +43,24 @@
     if (hero) hero.insertAdjacentElement("afterend", section);
     else main.prepend(section);
     try {
-      const { data, error } = await sb.functions.invoke("get-course-video-url", {
-        body: { lesson_number: lesson }
+      let result = await sb.functions.invoke("get-course-video-url", {
+        body: { lesson_number: lesson, review: true }
       });
-      if (error || !data?.video_url) {
+      // Administrators see private review drafts first; enrolled students cannot
+      // access the review/ prefix and fall back to the approved student video.
+      if (result.error || !result.data?.video_url) {
+        result = await sb.functions.invoke("get-course-video-url", {
+          body: { lesson_number: lesson }
+        });
+      }
+      const data = result.data;
+      if (result.error || !data?.video_url) {
         section.remove();
         return;
       }
-      section.innerHTML = '<div class="course-video-heading"><span>LESSON VIDEO</span><small>SECURE • SIGNED ACCESS</small></div>';
+      section.innerHTML = '<div class="course-video-heading"><span>LESSON VIDEO</span><small>' +
+        (data.review_preview ? 'ADMIN REVIEW • PRIVATE DRAFT' : 'SECURE • SIGNED ACCESS') +
+        '</small></div>';
       const video = document.createElement("video");
       video.controls = true;
       video.playsInline = true;
