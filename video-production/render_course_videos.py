@@ -13,7 +13,11 @@ WIDTH,HEIGHT=1920,1080
 BG,PANEL,GRID="#050709","#0B1515","#142B27"
 LIME,GOLD,WHITE,MUTED="#A8FF61","#E4B957","#F3F7F5","#9AAEA7"
 def run(command:list[str],input_text:str|None=None)->subprocess.CompletedProcess[str]:
-    return subprocess.run(command,input=input_text,text=True,capture_output=True,check=True)
+    result=subprocess.run(command,input=input_text,text=True,capture_output=True,check=False)
+    if result.returncode:
+        detail=(result.stderr or result.stdout or "No diagnostic output")[-5000:]
+        raise RuntimeError(f"Command failed ({result.returncode}): {' '.join(command)}\\n{detail}")
+    return result
 def require_binary(name:str)->str:
     found=shutil.which(name)
     if not found: raise RuntimeError(f"Required tool '{name}' is missing. Install ffmpeg and espeak-ng or supply a voiceover.")
