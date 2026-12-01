@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Upload reviewed course MP4s to Bullseye's private Supabase Storage bucket."""
 from __future__ import annotations
+import argparse
 import os
 import sys
 import time
@@ -18,7 +19,11 @@ def main() -> int:
     if not base_url or not service_key:
         raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be configured as repository Actions secrets.")
 
-    output_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/course-videos")
+    parser = argparse.ArgumentParser(description="Upload all 11 reviewed course MP4s privately.")
+    parser.add_argument("--review", action="store_true", help="Store under review/ for admin-only preview.")
+    parser.add_argument("output_dir", nargs="?", default="dist/course-videos")
+    args = parser.parse_args()
+    output_dir = Path(args.output_dir)
     files = [output_dir / f"lesson-{number:02d}.mp4" for number in range(1, LESSON_COUNT + 1)]
     missing = [path.name for path in files if not path.is_file()]
     if missing:
@@ -29,7 +34,8 @@ def main() -> int:
         raise RuntimeError("Refusing upload; free-tier 50 MB per-file limit exceeded: " + detail)
 
     for path in files:
-        endpoint = f"{base_url}/storage/v1/object/COURSE_VIDEOS/{path.name}"
+        object_path = f"review/{path.name}" if args.review else path.name
+        endpoint = f"{base_url}/storage/v1/object/COURSE_VIDEOS/{object_path}"
         request = Request(
             endpoint,
             data=path.read_bytes(),
@@ -47,7 +53,7 @@ def main() -> int:
                 with urlopen(request, timeout=120) as response:
                     if response.status not in (200, 201):
                         raise RuntimeError(f"{path.name}: Storage returned HTTP {response.status}.")
-                    print(f"UPLOADED {path.name}: {path.stat().st_size / 1024 / 1024:.1f} MB (private bucket)")
+                    print(f"UPLOADED {object_path}: {path.stat().st_size / 1024 / 1024:.1f} MB (private bucket)")
                 break
             except HTTPError as exc:
                 if exc.code in (408, 429, 500, 502, 503, 504) and attempt < 2:
@@ -59,7 +65,8 @@ def main() -> int:
                     time.sleep(2 ** attempt)
                     continue
                 raise RuntimeError(f"{path.name}: network upload failed after 3 attempts; response redacted.") from None
-    print(f"SUCCESS: {LESSON_COUNT} reviewed MP4 files are stored privately in COURSE_VIDEOS.")
+    destination = "review/ (admin preview only)" if args.review else "student course root (entitled students)"
+    print(f"SUCCESS: {LESSON_COUNT} MP4 files are stored privately in COURSE_VIDEOS/{destination}.")
     return 0
 
 
