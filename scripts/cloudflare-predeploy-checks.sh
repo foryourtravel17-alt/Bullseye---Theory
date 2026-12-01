@@ -103,7 +103,7 @@ node <<'NODE'
 const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('enquiry.html', 'utf8');
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
 if (!scripts.length) throw new Error('enquiry.html has no inline JavaScript');
 scripts.forEach((source, index) => new vm.Script(source, { filename: `enquiry.html:inline-script-${index + 1}` }));
