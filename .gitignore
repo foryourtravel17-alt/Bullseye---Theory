@@ -34,3 +34,12 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Private course video production inputs and generated outputs
+video-production/voiceovers/*
+!video-production/voiceovers/.gitkeep
+video-production/approved-media/*
+!video-production/approved-media/.gitkeep
+dist/course-videos/
+*.onnx
+*.onnx.json
