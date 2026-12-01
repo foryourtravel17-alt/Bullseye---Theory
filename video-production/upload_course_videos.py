@@ -13,6 +13,10 @@ MAX_FILE_SIZE = 50 * 1024 * 1024
 LESSON_COUNT = 11
 
 
+def build_object_path(filename: str, review: bool) -> str:
+    return f"review/{filename}" if review else filename
+
+
 def main() -> int:
     base_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
     service_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
@@ -34,7 +38,7 @@ def main() -> int:
         raise RuntimeError("Refusing upload; free-tier 50 MB per-file limit exceeded: " + detail)
 
     for path in files:
-        object_path = f"review/{path.name}" if args.review else path.name
+        object_path = build_object_path(path.name, args.review)
         endpoint = f"{base_url}/storage/v1/object/COURSE_VIDEOS/{object_path}"
         request = Request(
             endpoint,
