@@ -63,7 +63,7 @@ small,.muted{color:var(--muted)}.footer{font-size:13px;color:var(--muted);margin
   const data=new FormData(form);
   const payload={full_name:data.get('full_name'),email:data.get('email'),whatsapp:data.get('whatsapp'),experience_level:data.get('experience_level'),learning_goal:data.get('learning_goal'),website:data.get('website'),consent:data.get('consent')==='on',campaign,source};
   try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publishableKey,'Authorization':'Bearer '+publishableKey},body:JSON.stringify(payload)});
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publishableKey},body:JSON.stringify(payload)});
    const result=await response.json().catch(()=>({}));
    if(!response.ok||!result.ok)throw new Error(result.error||'We could not send your enquiry. Please try again.');
    form.reset();status.textContent='Enquiry received. The Bullseye Theory team will review it and contact you using the details provided. Please do not make any payment until the course details and terms are confirmed.';
