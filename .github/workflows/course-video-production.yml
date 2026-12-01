@@ -1,6 +1,12 @@
 name: Render Bullseye Course Videos
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "video-production/lessons.json"
+      - "video-production/render_course_videos.py"
+      - ".github/workflows/course-video-production.yml"
   workflow_dispatch:
     inputs:
       lessons:
@@ -43,18 +49,26 @@ jobs:
         run: |
           python video-production/render_course_videos.py --dry-run
           python -m unittest discover -s video-production/tests -v
+      - name: Verify private upload credential before rendering
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::error::Missing repository Actions secret SUPABASE_SERVICE_ROLE_KEY. Add the server-only Supabase service_role key in Settings → Secrets and variables → Actions."
+            exit 1
+          fi
       - name: Render selected instructor videos
         run: >
           python video-production/render_course_videos.py
-          --lessons "${{ inputs.lessons }}"
-          --voice "${{ inputs.voice }}"
+          --lessons "${{ inputs.lessons || 'all' }}"
+          --voice "${{ inputs.voice || 'en-in' }}"
           --output dist/course-videos
       - name: Upload videos to private review or student storage
         env:
           SUPABASE_URL: "https://kjhdcpjztuzpysdauqdz.supabase.co"
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          if [ "${{ inputs.publish_approved }}" = "true" ]; then
+          if [ "${{ inputs.publish_approved || false }}" = "true" ]; then
             python video-production/upload_course_videos.py dist/course-videos
           else
             python video-production/upload_course_videos.py --review dist/course-videos
