@@ -88,7 +88,7 @@ if (existsSync(homePath)) {
 const enquiryPath = resolve(root, "enquiry.html");
 if (existsSync(enquiryPath)) {
   const enquiry = readFileSync(enquiryPath, "utf8");
-  for (const marker of ["₹999", "REQUEST COURSE DETAILS", "recorded videos are not included", "submit-course-lead", "consent", "honeypot"]) {
+  for (const marker of ["₹999", "SEND COURSE ENQUIRY", "recorded lesson videos are not included", "submit-course-lead", "consent", "class=\"hp\""]) {
     if (!enquiry.toLowerCase().includes(marker.toLowerCase())) errors.push("enquiry.html is missing lead-funnel guardrail: " + marker);
   }
 }
