@@ -111,6 +111,7 @@
       const expiry = access?.expires_at ? new Date(access.expires_at).getTime() : 0;
       const active = !accessError && !!access?.is_active && !!access?.payment_verified &&
         Number.isFinite(expiry) && expiry > Date.now();
+      // The server independently verifies this role before issuing any private review URL.
       const isAdmin = !profileError && profile?.is_admin === true;
       if (!active && !isAdmin) { alert("Paid course access is not active yet. Lesson 1 remains available as a free preview."); location.href = "dashboard.html"; return; }
     }
