@@ -6,6 +6,7 @@
 </style></head><body><main class="wrap"><h1 class="green">BULLSEYE THEORY — ADMIN</h1>
 <p class="muted">Admin-only course access management. This website does not collect money or transaction details. Independently confirm enrollment outside this system before activating a student's access.</p>
 <div id="status" class="status">Starting admin diagnostics…</div>
+<section class="card" id="courseLeads"><h2>Course enquiries / Lead inbox</h2><p class="muted">Website enquiries are stored privately. Review these leads and contact people to confirm the current course contents, availability, access term and written terms before arranging any payment.</p><div id="leadStatus" class="status">Lead inbox not loaded.</div><button class="secondary" id="leadRefresh" type="button">REFRESH COURSE ENQUIRIES</button><div id="leadList"></div></section>
 <p class="muted"><a href="auth.html">Open sign-in / Forgot password</a> · <button class="secondary" id="adminLogout" type="button">SIGN OUT / SWITCH ACCOUNT</button></p>
 <section class="card"><h2>Grant or update student access</h2>
 <p class="muted">First ask the customer to create an account at <a href="auth.html">Student sign in / Create account</a>. This panel grants access to an existing account; it does not create login credentials. After sign-up, select REFRESH STUDENTS.</p>
@@ -87,10 +88,40 @@ async function init(){
    if(profile.is_admin!==true){setAdminStatus('This account is not marked as an administrator. Sign out and use an approved admin account.',true);return}
    setAdminStatus('Admin access confirmed. Loading course student list…');
    await loadStudents();
+   await loadCourseLeads();
    await loadIndicatorMembers();
    await loadChartDrillSubmissions();
  }catch(error){setAdminStatus('Admin panel could not finish loading: '+(error?.message||String(error))+'. Refresh once; if it repeats, send this message to support.',true)}
 }
+
+async function loadCourseLeads(){
+ const status=$('leadStatus'),list=$('leadList');
+ status.textContent='Loading course enquiries…';status.classList.remove('error');list.replaceChildren();
+ let result;
+ try{result=await withTimeout(sb.rpc('admin_list_course_leads'),15000,'Course lead inbox')}
+ catch(error){status.textContent='Could not load course enquiries: '+error.message;status.classList.add('error');return}
+ const {data,error}=result;
+ if(error){status.textContent='Could not load course enquiries: '+error.message;status.classList.add('error');return}
+ const rows=data||[];
+ if(!rows.length){status.textContent='No course enquiries yet. New website leads will appear here.';return}
+ status.textContent='Loaded '+rows.length+' course enquiry/enquiries (latest first).';
+ rows.forEach(lead=>{
+  const card=el('article','','card');
+  card.append(el('h3',lead.full_name+' — '+lead.email));
+  card.append(el('p','Experience: '+lead.experience_level.replaceAll('_',' ')+' · Received: '+new Date(lead.created_at).toLocaleString(),'muted'));
+  if(lead.whatsapp){
+   const phone=lead.whatsapp.replace(/[^0-9]/g,'');
+   const link=el('a','WhatsApp: '+lead.whatsapp);
+   link.href='https://wa.me/'+phone;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
+  }
+  if(lead.learning_goal)card.append(el('p','Learning goal: '+lead.learning_goal));
+  card.append(el('p','Source: '+(lead.source||'website')+' · Campaign: '+(lead.campaign||'not tagged'),'muted'));
+  const mail=el('a','Reply by email');mail.href='mailto:'+encodeURIComponent(lead.email)+'?subject='+encodeURIComponent('Bullseye Theory course enquiry');card.append(mail);
+  list.append(card);
+ });
+}
+$('leadRefresh').addEventListener('click',()=>loadCourseLeads());
+
 async function loadStudents(){
  let result;
  try{result=await withTimeout(sb.rpc('admin_list_course_students'),15000,'Course student list')}
