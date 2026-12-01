@@ -7,6 +7,7 @@ const pages = [
   "index.html",
   "terminal.html",
   "membership.html",
+  "enquiry.html",
   "auth.html",
   "dashboard.html",
   "privacy.html",
@@ -81,6 +82,14 @@ if (existsSync(homePath)) {
   }
   if (!home.includes('href="terminal.html"')) {
     errors.push("index.html must link to the Market Lab");
+  }
+}
+
+const enquiryPath = resolve(root, "enquiry.html");
+if (existsSync(enquiryPath)) {
+  const enquiry = readFileSync(enquiryPath, "utf8");
+  for (const marker of ["₹999", "REQUEST COURSE DETAILS", "recorded videos are not included", "submit-course-lead", "consent", "honeypot"]) {
+    if (!enquiry.toLowerCase().includes(marker.toLowerCase())) errors.push("enquiry.html is missing lead-funnel guardrail: " + marker);
   }
 }
 
