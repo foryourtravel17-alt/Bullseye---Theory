@@ -57,10 +57,11 @@ small,.muted{color:var(--muted)}.footer{font-size:13px;color:var(--muted);margin
  const endpoint=supabaseUrl+'/functions/v1/submit-course-lead';
  const params=new URLSearchParams(location.search);
  const campaign=(params.get('utm_campaign')||params.get('campaign')||'').slice(0,100);
+ const source=(params.get('utm_source')||'website').slice(0,60);
  form.addEventListener('submit',async event=>{
   event.preventDefault();status.classList.remove('error');status.textContent='Sending your enquiry securely…';button.disabled=true;
   const data=new FormData(form);
-  const payload={full_name:data.get('full_name'),email:data.get('email'),whatsapp:data.get('whatsapp'),experience_level:data.get('experience_level'),learning_goal:data.get('learning_goal'),website:data.get('website'),consent:data.get('consent')==='on',campaign};
+  const payload={full_name:data.get('full_name'),email:data.get('email'),whatsapp:data.get('whatsapp'),experience_level:data.get('experience_level'),learning_goal:data.get('learning_goal'),website:data.get('website'),consent:data.get('consent')==='on',campaign,source};
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publishableKey,'Authorization':'Bearer '+publishableKey},body:JSON.stringify(payload)});
    const result=await response.json().catch(()=>({}));
