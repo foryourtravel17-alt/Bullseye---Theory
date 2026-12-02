@@ -57,6 +57,8 @@ jobs:
           check_page "refund.html" "Refund Information"
           check_page "membership.html" "ENROLLMENT CLOSED"
           check_page "enquiry.html" "SEND COURSE ENQUIRY"
+          # Lesson 1 is intentionally public; paid lessons and drills remain gated.
+          check_page "lesson-1.html" "What Is"
 
           # Protected course routes must exist and redirect unauthenticated visitors
           # to sign-in, never return a branded 404 or expose course assets.
