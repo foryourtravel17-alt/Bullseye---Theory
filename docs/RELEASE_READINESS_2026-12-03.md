@@ -19,6 +19,9 @@
 - [ ] **Post-change deployment:** after any production-facing code change, verify Cloudflare deploy and smoke tests.
 - [ ] **Payment/customer terms:** confirm the current offer, availability, access duration, and written cancellation/refund terms before separately arranging payment.
 
+
+- **Supabase migration-history drift:** production records `20261201195333_add_secure_course_lead_capture`, while the current repository source is named `20261202010000_add_secure_course_lead_capture.sql`. Production also records indicator-entitlement versions `20261126102658` and `20261126103054`, while the current main source contains `20261126110000_manual_indicator_entitlements.sql`. Do not run `supabase db push` or deploy indicator migrations until these source/ledger differences are reconciled against a reviewed migration plan. The production `course_leads` table is present with RLS enabled; the admin lead-list RPC is not executable by `anon` and is executable by `authenticated` (the function performs its admin check).
+
 ## Explicitly out of scope
 
 - Indicator sales, subscriptions, automatic indicator payments, paid Telegram alerts and indicator deployment.
