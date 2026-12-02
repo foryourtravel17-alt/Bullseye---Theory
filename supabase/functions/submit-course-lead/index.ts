@@ -51,7 +51,7 @@ Deno.serve(async (req: Request) => {
     }
     const { data, error } = await db.from("course_leads").insert({
       full_name: fullName, email, whatsapp: whatsapp || null, experience_level: experience,
-      learning_goal: goal || null, consent: true, source: "website", campaign: campaign || null, ip_hash: ipHash
+      learning_goal: goal || null, consent: true, source, campaign: campaign || null, ip_hash: ipHash
     }).select("id").single();
     if (error) return json({ error: "We couldn't save your enquiry. Please try again or email the team." }, 503);
     return json({ ok: true, reference: data.id });
