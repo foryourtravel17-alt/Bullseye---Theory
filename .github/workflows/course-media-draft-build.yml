@@ -1,0 +1,50 @@
+name: Bullseye Course Media Draft Build
+
+on:
+  push:
+    branches:
+      - codex/course-media-draft-pipeline
+    paths:
+      - "scripts/course-media/**"
+      - "lesson-*.html"
+      - "lessons/**"
+      - ".github/workflows/course-media-draft-build.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: course-media-draft-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  render-draft-course-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install free rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --upgrade pip
+          python -m pip install pillow pypdf python-pptx
+      - name: Render Lessons 1–11
+        run: python scripts/course-media/render_lessons.py
+      - name: Run media QA
+        run: python scripts/course-media/qa_manifest.py
+      - name: Upload draft videos, captions and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: bullseye-course-media-drafts
+          path: course-media-output/
+          if-no-files-found: error
+          retention-days: 14
+
+# Draft builds remain isolated from production and upload review-only artifacts.
