@@ -242,6 +242,14 @@ export default {
         "Set-Cookie": COOKIE + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
       });
     }
+    // Lesson 1 is the only public HTML preview. Bypass the paid-asset gate
+    // explicitly so future matcher changes cannot accidentally lock it.
+    if (url.pathname === "/lesson-1.html" && (request.method === "GET" || request.method === "HEAD")) {
+      const previewHeaders = new Headers(request.headers);
+      previewHeaders.delete("Cookie");
+      previewHeaders.delete("Authorization");
+      return env.ASSETS.fetch(new Request(request, { headers: previewHeaders }));
+    }
     if (isProtectedCourseAsset(url.pathname)) return serveProtectedAsset(request, env);
     // Do not pass the HttpOnly session cookie or bearer token to the static asset binding.
     const publicHeaders = new Headers(request.headers);
