@@ -114,4 +114,19 @@ scripts.forEach((source, index) => new vm.Script(source, { filename: `enquiry.ht
 console.log(`PASS: parsed ${scripts.length} enquiry inline JavaScript block(s).`);
 NODE
 
+# Parse the password-reset page script and keep expired-link handling explicit.
+node <<'NODE'
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync('reset-password.html', 'utf8');
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+  .map(match => match[1]).filter(source => source.trim());
+if (!scripts.length) throw new Error('reset-password.html has no inline JavaScript');
+scripts.forEach((source, index) => new vm.Script(source, { filename: `reset-password.html:inline-script-${index + 1}` }));
+for (const marker of ['auth.getSession()', 'auth.updateUser({password})', 'This password-reset link is missing or expired', 'aria-live="polite"']) {
+  if (!html.includes(marker)) throw new Error(`reset-password.html missing recovery guard: ${marker}`);
+}
+console.log(`PASS: parsed ${scripts.length} password-reset inline JavaScript block(s) and recovery guards.`);
+NODE
+
 echo "PASS: manual enrollment policy, SQL integrity markers, admin RPC guards, shared lesson entitlement/progress runtime, and $lesson_count lesson page bindings."
