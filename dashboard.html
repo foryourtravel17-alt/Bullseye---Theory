@@ -98,10 +98,10 @@ async function init(){
     chartDrillsLink.textContent="CHART DRILLS LOCKED";
     chartDrillsLink.href="#chart-drills-locked";
     chartDrillsLink.setAttribute("aria-disabled","true");
-    chartDrillsLink.title="Chart Drills unlock after manual course activation. The ₹9,999 indicator is a separate product.";
+    chartDrillsLink.title="Chart Drills unlock after manual course activation.";
     chartDrillsLink.addEventListener("click",event=>{
       event.preventDefault();
-      document.getElementById("accessText").textContent="Chart Drills are part of the activated course and are not included in the free preview. Ask the administrator to activate course access after enrollment. The ₹9,999 Bullseye Indicator is separate and requires its own manual activation.";
+      document.getElementById("accessText").textContent="Chart Drills are part of the activated course and are not included in the free preview. Ask the administrator to activate course access after enrollment.";
       document.getElementById("accessTitle").textContent="COURSE ACTIVATION REQUIRED";
       document.getElementById("notice").scrollIntoView({behavior:"smooth",block:"center"});
     });
