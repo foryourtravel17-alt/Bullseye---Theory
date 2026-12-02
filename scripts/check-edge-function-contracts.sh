@@ -5,6 +5,7 @@ set -euo pipefail
 grade="supabase/functions/grade-quiz/index.ts"
 complete="supabase/functions/complete-lesson/index.ts"
 client="lesson-secure-client.js"
+lead="supabase/functions/submit-course-lead/index.ts"
 
 need() {
   local file="$1" pattern="$2" label="$3"
@@ -35,6 +36,7 @@ need "$complete" 'eq\("passed", true\)' "requires a passing quiz attempt"
 need "$complete" 'from\("lesson_progress"\)\.upsert' "persists completion server-side"
 need "$client" 'functions\.invoke\("grade-quiz"' "client invokes grading endpoint"
 need "$client" 'functions\.invoke\("complete-lesson"' "client invokes completion endpoint"
+need "$lead" 'source, campaign: campaign \|\| null' "persists the submitted enquiry source tag"
 
 
 # Course progress integrity and SECURITY DEFINER hardening are draft migrations only.
