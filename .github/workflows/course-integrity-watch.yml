@@ -21,7 +21,7 @@ on:
       - ".assetsignore"
       - ".github/workflows/course-integrity-watch.yml"
   push:
-    branches: [main]
+    branches: [main, "automation/**"]
     paths:
       - "supabase/admin-production.sql"
       - "supabase/migrations/**"
