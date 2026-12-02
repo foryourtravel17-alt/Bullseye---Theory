@@ -98,6 +98,7 @@ async function init(){
     chartDrillsLink.textContent="CHART DRILLS LOCKED";
     chartDrillsLink.href="#chart-drills-locked";
     chartDrillsLink.setAttribute("aria-disabled","true");
+    chartDrillsLink.setAttribute("aria-label","Chart Drills locked. Course activation required.");
     chartDrillsLink.title="Chart Drills unlock after manual course activation.";
     chartDrillsLink.addEventListener("click",event=>{
       event.preventDefault();
