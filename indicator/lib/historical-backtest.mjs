@@ -7,6 +7,7 @@ const RIGHT_BARS = 3;
 const CLUSTER_ATR = 0.25;
 const VOLUME_MULTIPLE = 1.5;
 const COOLDOWN_BARS = 12;
+const MAX_TRACKED_ZONES = 120;
 
 function buildIndicators(candles) {
   const trueRanges = [];
@@ -54,7 +55,7 @@ export function runHistoricalBacktest(inputCandles, timeframe, { excludeLast = t
 
     const visibleCandles = data.slice(0, barIndex + 1);
     const confirmedPivots = pivots(visibleCandles, LEFT_BARS, RIGHT_BARS);
-    const zones = cluster(confirmedPivots, null, CLUSTER_ATR);
+    const zones = cluster(confirmedPivots, null, CLUSTER_ATR, { maxZones: MAX_TRACKED_ZONES });
     for (const zone of zones) {
       if (!cooldownAllows(zone.id, barIndex, lastSignalByZone, COOLDOWN_BARS)) continue;
       const signal = detectBreakout(candle, zone, candle.atr, candle.volumeSma, VOLUME_MULTIPLE);
@@ -90,6 +91,7 @@ export function runHistoricalBacktest(inputCandles, timeframe, { excludeLast = t
     volumeAvailable: candles.length > 0 && candles.every((candle) => Number.isFinite(candle.volume)),
     firstEvaluatedTime: candles[0]?.time ?? null,
     lastEvaluatedTime: candles.at(-1)?.time ?? null,
+    trackedZoneLimit: MAX_TRACKED_ZONES,
     signalCount: signals.length,
     signals
   };

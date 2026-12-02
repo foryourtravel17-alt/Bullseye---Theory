@@ -38,6 +38,18 @@ assert.match(pine, /timeframe\.period == "15" or timeframe\.period == "60"/,
   'Pine must restrict chart signals to 15m and 1h');
 assert.match(levels, /tf === '15m' \|\| tf === '1h'/,
   'Node must restrict analyzer to 15m and 1h');
+assert.equal(capture(pine, /const int maxTrackedZones = (\d+)/, 'Pine maxTrackedZones'), 120,
+  'Pine tracked-zone cap must be 120');
+assert.equal(capture(backtest, /const MAX_TRACKED_ZONES = (\d+);/, 'Node MAX_TRACKED_ZONES'), 120,
+  'Node tracked-zone cap must be 120');
+assert.match(pine, /strictConfirmations = input\.bool\(false,/,
+  'Pine strict confirmations must remain off for core Node parity');
+assert.match(pine, /useEmaConfirm = input\.bool\(false,/,
+  'Pine EMA confirmation must default off for core Node parity');
+assert.match(pine, /useRsiConfirm = input\.bool\(false,/,
+  'Pine RSI confirmation must default off for core Node parity');
+assert.match(pine, /useVwapConfirm = input\.bool\(false,/,
+  'Pine VWAP confirmation must default off for core Node parity');
 assert.match(pine, /barstate\.isconfirmed/,
   'Pine signals must be evaluated on confirmed bars');
 assert.match(pine, /volume > volumeAverage \* volumeMultiple/,

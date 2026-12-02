@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const source = await readFile(new URL('../bullseye.pine', import.meta.url), 'utf8');
 
 test('main indicator bounds historical zone state for constrained runtime plans', () => {
-  assert.match(source, /maxTrackedZones = input\.int\(120, "Maximum tracked zones \(performance\)", minval=60, maxval=200\)/);
+  assert.match(source, /const int maxTrackedZones = 120/);
   assert.match(source, /f_pruneOldestZone\(\) =>/);
   assert.match(source, /if array\.size\(seedPrices\) >= maxTrackedZones/);
   for (const name of [

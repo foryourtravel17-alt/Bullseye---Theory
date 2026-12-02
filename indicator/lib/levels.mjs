@@ -30,18 +30,22 @@ export function pivots(candles, l = 3, r = 3) {
 
 /**
  * Seed-anchored clustering. atr may be a scalar fallback or an index-aligned
- * array; pivot.atr takes precedence. Invalid ATR pivots are ignored.
+ * array; pivot.atr takes precedence. maxZones mirrors Pine's tracked-zone
+ * retention limit, including single-touch seeds that are not yet valid zones.
  */
-export function cluster(pivotList, atr, k = 0.25) {
+export function cluster(pivotList, atr, k = 0.25, { maxZones = Infinity } = {}) {
   if (!Array.isArray(pivotList)) throw new TypeError('pivots must be an array');
   if (!Number.isFinite(k) || k < 0) throw new RangeError('k must be non-negative');
+  if (!(maxZones === Infinity || (Number.isInteger(maxZones) && maxZones >= 1))) {
+    throw new RangeError('maxZones must be a positive integer or Infinity');
+  }
   const atrAt = (p) => p.atr ?? (Array.isArray(atr) ? atr[p.index] : atr);
   const valid = pivotList
     .filter((p) => Number.isFinite(p?.index) && Number.isFinite(p?.price)
       && (p.type === 'supply' || p.type === 'demand')
       && Number.isFinite(atrAt(p)) && atrAt(p) > 0)
     .slice()
-    .sort((a, b) => a.index - b.index);
+    .sort((a, b) => a.index - b.index || (a.type === b.type ? 0 : a.type === 'supply' ? -1 : 1));
   const groups = [];
   for (const p of valid) {
     const pAtr = atrAt(p);
@@ -54,6 +58,7 @@ export function cluster(pivotList, atr, k = 0.25) {
       candidates[0].g.members.push(p);
     } else {
       groups.push({ type: p.type, seed: p, seedAtr: pAtr, members: [p] });
+      if (groups.length > maxZones) groups.shift();
     }
   }
   return groups.filter((g) => g.members.length >= 2).map((g) => {

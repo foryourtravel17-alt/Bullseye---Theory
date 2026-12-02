@@ -21,7 +21,7 @@ showContext = input.bool(true, "Show India market context panel")
 showPriorDayLevels = input.bool(true, "Show previous day high/low")
 showEma200 = input.bool(true, "Show EMA 200 trend line")
 maxVisibleZones = input.int(18, "Maximum visible zones", minval=4, maxval=40)
-maxTrackedZones = input.int(120, "Maximum tracked zones (performance)", minval=60, maxval=200)
+const int maxTrackedZones = 120 // Fixed to match the Node reference engine and approved parity contract.
 maxVisibleLabels = input.int(30, "Maximum visible signal labels", minval=5, maxval=100)
 strictConfirmations = input.bool(false, "Require enabled confirmations for signals")
 useEmaConfirm = input.bool(false, "EMA 20/50 trend confirmation")
