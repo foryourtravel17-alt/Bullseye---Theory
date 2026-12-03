@@ -10,6 +10,7 @@ class ReviewWorkflowSafetyTests(unittest.TestCase):
     def test_review_workflow_requires_private_bucket_and_never_publishes(self):
         workflow = REVIEW_WORKFLOW.read_text(encoding="utf-8")
         self.assertIn(".public == false", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
         self.assertIn("upload_course_videos.py --review dist/course-videos", workflow)
         self.assertIn("COURSE_VIDEOS/review/", workflow)
         self.assertNotIn("upload-artifact", workflow)
