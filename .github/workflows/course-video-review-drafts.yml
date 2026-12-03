@@ -1,0 +1,121 @@
+name: Render Bullseye Course Videos — Private Review Drafts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "video-production/**"
+      - ".github/workflows/course-video-review-drafts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bullseye-course-video-review-drafts
+  cancel-in-progress: false
+
+jobs:
+  render-and-stage-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install free rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --disable-pip-version-check -r video-production/requirements.txt
+
+      - name: Validate all 11 lesson scripts and QA tests
+        run: |
+          python -m py_compile video-production/render_course_videos.py video-production/upload_course_videos.py
+          python video-production/render_course_videos.py --dry-run
+          python -m unittest discover -s video-production/tests -v
+
+      - name: Require the existing Supabase service key without printing it
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || {
+            echo "::error::Missing SUPABASE_SERVICE_ROLE_KEY Actions secret. Add it in repository Settings → Secrets and variables → Actions."
+            exit 1
+          }
+          echo "Supabase service key is configured (value hidden)."
+
+      - name: Verify COURSE_VIDEOS is private before rendering
+        env:
+          SUPABASE_URL: "https://kjhdcpjztuzpysdauqdz.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bucket="$(curl --silent --show-error --fail \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            "$SUPABASE_URL/storage/v1/bucket/COURSE_VIDEOS")"
+          echo "$bucket" | jq -e '.public == false' >/dev/null || {
+            echo "::error::COURSE_VIDEOS is missing or public. Refusing to upload course drafts."
+            exit 1
+          }
+          echo "COURSE_VIDEOS private-bucket preflight passed."
+
+      - name: Render all 11 original instructor lessons
+        run: python video-production/render_course_videos.py --lessons all --voice en-in
+
+      - name: Verify exactly 11 review MP4s and file-size limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          folder = Path("dist/course-videos")
+          files = sorted(folder.glob("lesson-*.mp4"))
+          expected = [f"lesson-{n:02d}.mp4" for n in range(1, 12)]
+          actual = [p.name for p in files]
+          if actual != expected:
+              raise SystemExit(f"Expected all 11 lesson MP4s; found {actual}")
+          limit = 50 * 1024 * 1024
+          for path in files:
+              if path.stat().st_size <= 0 or path.stat().st_size > limit:
+                  raise SystemExit(f"Invalid size for {path.name}: {path.stat().st_size} bytes")
+          print("All 11 MP4 drafts passed the local size and completeness gate.")
+          PY
+
+      - name: Upload only to the admin-only review prefix
+        env:
+          SUPABASE_URL: "https://kjhdcpjztuzpysdauqdz.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python video-production/upload_course_videos.py --review dist/course-videos
+
+      - name: Verify all 11 objects exist in the private review prefix
+        env:
+          SUPABASE_URL: "https://kjhdcpjztuzpysdauqdz.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          objects="$(curl --silent --show-error --fail -X POST \
+            "$SUPABASE_URL/storage/v1/object/list/COURSE_VIDEOS" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Content-Type: application/json" \
+            --data '{"prefix":"review","limit":100,"offset":0,"sortBy":{"column":"name","order":"asc"}}')"
+          for number in $(seq 1 11); do
+            filename="lesson-$(printf '%02d' "$number").mp4"
+            echo "$objects" | jq -e --arg filename "$filename" 'any(.[]; .name == $filename)' >/dev/null || {
+              echo "::error::Private review upload verification failed for $filename"
+              exit 1
+            }
+          done
+          echo "Verified all 11 MP4s in COURSE_VIDEOS/review/. No student-root upload or public artifact was created."
