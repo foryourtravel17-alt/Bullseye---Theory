@@ -1,5 +1,19 @@
 import unittest
+from pathlib import Path
 from upload_course_videos import build_object_path
+
+ROOT = Path(__file__).resolve().parents[2]
+REVIEW_WORKFLOW = ROOT / ".github" / "workflows" / "course-video-review-drafts.yml"
+
+
+class ReviewWorkflowSafetyTests(unittest.TestCase):
+    def test_review_workflow_requires_private_bucket_and_never_publishes(self):
+        workflow = REVIEW_WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(".public == false", workflow)
+        self.assertIn("upload_course_videos.py --review dist/course-videos", workflow)
+        self.assertIn("COURSE_VIDEOS/review/", workflow)
+        self.assertNotIn("upload-artifact", workflow)
+        self.assertNotIn("publish_approved=true", workflow)
 
 
 class UploadPathTests(unittest.TestCase):
