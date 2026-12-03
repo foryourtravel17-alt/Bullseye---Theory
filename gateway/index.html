@@ -3,114 +3,399 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080d0c">
-  <title>Bullseye Theory | Official Gateway</title>
-  <meta name="description" content="Connect with Bullseye Theory through its official WhatsApp and Telegram channels. Trading education built around process, discipline and risk awareness.">
+  <meta name="theme-color" content="#0d0718">
+  <meta name="description" content="The official Bullseye Theory gateway. Join the free Telegram community, enquire about premium access and explore the trading education course. Educational purpose only.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://bullseye-theory-gateway.onrender.com/">
+  <title>Bullseye Theory | Official Community Gateway</title>
   <style>
-    :root{color-scheme:dark;--bg:#080d0c;--panel:#101916;--panel2:#14221c;--line:rgba(188,214,193,.16);--text:#f2f5ef;--muted:#a5b3a8;--green:#b8e5a1;--gold:#d9c38b;--mint:#8bcdb0}
-    *{box-sizing:border-box}
-    html{min-height:100%;background:var(--bg)}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(91,150,107,.16),transparent 42%),radial-gradient(ellipse at 90% 78%,rgba(61,117,91,.09),transparent 35%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
-    a{color:inherit}
-    .ambient{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(rgba(178,215,180,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(178,215,180,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-    .wrap{width:min(1080px,calc(100% - 40px));margin:auto;position:relative}
-    header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.2em}
-    .mark{width:38px;height:38px;border:1px solid rgba(217,195,139,.75);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 28px rgba(184,229,161,.08)}
-    .mark:before,.mark:after{content:"";position:absolute;border:1px solid rgba(139,205,176,.8);border-radius:50%;inset:7px}
-    .mark:after{inset:15px;background:var(--green);border:0;box-shadow:0 0 15px rgba(184,229,161,.8)}
-    .brand strong{color:var(--green)}
-    .status{display:flex;align-items:center;gap:8px;color:#aebeb0;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-    .dot{width:7px;height:7px;background:#a8df9c;border-radius:50%;box-shadow:0 0 12px #a8df9c}
-    main{padding:76px 0 54px}
-    .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;min-height:510px}
-    .eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
-    h1{font-size:clamp(42px,6.4vw,76px);line-height:.99;letter-spacing:-.065em;margin:22px 0 20px;font-weight:850}
-    h1 span{display:block;color:var(--green)}
-    .lead{max-width:520px;color:#aebbb0;font-size:16px;line-height:1.85;margin:0}
-    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
-    .btn{min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 22px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,box-shadow .2s,border-color .2s}
-    .btn:hover{transform:translateY(-3px)}
-    .btn svg{width:19px;height:19px;flex:none}
-    .whatsapp{background:var(--green);color:#0b160e;box-shadow:0 12px 34px rgba(133,195,125,.16)}
-    .whatsapp:hover{box-shadow:0 15px 40px rgba(133,195,125,.25)}
-    .telegram{background:rgba(16,25,22,.7);border:1px solid rgba(139,205,176,.45);color:#d9eee1}
-    .telegram:hover{border-color:var(--mint);box-shadow:0 12px 34px rgba(85,157,126,.12)}
-    .micro{margin-top:20px;color:#7e8e82;font-size:11px;letter-spacing:.02em}
-    .visual{min-height:430px;position:relative;display:grid;place-items:center}
-    .orbit{position:absolute;width:min(100%,430px);aspect-ratio:1;border:1px solid rgba(184,229,161,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(184,229,161,.018),0 0 0 78px rgba(184,229,161,.012),inset 0 0 55px rgba(184,229,161,.025);animation:turn 42s linear infinite}
-    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(217,195,139,.24);border-radius:50%;inset:14%}
-    .orbit:after{inset:29%;border-color:rgba(139,205,176,.24)}
-    .orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);top:14%;left:50%;box-shadow:0 0 18px rgba(217,195,139,.85)}
-    .core{width:190px;aspect-ratio:1;border:1px solid rgba(184,229,161,.42);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(94,150,100,.18),rgba(11,19,15,.94) 68%);box-shadow:0 0 70px rgba(113,179,120,.13),inset 0 0 35px rgba(184,229,161,.08);position:relative}
-    .core svg{width:104px;height:104px;filter:drop-shadow(0 0 16px rgba(184,229,161,.2))}
-    .visual-label{position:absolute;bottom:16px;color:#839589;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
-    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:25px 0 28px}
-    .trust{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:0 0 18px}
-    .trust-item{display:flex;gap:11px;align-items:center;color:#a2b1a5;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-    .trust-item b{color:var(--gold);font-size:15px;font-weight:500}
-    footer{padding:24px 0 32px;border-top:1px solid var(--line);color:#78877d;font-size:10px;line-height:1.8}
-    footer p{max-width:900px;margin:0}
-    @keyframes turn{to{transform:rotate(360deg)}}
-    @media(max-width:760px){header{height:72px}.status{font-size:8px;letter-spacing:.1em}main{padding:46px 0 34px}.hero{grid-template-columns:1fr;gap:16px;min-height:0}.visual{min-height:310px;grid-row:1}.orbit{width:min(82vw,310px)}.core{width:145px}.core svg{width:80px;height:80px}.visual-label{bottom:0}h1{font-size:clamp(42px,12vw,64px);margin-top:17px}.lead{font-size:14px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%}.trust{gap:14px}.trust-item{font-size:9px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+    :root {
+      color-scheme: dark;
+      --bg: #0d0718;
+      --panel: #160f26;
+      --panel-2: #211638;
+      --line: rgba(196, 181, 253, .20);
+      --text: #f7f5fb;
+      --muted: #b8aecb;
+      --purple: #a78bfa;
+      --violet: #7c3aed;
+      --gold: #e4c47e;
+      --telegram: #a9c9ff;
+      --green: #94dfb0;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 4%, rgba(124, 58, 237, .24), transparent 42%),
+        radial-gradient(ellipse at 8% 88%, rgba(167, 139, 250, .10), transparent 34%),
+        radial-gradient(ellipse at 100% 72%, rgba(91, 65, 157, .13), transparent 32%),
+        var(--bg);
+      font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .21;
+      background-image:
+        linear-gradient(rgba(196,181,253,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,181,253,.06) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    }
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(167,139,250,.10);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(167,139,250,.025), 0 0 0 92px rgba(167,139,250,.018);
+    }
+    .stage {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 34px 16px;
+    }
+    .card {
+      width: min(100%, 470px);
+      position: relative;
+      overflow: hidden;
+      padding: 27px 25px 22px;
+      border: 1px solid rgba(196,181,253,.25);
+      border-radius: 26px;
+      background:
+        linear-gradient(148deg, rgba(34,23,57,.97), rgba(17,10,31,.97) 58%, rgba(15,9,27,.98));
+      box-shadow: 0 28px 100px rgba(0,0,0,.48), 0 0 65px rgba(124,58,237,.12), inset 0 1px 0 rgba(255,255,255,.055);
+      isolation: isolate;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 270px;
+      height: 270px;
+      top: -150px;
+      right: -90px;
+      border-radius: 50%;
+      background: rgba(124,58,237,.23);
+      filter: blur(44px);
+    }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .16em;
+    }
+    .brand-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(228,196,126,.84);
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(228,196,126,.10);
+    }
+    .brand-mark::before, .brand-mark::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(167,139,250,.9);
+      border-radius: 50%;
+      inset: 6px;
+    }
+    .brand-mark::after {
+      inset: 13px;
+      border: 0;
+      background: var(--gold);
+      box-shadow: 0 0 13px rgba(228,196,126,.7);
+    }
+    .brand strong { color: var(--gold); }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid rgba(167,139,250,.28);
+      border-radius: 999px;
+      color: #d6cafa;
+      background: rgba(124,58,237,.10);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .trust-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 10px rgba(167,139,250,.8);
+    }
+    .visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1.19;
+      margin: 22px 0 22px;
+      overflow: hidden;
+      border: 1px solid rgba(167,139,250,.30);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(124,58,237,.32), transparent 57%),
+        linear-gradient(140deg, rgba(49,31,78,.78), rgba(14,9,26,.95));
+      box-shadow: 0 18px 54px rgba(0,0,0,.36), inset 0 0 40px rgba(167,139,250,.055);
+    }
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .4;
+      background-image: linear-gradient(rgba(196,181,253,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(196,181,253,.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse, #000 12%, transparent 78%);
+    }
+    .visual svg { position: relative; z-index: 1; width: 88%; max-height: 260px; overflow: visible; }
+    .ring { transform-origin: 150px 128px; animation: orbit 28s linear infinite; }
+    .chart-line { stroke-dasharray: 460; stroke-dashoffset: 460; animation: draw 2.8s ease forwards .2s; }
+    .visual-label {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      justify-content: center;
+      color: #cfc2ee;
+      font: 800 8px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .19em;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .22em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(31px, 8vw, 41px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      text-align: center;
+    }
+    h1 span {
+      display: block;
+      margin-top: 5px;
+      color: var(--gold);
+    }
+    .intro {
+      max-width: 365px;
+      margin: 13px auto 19px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+      text-align: center;
+    }
+    .actions { display: grid; gap: 10px; }
+    .btn {
+      min-height: 53px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,.035);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .10em;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(196,181,253,.62); box-shadow: 0 10px 26px rgba(0,0,0,.22); }
+    .btn.telegram {
+      border-color: rgba(167,139,250,.75);
+      color: #160d28;
+      background: linear-gradient(100deg, #c4b5fd, #a78bfa 56%, #8b5cf6);
+      box-shadow: 0 12px 28px rgba(124,58,237,.20);
+    }
+    .btn.premium {
+      border-color: rgba(228,196,126,.55);
+      color: #f6e5b9;
+      background: linear-gradient(100deg, rgba(81,57,29,.36), rgba(42,28,47,.72));
+    }
+    .btn.course { background: rgba(255,255,255,.025); }
+    .course-note {
+      margin: 15px 0 0;
+      padding: 12px 13px;
+      border: 1px solid rgba(228,196,126,.22);
+      border-radius: 11px;
+      color: #cbbfa5;
+      background: rgba(67,48,24,.16);
+      font-size: 10px;
+      line-height: 1.65;
+      text-align: center;
+    }
+    .course-note strong { color: var(--gold); }
+    .proof {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px 17px;
+      margin: 18px 0 0;
+      color: #a99dbf;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .proof span::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin: 0 7px 1px 0;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .footer {
+      margin-top: 19px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(196,181,253,.14);
+      color: #9286a7;
+      font-size: 9px;
+      line-height: 1.7;
+      text-align: center;
+    }
+    .footer strong { color: #c9bce0; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (max-width: 420px) {
+      .stage { padding: 14px 11px; }
+      .card { padding: 21px 17px 17px; border-radius: 22px; }
+      .trust-pill { font-size: 8px; padding: 6px 8px; }
+      .brand { font-size: 10px; letter-spacing: .12em; }
+      .visual { margin: 18px 0 20px; }
+      .intro { font-size: 12px; }
+      .btn { min-height: 51px; font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+      .chart-line { stroke-dashoffset: 0; }
+    }
   </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#" aria-label="Bullseye Theory official gateway">
-        <span class="mark" aria-hidden="true"></span>
-        <span>BULLSEYE <strong>THEORY</strong></span>
-      </a>
-      <div class="status"><span class="dot"></span> Official community gateway</div>
-    </header>
-    <main>
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Market education · Process · Discipline</div>
-          <h1>READ THE MARKET.<span>RESPECT THE RISK.</span></h1>
-          <p class="lead">A focused learning community for traders who value structure, patience and a repeatable process. Connect with Bullseye Theory through our official channels.</p>
-          <div class="actions">
-            <a class="btn whatsapp" href="https://wa.me/918503863566?text=Hello%20Bullseye%20Theory%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Contact Bullseye Theory on WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.45-8.41ZM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.47 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.91-9.93 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-              WhatsApp Us
-            </a>
-            <a class="btn telegram" href="https://t.me/+YfNlZJfTiTpiYmE1" target="_blank" rel="noopener noreferrer" aria-label="Open Bullseye Theory Telegram channel">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.67 18.8 19.5c-.24 1.05-.86 1.31-1.74.82l-4.82-3.55-2.32 2.23c-.26.26-.48.48-.98.48l.35-4.9 8.92-8.06c.39-.35-.08-.55-.6-.2L6.59 13.4l-4.74-1.48c-1.03-.32-1.05-1.03.22-1.52L20.6 3.1c.86-.32 1.62.2 1.34 1.57Z"/></svg>
-              Join Telegram
-            </a>
-          </div>
-          <p class="micro">Official links only · No third-party payment collection on this page</p>
-        </div>
-        <div class="visual" aria-hidden="true">
-          <div class="orbit"><span class="orbit-dot"></span></div>
-          <div class="core">
-            <svg viewBox="0 0 120 120" fill="none">
-              <circle cx="60" cy="60" r="43" stroke="#B8E5A1" stroke-opacity=".8"/>
-              <circle cx="60" cy="60" r="29" stroke="#D9C38B" stroke-opacity=".85"/>
-              <circle cx="60" cy="60" r="13" stroke="#8BCDB0" stroke-width="1.5"/>
-              <path d="M60 10v100M10 60h100" stroke="#8BCDB0" stroke-opacity=".38"/>
-              <circle cx="60" cy="60" r="4" fill="#B8E5A1"/>
-              <path d="m60 60 24-24" stroke="#D9C38B" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="visual-label">Clarity over noise · Process over impulse</div>
-        </div>
-      </section>
-      <div class="divider"></div>
-      <section class="trust" aria-label="Learning principles">
-        <div class="trust-item"><b>01</b> Structure first</div>
-        <div class="trust-item"><b>02</b> Risk aware</div>
-        <div class="trust-item"><b>03</b> Discipline always</div>
-      </section>
-    </main>
-    <footer>
-      <p><strong>Bullseye Theory</strong> is an independent trading-education project. Educational content is not personalised investment advice or a recommendation to buy or sell any security. Trading involves risk, including possible loss of capital. Illustrative charts are not live market data and past examples do not guarantee future results.</p>
-    </footer>
-  </div>
+  <main class="stage">
+    <section class="card" aria-labelledby="page-title">
+      <div class="topline">
+        <a class="brand" href="https://bullseye-theory.foryourtravel17.workers.dev/" aria-label="Bullseye Theory course website">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>BULLSEYE <strong>THEORY</strong></span>
+        </a>
+        <span class="trust-pill">Educational Purpose</span>
+      </div>
+
+      <div class="visual" role="img" aria-label="Illustrative Bullseye Theory target and chart graphic, not live market data">
+        <svg viewBox="0 0 300 255" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g opacity=".34" stroke="#A78BFA" stroke-width=".8">
+            <path d="M150 12V244M34 128H266"/>
+            <circle cx="150" cy="128" r="108"/>
+            <circle cx="150" cy="128" r="82"/>
+            <circle cx="150" cy="128" r="55"/>
+          </g>
+          <g class="ring" stroke="#E4C47E" stroke-width="1.2" stroke-dasharray="4 8" opacity=".8">
+            <circle cx="150" cy="128" r="96"/>
+            <path d="M150 20V34M258 128H244M150 236V222M42 128H56"/>
+          </g>
+          <g stroke="#C4B5FD" stroke-width="1.3" opacity=".8">
+            <circle cx="150" cy="128" r="39"/>
+            <circle cx="150" cy="128" r="23"/>
+            <path d="M150 83V103M150 153V173M105 128H125M175 128H195"/>
+          </g>
+          <circle cx="150" cy="128" r="7" fill="#E4C47E"/>
+          <circle cx="150" cy="128" r="13" stroke="#E4C47E" stroke-opacity=".55"/>
+          <g opacity=".82" stroke-linecap="round">
+            <path d="M32 190L72 177L96 184L123 148L147 158L176 112L199 123L225 83L266 70" stroke="#A78BFA" stroke-width="2.6" class="chart-line"/>
+            <path d="M32 190L72 177L96 184L123 148L147 158L176 112L199 123L225 83L266 70" stroke="#A78BFA" stroke-width="7" opacity=".12"/>
+          </g>
+          <g stroke="#E4C47E" stroke-width="1.2" opacity=".88">
+            <path d="M62 153V178M56 161H68M88 151V178M82 157H94M216 58V90M210 67H222M240 54V82M234 63H246"/>
+          </g>
+          <g fill="#C4B5FD" font-family="monospace" font-size="7" letter-spacing="1.5" opacity=".85">
+            <text x="17" y="24">BULLSEYE / STRUCTURE</text>
+            <text x="195" y="236">RISK FIRST</text>
+          </g>
+        </svg>
+        <div class="visual-label">STRUCTURE · RISK · DISCIPLINE</div>
+      </div>
+
+      <p class="eyebrow">Market education · Process · Community</p>
+      <h1 id="page-title">READ THE MARKET.<span>RESPECT THE RISK.</span></h1>
+      <p class="intro">Build a more structured learning process with Bullseye Theory. Join the public learning community, enquire about premium access, or explore the course.</p>
+
+      <nav class="actions" aria-label="Official Bullseye Theory links">
+        <a class="btn telegram" href="https://t.me/+YfNlZJfTiTpiYmE1" target="_blank" rel="noopener noreferrer" aria-label="Join the free Bullseye Theory Telegram community">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.67 18.8 19.5c-.24 1.05-.86 1.31-1.74.82l-4.82-3.55-2.32 2.23c-.26.26-.48.48-.98.48l.35-4.9 8.92-8.06c.39-.35-.08-.55-.6-.2L6.59 13.4l-4.74-1.48c-1.03-.32-1.05-1.03.22-1.52L20.6 3.1c.86-.32 1.62.2 1.34 1.57Z"/></svg>
+          Join Free Telegram
+        </a>
+        <a class="btn premium" href="https://wa.me/918503863566?text=Hello%20Bullseye%20Theory%2C%20I%20want%20details%20about%20the%20Premium%20Community." target="_blank" rel="noopener noreferrer" aria-label="Enquire about Bullseye Theory premium community on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.45-8.41ZM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.47 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.91-9.93 9.91Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+          Premium Community Enquiry
+        </a>
+        <a class="btn course" href="https://bullseye-theory.foryourtravel17.workers.dev/enquiry.html" target="_blank" rel="noopener noreferrer" aria-label="Explore the Bullseye Theory course and request details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
+          Explore ₹999 Course
+        </a>
+      </nav>
+
+      <p class="course-note"><strong>Course transparency:</strong> ₹999 is the listed course price. Current contents, availability and terms are confirmed before payment. Recorded lesson videos are not included yet; enrolment is manual and payment is verified separately.</p>
+
+      <div class="proof" aria-label="Community information">
+        <span>Trading Community</span>
+        <span>Risk-Aware Learning</span>
+        <span>Official Links</span>
+      </div>
+
+      <footer class="footer">
+        <strong>Educational purpose only.</strong> Bullseye Theory shares trading education, not personalised investment advice or buy/sell recommendations. Trading involves risk, including loss of capital. No returns are promised. The visual above is illustrative and is not live market data.
+      </footer>
+    </section>
+  </main>
 </body>
 </html>
